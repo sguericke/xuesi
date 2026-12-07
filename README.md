@@ -18,12 +18,6 @@ xuesi ist eine statische Web-App zum Üben. Pro Kurs und Thema gibt es Aufgaben,
 
 > **Hinweis:** Aufgaben und Beispiellösungen sind KI-gestützt erstellt und ohne Gewähr für Korrektheit. Sie sind nicht repräsentativ für Umfang, Auswahl oder Aufgaben der Klausur.
 
-## Kurse
-
-| Fach | Jahrgang |
-|---|---|
-| Grundlagen Data Science | WiSe 2026, Block 2 |
-
 ## Technik
 
 - Single-Page-App ohne Build-Schritt: `index.html`, `app.js`, `spiel.js`, `recht.js`, `style.css`
