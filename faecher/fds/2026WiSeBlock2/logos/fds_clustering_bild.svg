@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" font-family="system-ui, sans-serif">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14524f"/><stop offset="1" stop-color="#2f5fa8"/></linearGradient></defs>
+  <rect width="320" height="180" fill="url(#g)"/>
+  <circle cx="71.2" cy="75.8" r="3.4" fill="#f2d28a" fill-opacity=".9"/>
+<circle cx="57.9" cy="72.9" r="3.4" fill="#f2d28a" fill-opacity=".9"/>
+<circle cx="66.6" cy="59.1" r="3.4" fill="#f2d28a" fill-opacity=".9"/>
+<circle cx="94.7" cy="63.7" r="3.4" fill="#f2d28a" fill-opacity=".9"/>
+<circle cx="69.4" cy="70.0" r="3.4" fill="#f2d28a" fill-opacity=".9"/>
+<circle cx="84.6" cy="61.7" r="3.4" fill="#f2d28a" fill-opacity=".9"/>
+<circle cx="77.6" cy="51.3" r="3.4" fill="#f2d28a" fill-opacity=".9"/>
+<circle cx="65.2" cy="57.2" r="3.4" fill="#f2d28a" fill-opacity=".9"/>
+<circle cx="52.7" cy="45.4" r="3.4" fill="#f2d28a" fill-opacity=".9"/>
+<circle cx="48.9" cy="59.4" r="3.4" fill="#f2d28a" fill-opacity=".9"/>
+<circle cx="67.8" cy="58.5" r="3.4" fill="#f2d28a" fill-opacity=".9"/>
+<circle cx="70.9" cy="47.3" r="3.4" fill="#f2d28a" fill-opacity=".9"/>
+<circle cx="69.0" cy="64.6" r="3.4" fill="#f2d28a" fill-opacity=".9"/>
+<circle cx="79.8" cy="52.7" r="3.4" fill="#f2d28a" fill-opacity=".9"/>
+<path d="M63 55L77 69M63 69L77 55" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+<circle cx="70" cy="62" r="26" fill="none" stroke="#f2d28a" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="144.8" cy="97.8" r="3.4" fill="#9fe0d8" fill-opacity=".9"/>
+<circle cx="143.5" cy="95.8" r="3.4" fill="#9fe0d8" fill-opacity=".9"/>
+<circle cx="131.5" cy="132.1" r="3.4" fill="#9fe0d8" fill-opacity=".9"/>
+<circle cx="121.4" cy="128.8" r="3.4" fill="#9fe0d8" fill-opacity=".9"/>
+<circle cx="154.3" cy="116.6" r="3.4" fill="#9fe0d8" fill-opacity=".9"/>
+<circle cx="156.0" cy="125.8" r="3.4" fill="#9fe0d8" fill-opacity=".9"/>
+<circle cx="163.6" cy="117.5" r="3.4" fill="#9fe0d8" fill-opacity=".9"/>
+<circle cx="142.3" cy="113.3" r="3.4" fill="#9fe0d8" fill-opacity=".9"/>
+<circle cx="137.2" cy="119.5" r="3.4" fill="#9fe0d8" fill-opacity=".9"/>
+<circle cx="139.8" cy="131.8" r="3.4" fill="#9fe0d8" fill-opacity=".9"/>
+<circle cx="125.7" cy="108.0" r="3.4" fill="#9fe0d8" fill-opacity=".9"/>
+<circle cx="137.6" cy="97.0" r="3.4" fill="#9fe0d8" fill-opacity=".9"/>
+<circle cx="174.7" cy="93.5" r="3.4" fill="#9fe0d8" fill-opacity=".9"/>
+<circle cx="146.3" cy="114.2" r="3.4" fill="#9fe0d8" fill-opacity=".9"/>
+<path d="M143 113L157 127M143 127L157 113" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+<circle cx="150" cy="120" r="26" fill="none" stroke="#9fe0d8" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="83.5" cy="113.2" r="3.4" fill="#ffb3a8" fill-opacity=".9"/>
+<circle cx="75.9" cy="127.0" r="3.4" fill="#ffb3a8" fill-opacity=".9"/>
+<circle cx="60.0" cy="127.6" r="3.4" fill="#ffb3a8" fill-opacity=".9"/>
+<circle cx="70.3" cy="122.5" r="3.4" fill="#ffb3a8" fill-opacity=".9"/>
+<circle cx="61.0" cy="138.9" r="3.4" fill="#ffb3a8" fill-opacity=".9"/>
+<circle cx="85.9" cy="108.5" r="3.4" fill="#ffb3a8" fill-opacity=".9"/>
+<circle cx="81.8" cy="145.4" r="3.4" fill="#ffb3a8" fill-opacity=".9"/>
+<circle cx="55.7" cy="138.4" r="3.4" fill="#ffb3a8" fill-opacity=".9"/>
+<circle cx="55.9" cy="153.1" r="3.4" fill="#ffb3a8" fill-opacity=".9"/>
+<circle cx="64.7" cy="132.6" r="3.4" fill="#ffb3a8" fill-opacity=".9"/>
+<circle cx="59.0" cy="132.8" r="3.4" fill="#ffb3a8" fill-opacity=".9"/>
+<circle cx="59.7" cy="125.3" r="3.4" fill="#ffb3a8" fill-opacity=".9"/>
+<circle cx="88.8" cy="114.0" r="3.4" fill="#ffb3a8" fill-opacity=".9"/>
+<circle cx="15.1" cy="133.6" r="3.4" fill="#ffb3a8" fill-opacity=".9"/>
+<path d="M55 128L69 142M55 142L69 128" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+<circle cx="62" cy="135" r="26" fill="none" stroke="#ffb3a8" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <path d="M222 150V128H238V150" fill="none" stroke="#eaf6f4" stroke-width="2.2"/>
+<path d="M254 150V118H270V150" fill="none" stroke="#eaf6f4" stroke-width="2.2"/>
+<path d="M286 150V136H298V150" fill="none" stroke="#eaf6f4" stroke-width="2.2"/>
+<path d="M262 118V92H292V136" fill="none" stroke="#eaf6f4" stroke-width="2.2"/>
+<path d="M230 128V62H277V92" fill="none" stroke="#eaf6f4" stroke-width="2.2"/>
+<line x1="212" y1="104" x2="308" y2="104" stroke="#f2d28a" stroke-width="1.6" stroke-dasharray="5 3"/>
+<text x="260" y="40" text-anchor="middle" fill="#eaf6f4" font-size="11" font-weight="600">Dendrogramm</text>
+<text x="110" y="28" text-anchor="middle" fill="#eaf6f4" font-size="11" font-weight="600">K-Means: K = 3</text>
+</svg>

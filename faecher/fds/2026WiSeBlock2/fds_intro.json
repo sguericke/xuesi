@@ -1,0 +1,1413 @@
+{
+  "titel": "Einführung: KI, ML und Data-Science-Prozesse",
+  "vorlesung": "fds_intro.tex",
+  "lernziele": [
+    {
+      "id": "LZ1",
+      "kurz": "Begriffe KI und ML",
+      "text": "Zentrale Begriffe und Paradigmen von KI und Machine Learning erklären"
+    },
+    {
+      "id": "LZ2",
+      "kurz": "ML-Anwendungsfälle",
+      "text": "ML-Anwendungsfälle identifizieren sowie Datenanforderungen und Herausforderungen diskutieren"
+    },
+    {
+      "id": "LZ3",
+      "kurz": "CRISP-DM",
+      "text": "Die Phasen von Data-Science-Prozessen beschreiben, insbesondere CRISP-DM"
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "fds-intro-01",
+      "lernziel": "LZ1",
+      "schwierigkeit": "leicht",
+      "punkte": 2,
+      "typ": "multiple_choice",
+      "text": "Welche der folgenden Systeme sind **Machine Learning**? (mehrere Antworten möglich)",
+      "optionen": [
+        "Eine Navi-App, die mit dem Dijkstra-Algorithmus den kürzesten Weg berechnet",
+        "Ein Pfandautomat, der Flaschentypen erkennt und dafür mit 50.000 Fotos trainiert wurde",
+        "Ein Excel-Makro, das alle Rechnungen über 10.000 € rot markiert",
+        "Ein Streamingdienst, der Empfehlungen aus dem Sehverhalten seiner Nutzer lernt"
+      ],
+      "richtig": [
+        1,
+        3
+      ],
+      "beispielloesung": "Richtig sind der Pfandautomat und der Streamingdienst.",
+      "erklaerung": "ML lernt die Lösung aus Daten, weil sie sich schwer von Hand programmieren lässt. Dijkstra und das Makro folgen fest programmierten Regeln. Die Navi-App kann man je nach Definition trotzdem als KI ansehen, weil KI am Verhalten gemessen wird und nicht an der Methode.",
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-02",
+      "lernziel": "LZ1",
+      "schwierigkeit": "mittel",
+      "text": "Eine Kfz-Versicherung möchte ihre Daten stärker nutzen. Ordnen Sie die Vorhaben zu.",
+      "teile": [
+        {
+          "label": "a",
+          "typ": "multiple_choice",
+          "text": "Die Versicherung möchte Gruppen ähnlicher Kunden finden, ohne vorher festzulegen, welche Gruppen es gibt. Welches Lernparadigma passt?",
+          "optionen": [
+            "Supervised Learning",
+            "Unsupervised Learning",
+            "Reinforcement Learning"
+          ],
+          "richtig": [
+            1
+          ],
+          "beispielloesung": "Unsupervised Learning, konkret Clustering.",
+          "erklaerung": "Es gibt keine vorgegebenen Labels. Das Verfahren soll die Struktur selbst in den Daten finden.",
+          "punkte": 1
+        },
+        {
+          "label": "b",
+          "typ": "multiple_choice",
+          "text": "Die erwartete Schadenshöhe eines neuen Vertrags in Euro soll vorhergesagt werden. Welcher Problemtyp liegt vor?",
+          "optionen": [
+            "Klassifikation",
+            "Regression",
+            "Clustering",
+            "Dimensionsreduktion"
+          ],
+          "richtig": [
+            1
+          ],
+          "beispielloesung": "Regression.",
+          "erklaerung": "Die Zielgröße ist stetig (ein Eurobetrag) und keine Klasse.",
+          "punkte": 1
+        },
+        {
+          "label": "c",
+          "typ": "freitext",
+          "text": "Auffällige Schadensmeldungen sollen markiert werden. Bisher sind nur sehr wenige Betrugsfälle bestätigt. Welcher Problemtyp bietet sich an, und warum ist eine reine Klassifikation hier schwierig?",
+          "beispielloesung": "Anomalieerkennung (Anomaly Detection): Sie sucht Meldungen, die deutlich vom Großteil abweichen, und braucht dafür kaum Labels. Für eine Klassifikation fehlen genug gelabelte Betrugsfälle, und die Klassen sind stark unausgewogen.",
+          "punkte": 2,
+          "bewertung": [
+            {
+              "kriterium": "Nennt Anomaly Detection als passenden Problemtyp",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Begründet, warum Klassifikation schwierig ist: zu wenige gelabelte Betrugsfälle bzw. stark unausgewogene Klassen",
+              "punkte": 1
+            }
+          ]
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-03",
+      "lernziel": "LZ1",
+      "schwierigkeit": "leicht",
+      "punkte": 2,
+      "typ": "lueckentext",
+      "text": "Ein System, das ausschließlich Röntgenbilder auf Knochenbrüche prüft und dabei besser ist als Menschen, ist ein Beispiel für {{1}}.\n\nEin hypothetisches System, das wie ein Mensch **jede** intellektuelle Aufgabe lösen kann und Menschen darin übertrifft (auch *human-level AI* genannt), nennt man {{2}}.\n\n_Englische Fachbegriffe oder deutsche Entsprechung._",
+      "luecken": [
+        [
+          "artificial narrow intelligence",
+          "narrow ai",
+          "narrow intelligence",
+          "weak ai",
+          "schwache ki",
+          "ani"
+        ],
+        [
+          "artificial general intelligence",
+          "agi",
+          "general ai",
+          "strong ai",
+          "starke ki",
+          "human-level ai"
+        ]
+      ],
+      "beispielloesung": "1: Artificial Narrow Intelligence (schwache KI)  \n2: Artificial General Intelligence (starke KI)",
+      "erklaerung": "Alle heute real eingesetzten KI-Systeme sind Narrow AI. Artificial Super Intelligence ginge noch weiter: Sie würde Menschen in fast allen Bereichen übertreffen, auch in Kreativität und Urteilsvermögen. Unterscheidung: General Intelligence meint die Breite menschlicher Intelligenz (jede intellektuelle Aufgabe), Super Intelligence geht darüber hinaus, auch in wissenschaftlicher Kreativität, Weisheit und sozialen Fähigkeiten.",
+      "art": "wissen"
+    },
+    {
+      "id": "fds-intro-04",
+      "lernziel": "LZ1",
+      "schwierigkeit": "schwer",
+      "punkte": 4,
+      "typ": "freitext",
+      "text": "Ein Hersteller wirbt: „Unsere Heizungssteuerung mit KI“. Die Steuerung schaltet die Heizung nach einer festen, vom Installateur eingestellten Zeittabelle.\n\nBeurteilen Sie die Werbeaussage anhand der Definition eines KI-Systems im EU AI Act. Wie müsste sich die Steuerung verändern, damit die Aussage eher zutrifft?",
+      "beispielloesung": "Nach dem EU AI Act leitet ein KI-System aus seinen Eingaben ab (*infers*), wie es Ausgaben wie Vorhersagen oder Entscheidungen erzeugt. Es arbeitet mit einem gewissen Grad an Autonomie und kann sich nach dem Einsatz anpassen. Eine feste Zeittabelle leitet nichts ab und passt sich nicht an. Es handelt sich um konventionelle Programmierung, die Aussage trifft also nicht zu.\n\nEher zutreffen würde sie, wenn die Steuerung zum Beispiel aus Anwesenheits-, Wetter- und Temperaturdaten selbst lernt, wann geheizt werden muss, und ihr Verhalten mit der Zeit anpasst.",
+      "bewertung": [
+        {
+          "kriterium": "Gibt zentrale Merkmale der Definition im EU AI Act wieder (leitet aus Eingaben Ausgaben ab, Autonomie, ggf. Anpassungsfähigkeit)",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Erkennt, dass eine feste Zeittabelle nichts ableitet und sich nicht anpasst (konventionelle Programmierung)",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Zieht das Fazit, dass die Werbeaussage nicht zutrifft",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Beschreibt eine sinnvolle Veränderung, z. B. Lernen aus Anwesenheits-, Wetter- oder Temperaturdaten",
+          "punkte": 1
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-05",
+      "lernziel": "LZ2",
+      "schwierigkeit": "leicht",
+      "punkte": 2,
+      "typ": "multiple_choice",
+      "text": "Welche der folgenden Anwendungsfälle sind **Klassifikationsprobleme**? (mehrere Antworten möglich)",
+      "optionen": [
+        "Vorhersagen, ob ein Paket verspätet zugestellt wird",
+        "Den Stromverbrauch eines Bürogebäudes für morgen in kWh vorhersagen",
+        "Support-Tickets automatisch einer von fünf Abteilungen zuordnen",
+        "Die Restlebensdauer einer Maschine in Betriebsstunden schätzen"
+      ],
+      "richtig": [
+        0,
+        2
+      ],
+      "beispielloesung": "Klassifikation sind die Paketverspätung (ja/nein) und die Ticketzuordnung (fünf Klassen).",
+      "erklaerung": "Stromverbrauch und Restlebensdauer sind stetige Größen, also Regressionsprobleme.",
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-06",
+      "lernziel": "LZ2",
+      "schwierigkeit": "mittel",
+      "text": "Eine regionale Bäckereikette mit 40 Filialen überlegt, Machine Learning einzusetzen.",
+      "teile": [
+        {
+          "label": "a",
+          "typ": "freitext",
+          "text": "Formulieren Sie je einen Anwendungsfall für eine Klassifikation und eine Regression. Nennen Sie jeweils die Zielgröße.",
+          "beispielloesung": "Klassifikation: Vorhersagen, ob ein Produkt in einer Filiale vor Ladenschluss ausverkauft ist (Zielgröße ja/nein).\n\nRegression: Die Absatzmenge Brötchen je Filiale und Tag vorhersagen (Zielgröße Stückzahl).",
+          "punkte": 2,
+          "bewertung": [
+            {
+              "kriterium": "Plausibler Klassifikationsfall mit diskreter Zielgröße",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Plausibler Regressionsfall mit stetiger Zielgröße",
+              "punkte": 1
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "typ": "freitext",
+          "text": "Welche Daten bräuchte die Kette mindestens für den Regressionsfall?",
+          "beispielloesung": "Historische Verkaufsmengen je Filiale, Produkt und Tag über mindestens ein Jahr, damit Saisoneffekte sichtbar werden. Dazu Einflussgrößen wie Wochentag, Feiertage, Ferien, Wetter und Aktionen.",
+          "punkte": 2,
+          "bewertung": [
+            {
+              "kriterium": "Historische Absatzdaten je Filiale, Produkt und Tag über einen ausreichenden Zeitraum",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Mindestens zwei sinnvolle Einflussgrößen (z. B. Wochentag, Feiertage, Wetter, Aktionen)",
+              "punkte": 1
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "typ": "freitext",
+          "text": "Nennen Sie zwei Herausforderungen bei der Umsetzung.",
+          "beispielloesung": "Zum Beispiel: Ausverkaufte Produkte verzerren die Daten, weil die echte Nachfrage höher war als der Verkauf. Kassensysteme sind in den Filialen unterschiedlich und schwer zusammenzuführen. Die Filialleitungen müssen den Vorhersagen vertrauen und sie auch nutzen.",
+          "punkte": 2,
+          "bewertung": [
+            {
+              "kriterium": "Erste plausible Herausforderung",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Zweite plausible Herausforderung",
+              "punkte": 1
+            }
+          ]
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-51",
+      "lernziel": "LZ2",
+      "schwierigkeit": "leicht",
+      "punkte": 2,
+      "typ": "multiple_choice",
+      "text": "Ein Möbelhändler möchte mit Supervised Learning vorhersagen, ob ein Kunde eine Finanzierung abschließt. Welche Voraussetzungen müssen dafür erfüllt sein? (mehrere Antworten möglich)",
+      "optionen": [
+        "Es gibt genügend historische Fälle, bei denen bekannt ist, ob eine Finanzierung abgeschlossen wurde.",
+        "Die Merkmale, die das Modell nutzt, liegen auch zum Zeitpunkt der Vorhersage vor.",
+        "Die Zielgröße muss stetig sein, z. B. ein Betrag in Euro.",
+        "Zwischen den Merkmalen und der Zielgröße ist ein Zusammenhang zu erwarten.",
+        "Der Datensatz darf keinen einzigen fehlenden Wert enthalten."
+      ],
+      "richtig": [
+        0,
+        1,
+        3
+      ],
+      "beispielloesung": "Richtig sind die erste, zweite und vierte Aussage.",
+      "erklaerung": "Supervised Learning braucht Beispiele mit bekannter Zielgröße (Labels), Merkmale, die beim Einsatz verfügbar sind, und einen lernbaren Zusammenhang. Die Zielgröße darf auch kategorisch sein (hier ja/nein, also Klassifikation). Fehlende Werte sind normal und werden in der Data Preparation behandelt.",
+      "art": "wissen"
+    },
+    {
+      "id": "fds-intro-08",
+      "lernziel": "LZ3",
+      "schwierigkeit": "mittel",
+      "text": "Ein Energieversorger entwickelt ein Modell zur Lastprognose. Geben Sie für jede Tätigkeit die Nummer der CRISP-DM-Phase an:\n\n1 = Business Understanding, 2 = Data Understanding, 3 = Data Preparation, 4 = Modeling, 5 = Evaluation, 6 = Deployment",
+      "teile": [
+        {
+          "label": "a",
+          "typ": "zahl",
+          "text": "Fehlende Zählerstände werden durch Werte vom Vortag ersetzt.",
+          "antwort": 3,
+          "toleranz": 0,
+          "beispielloesung": "3 – Data Preparation",
+          "punkte": 0.5
+        },
+        {
+          "label": "b",
+          "typ": "zahl",
+          "text": "Mit dem Netzbetrieb wird festgelegt, dass die Prognose höchstens 5 % vom Ist-Wert abweichen darf.",
+          "antwort": 1,
+          "toleranz": 0,
+          "beispielloesung": "1 – Business Understanding",
+          "punkte": 0.5
+        },
+        {
+          "label": "c",
+          "typ": "zahl",
+          "text": "Ein Random Forest und eine lineare Regression werden trainiert, und ihre Hyperparameter werden eingestellt.",
+          "antwort": 4,
+          "toleranz": 0,
+          "beispielloesung": "4 – Modeling",
+          "punkte": 0.5
+        },
+        {
+          "label": "d",
+          "typ": "zahl",
+          "text": "Es wird geprüft, ob das beste Modell die 5-%-Vorgabe über ein ganzes Jahr einhält.",
+          "antwort": 5,
+          "toleranz": 0,
+          "beispielloesung": "5 – Evaluation",
+          "punkte": 0.5
+        },
+        {
+          "label": "e",
+          "typ": "zahl",
+          "text": "Das Modell liefert täglich um 6 Uhr eine Prognose an das Leitsystem.",
+          "antwort": 6,
+          "toleranz": 0,
+          "beispielloesung": "6 – Deployment",
+          "punkte": 0.5
+        },
+        {
+          "label": "f",
+          "typ": "zahl",
+          "text": "Man stellt fest, dass ein Teil der Zähler nur stündlich statt viertelstündlich misst.",
+          "antwort": 2,
+          "toleranz": 0,
+          "beispielloesung": "2 – Data Understanding",
+          "erklaerung": "Probleme mit der Datenqualität zu erkennen gehört zum Data Understanding. Behoben werden sie erst in der Data Preparation.",
+          "punkte": 0.5
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-09",
+      "lernziel": "LZ3",
+      "schwierigkeit": "schwer",
+      "punkte": 3,
+      "typ": "freitext",
+      "text": "In der Evaluationsphase zeigt sich: Das Prognosemodell einer Supermarktkette ist für Filialen in Großstädten gut, für ländliche Filialen aber deutlich zu ungenau.\n\nZu welcher CRISP-DM-Phase würden Sie zurückgehen? Begründen Sie Ihre Antwort und nennen Sie eine konkrete nächste Maßnahme.",
+      "beispielloesung": "Mehrere Antworten sind vertretbar, wenn sie begründet sind. Zum Beispiel:\n\n- **Data Understanding:** Prüfen, ob für ländliche Filialen genug und vergleichbare Daten vorliegen. Möglicherweise sind sie unterrepräsentiert. Maßnahme: Die Datenmenge und Datenqualität je Filialtyp analysieren.\n- **Data Preparation oder Modeling:** Ein Merkmal „Filialtyp“ ergänzen oder ein eigenes Modell für ländliche Filialen trainieren.\n\nCRISP-DM ist ausdrücklich iterativ. Ein Rücksprung nach der Evaluation ist der vorgesehene Weg und kein Fehler im Projekt.",
+      "bewertung": [
+        {
+          "kriterium": "Nennt eine passende Phase für den Rücksprung (z. B. Data Understanding, Data Preparation oder Modeling)",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Begründet die Wahl nachvollziehbar",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Nennt eine konkrete nächste Maßnahme",
+          "punkte": 1
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-10",
+      "lernziel": "LZ3",
+      "schwierigkeit": "mittel",
+      "punkte": 2,
+      "typ": "multiple_choice",
+      "text": "Welche Aussagen zu KDD und CRISP-DM sind richtig? (mehrere Antworten möglich)",
+      "optionen": [
+        "CRISP-DM besteht aus sechs Phasen.",
+        "CRISP-DM ist ein streng linearer Prozess: Jede Phase wird genau einmal durchlaufen.",
+        "KDD (Knowledge Discovery in Databases) ist älter als CRISP-DM.",
+        "Das Bereinigen von Daten gehört bei CRISP-DM zur Phase Deployment."
+      ],
+      "richtig": [
+        0,
+        2
+      ],
+      "beispielloesung": "Richtig sind die erste und die dritte Aussage.",
+      "erklaerung": "CRISP-DM ist iterativ, Rücksprünge sind ausdrücklich vorgesehen. KDD stammt von 1996, CRISP-DM von 2000. Daten zu bereinigen gehört zur Data Preparation.",
+      "art": "wissen"
+    },
+    {
+      "id": "fds-intro-11",
+      "lernziel": "LZ1",
+      "schwierigkeit": "leicht",
+      "punkte": 2,
+      "typ": "multiple_choice",
+      "text": "Welche Aussagen zu Data Science, Machine Learning und KI sind richtig? (mehrere Antworten möglich)",
+      "optionen": [
+        "Data Science zielt darauf ab, Entscheidungen auf Basis von Erkenntnissen aus Daten zu verbessern.",
+        "Ein Data-Science-Projekt muss immer ein ML-Modell enthalten.",
+        "Ein Schachprogramm mit handprogrammierter Suche kann nach der verhaltensbasierten KI-Definition von Shepard als KI gelten, obwohl es nichts lernt.",
+        "Machine Learning eignet sich vor allem für Probleme, die sich leicht mit festen Regeln programmieren lassen."
+      ],
+      "richtig": [
+        0,
+        2
+      ],
+      "beispielloesung": "Richtig sind die erste und die dritte Aussage.",
+      "erklaerung": "Data Science kann auch ganz ohne Modell auskommen, etwa mit Auswertungen und Visualisierungen. Nach Shepard wird KI am Verhalten gemessen, nicht an der Methode (der EU AI Act ist enger und verlangt, dass das System aus Eingaben ableitet). ML lohnt sich gerade dann, wenn sich die Lösung schwer von Hand programmieren lässt.",
+      "art": "wissen"
+    },
+    {
+      "id": "fds-intro-12",
+      "lernziel": "LZ1",
+      "schwierigkeit": "leicht",
+      "punkte": 1,
+      "typ": "multiple_choice",
+      "text": "Ein Lagerroboter erhält für jede schnell und fehlerfrei zusammengestellte Bestellung eine Belohnung und für jeden Fehler einen Abzug. Mit der Zeit lernt er, welche Wege und Griffe sich lohnen. Welches Lernparadigma liegt vor?",
+      "optionen": [
+        "Supervised Learning",
+        "Unsupervised Learning",
+        "Reinforcement Learning"
+      ],
+      "richtig": [
+        2
+      ],
+      "beispielloesung": "Reinforcement Learning.",
+      "erklaerung": "Ein Agent handelt in einer Umgebung und lernt aus Belohnungen, die kumulierte Belohnung zu maximieren. Es gibt keine vorgegebenen richtigen Antworten wie beim Supervised Learning.",
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-13",
+      "lernziel": "LZ1",
+      "schwierigkeit": "leicht",
+      "punkte": 1,
+      "typ": "multiple_choice",
+      "text": "Ein Spamfilter wird mit 80.000 E-Mails trainiert, die jeweils als „Spam“ oder „kein Spam“ markiert sind. Welches Lernparadigma liegt vor?",
+      "optionen": [
+        "Supervised Learning",
+        "Unsupervised Learning",
+        "Reinforcement Learning"
+      ],
+      "richtig": [
+        0
+      ],
+      "beispielloesung": "Supervised Learning.",
+      "erklaerung": "Zu jeder Eingabe ist die erwartete Ausgabe (das Label) bekannt.",
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-14",
+      "lernziel": "LZ1",
+      "schwierigkeit": "leicht",
+      "punkte": 1,
+      "typ": "multiple_choice",
+      "text": "Ein Onlineshop möchte seine 40.000 Produktfotos nach visueller Ähnlichkeit gruppieren. Es gibt keine vorgegebenen Kategorien. Welcher Problemtyp liegt vor?",
+      "optionen": [
+        "Klassifikation",
+        "Regression",
+        "Clustering",
+        "Dimensionality Reduction",
+        "Anomaly Detection"
+      ],
+      "richtig": [
+        2
+      ],
+      "beispielloesung": "Clustering.",
+      "erklaerung": "Ähnliche Objekte werden ohne vordefinierte Labels zu Gruppen zusammengefasst.",
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-15",
+      "lernziel": "LZ1",
+      "schwierigkeit": "mittel",
+      "punkte": 1,
+      "typ": "multiple_choice",
+      "text": "Eine Produktionsanlage liefert pro Sekunde 300 Sensorwerte. Für die Überwachung sollen diese auf wenige aussagekräftige Größen verdichtet werden, ohne viel Information zu verlieren. Welcher Problemtyp liegt vor?",
+      "optionen": [
+        "Klassifikation",
+        "Regression",
+        "Clustering",
+        "Dimensionality Reduction",
+        "Anomaly Detection"
+      ],
+      "richtig": [
+        3
+      ],
+      "beispielloesung": "Dimensionality Reduction, zum Beispiel mit einer PCA.",
+      "erklaerung": "Die Zahl der Merkmale wird reduziert, während möglichst viel Information erhalten bleibt.",
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-16",
+      "lernziel": "LZ1",
+      "schwierigkeit": "mittel",
+      "text": "Ein Fahrradverleih mit 150 Stationen möchte seine Daten nutzen. Ordnen Sie jedem Vorhaben den passenden Problemtyp zu.",
+      "teile": [
+        {
+          "label": "a",
+          "typ": "multiple_choice",
+          "punkte": 1,
+          "text": "Die Zahl der ausgeliehenen Räder je Station für morgen vorhersagen.",
+          "optionen": [
+            "Klassifikation",
+            "Regression",
+            "Clustering",
+            "Dimensionality Reduction",
+            "Anomaly Detection"
+          ],
+          "richtig": [
+            1
+          ],
+          "beispielloesung": "Regression (stetige bzw. metrische Zielgröße)."
+        },
+        {
+          "label": "b",
+          "typ": "multiple_choice",
+          "punkte": 1,
+          "text": "Räder mit ungewöhnlichen Sensordaten (z. B. auffällige Vibrationen) als möglicherweise defekt markieren.",
+          "optionen": [
+            "Klassifikation",
+            "Regression",
+            "Clustering",
+            "Dimensionality Reduction",
+            "Anomaly Detection"
+          ],
+          "richtig": [
+            4
+          ],
+          "beispielloesung": "Anomaly Detection.",
+          "erklaerung": "Gesucht sind seltene Beobachtungen, die deutlich vom Großteil abweichen."
+        },
+        {
+          "label": "c",
+          "typ": "multiple_choice",
+          "punkte": 1,
+          "text": "Kundengruppen anhand ihres Nutzungsverhaltens finden, ohne die Gruppen vorher festzulegen.",
+          "optionen": [
+            "Klassifikation",
+            "Regression",
+            "Clustering",
+            "Dimensionality Reduction",
+            "Anomaly Detection"
+          ],
+          "richtig": [
+            2
+          ],
+          "beispielloesung": "Clustering."
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-17",
+      "lernziel": "LZ1",
+      "schwierigkeit": "leicht",
+      "punkte": 2,
+      "typ": "lueckentext",
+      "text": "Beim {{1}} lernt ein Modell aus Eingabedaten und den zugehörigen erwarteten Ausgaben (Labels).\n\nBeim {{2}} stehen nur Daten ohne Labels zur Verfügung, und das Verfahren sucht selbst nach Mustern.",
+      "luecken": [
+        [
+          "supervised learning",
+          "supervised",
+          "überwachtes lernen",
+          "ueberwachtes lernen"
+        ],
+        [
+          "unsupervised learning",
+          "unsupervised",
+          "unüberwachtes lernen",
+          "unueberwachtes lernen"
+        ]
+      ],
+      "beispielloesung": "1: Supervised Learning  \n2: Unsupervised Learning",
+      "art": "wissen"
+    },
+    {
+      "id": "fds-intro-18",
+      "lernziel": "LZ1",
+      "schwierigkeit": "mittel",
+      "punkte": 2,
+      "typ": "lueckentext",
+      "text": "Ein hypothetisches System, das Menschen in fast allen Bereichen übertrifft, auch in wissenschaftlicher Kreativität, Urteilsvermögen und sozialen Fähigkeiten, also weit über menschliches Niveau hinaus, nennt man {{1}}.\n\nAlle heute real eingesetzten KI-Systeme, etwa autonome Fahrzeuge oder Sprachassistenten, gehören zur Kategorie {{2}}.",
+      "luecken": [
+        [
+          "artificial super intelligence",
+          "asi",
+          "super intelligence",
+          "superintelligenz",
+          "künstliche superintelligenz"
+        ],
+        [
+          "artificial narrow intelligence",
+          "narrow ai",
+          "ani",
+          "weak ai",
+          "schwache ki",
+          "narrow intelligence"
+        ]
+      ],
+      "beispielloesung": "1: Artificial Super Intelligence  \n2: Artificial Narrow Intelligence (Narrow AI)",
+      "art": "wissen"
+    },
+    {
+      "id": "fds-intro-19",
+      "lernziel": "LZ1",
+      "schwierigkeit": "mittel",
+      "punkte": 3,
+      "typ": "freitext",
+      "text": "Eine Übersetzungs-App übersetzt Texte in 30 Sprachen besser als die meisten Menschen. Ein Zeitungsartikel nennt sie deshalb „ein Beispiel für allgemeine künstliche Intelligenz“.\n\nOrdnen Sie die App in Narrow, General oder Super Intelligence ein und begründen Sie, ob der Artikel recht hat.",
+      "beispielloesung": "Die App ist **Artificial Narrow Intelligence**: Sie ist in einer eng umrissenen Aufgabe (Übersetzen) besser als Menschen. Artificial General Intelligence müsste Menschen in *jeder* intellektuellen Aufgabe übertreffen, etwa auch beim Planen, Rechnen oder Urteilen in neuen Situationen. Der Artikel hat also nicht recht; Spitzenleistung in einer Aufgabe ist kein Zeichen für allgemeine Intelligenz.",
+      "bewertung": [
+        {
+          "kriterium": "Ordnet die App als Artificial Narrow Intelligence ein",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Erklärt, dass General AI Menschen bei jeder intellektuellen Aufgabe übertreffen müsste",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Zieht das Fazit, dass der Artikel nicht recht hat",
+          "punkte": 1
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-20",
+      "lernziel": "LZ1",
+      "schwierigkeit": "mittel",
+      "punkte": 2,
+      "typ": "multiple_choice",
+      "text": "Welche Merkmale nennt die Definition eines KI-Systems im EU AI Act (Art. 3(1))? (mehrere Antworten möglich)",
+      "optionen": [
+        "Es arbeitet mit unterschiedlichen Graden an Autonomie.",
+        "Es kann nach der Inbetriebnahme anpassungsfähig sein.",
+        "Es leitet aus seinen Eingaben ab, wie es Ausgaben wie Vorhersagen, Inhalte, Empfehlungen oder Entscheidungen erzeugt.",
+        "Es muss ein neuronales Netz verwenden."
+      ],
+      "richtig": [
+        0,
+        1,
+        2
+      ],
+      "beispielloesung": "Richtig sind die ersten drei Aussagen.",
+      "erklaerung": "Die Definition ist bewusst technikneutral: Ein bestimmtes Verfahren wie ein neuronales Netz wird nicht verlangt.",
+      "art": "wissen"
+    },
+    {
+      "id": "fds-intro-21",
+      "lernziel": "LZ1",
+      "schwierigkeit": "schwer",
+      "punkte": 2,
+      "typ": "multiple_choice",
+      "text": "Welche Systeme fallen am ehesten unter die Definition eines KI-Systems im EU AI Act? (mehrere Antworten möglich)",
+      "optionen": [
+        "Ein Kreditscoring, das aus Antragsdaten eine Ausfallwahrscheinlichkeit ableitet",
+        "Eine Tabellenkalkulation, die eine vom Nutzer eingegebene Formel ausrechnet",
+        "Ein Chatbot, der aus Kundenfragen passende Antworten erzeugt",
+        "Eine Fußgängerampel mit fester Schaltzeit"
+      ],
+      "richtig": [
+        0,
+        2
+      ],
+      "beispielloesung": "Das Kreditscoring und der Chatbot.",
+      "erklaerung": "Beide leiten aus Eingaben Ausgaben ab (Vorhersage bzw. Inhalt), die Entscheidungen beeinflussen. Tabellenkalkulation und Ampel führen nur fest vorgegebene Regeln aus.",
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-22",
+      "lernziel": "LZ1",
+      "schwierigkeit": "mittel",
+      "punkte": 3,
+      "typ": "freitext",
+      "text": "Ein Paketdienst möchte handschriftliche Postleitzahlen auf Paketen automatisch erkennen. Erklären Sie anhand der Definition von Machine Learning, warum hier ML statt konventioneller Programmierung sinnvoll ist.",
+      "beispielloesung": "ML ist laut Definition für komplexe Probleme gedacht, die sich mit konventioneller Programmierung schwer lösen lassen. Konventionell müsste man feste Regeln für jede Ziffer schreiben, etwa wie eine „7“ aussieht. Handschriften variieren aber stark (Neigung, Strichstärke, Schreibstil), sodass solche Regeln kaum vollständig formulierbar sind. Mit ML lernt ein Modell die Unterscheidung aus vielen gelabelten Beispielen, statt dass jemand sie von Hand beschreibt.",
+      "bewertung": [
+        {
+          "kriterium": "Bezieht sich auf die Definition: ML für Probleme, die sich konventionell schwer programmieren lassen",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Begründet, warum feste Regeln hier scheitern (Handschriften variieren stark)",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Erklärt, dass ein Modell die Unterscheidung aus gelabelten Beispielen lernt",
+          "punkte": 1
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-23",
+      "lernziel": "LZ1",
+      "schwierigkeit": "mittel",
+      "punkte": 2,
+      "typ": "freitext",
+      "text": "Erklären Sie den Unterschied zwischen Klassifikation und Clustering an einem selbst gewählten Beispiel.",
+      "beispielloesung": "Bei der **Klassifikation** sind die Klassen vorgegeben, und das Modell lernt aus gelabelten Beispielen, neue Objekte zuzuordnen (Supervised Learning). Beispiel: Kundenbewertungen als positiv oder negativ einordnen.\n\nBeim **Clustering** gibt es keine vorgegebenen Klassen; das Verfahren bildet selbst Gruppen ähnlicher Objekte (Unsupervised Learning). Beispiel: Kunden nach Kaufverhalten in Segmente einteilen, die man erst danach interpretiert.",
+      "bewertung": [
+        {
+          "kriterium": "Klassifikation: vorgegebene Klassen, gelabelte Daten, mit passendem Beispiel",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Clustering: keine vorgegebenen Klassen, Gruppen werden selbst gebildet, mit passendem Beispiel",
+          "punkte": 1
+        }
+      ],
+      "art": "wissen"
+    },
+    {
+      "id": "fds-intro-24",
+      "lernziel": "LZ1",
+      "schwierigkeit": "schwer",
+      "punkte": 4,
+      "typ": "freitext",
+      "text": "Die KI-Definition von Shepard (1964) bezeichnet ein Verhalten als intelligent, wenn wir es bei Menschen so nennen würden.\n\nNennen Sie je einen Vorteil und einen Nachteil dieser verhaltensbasierten Sichtweise und erläutern Sie den Nachteil an einem Beispiel.",
+      "beispielloesung": "**Vorteil:** Die Definition ist unabhängig von der Methode. Ein System mit festen Regeln kann ebenso KI sein wie ein lernendes System, man muss nicht ins Innere schauen.\n\n**Nachteil:** Was als „intelligent“ gilt, hängt von menschlicher Einschätzung ab und verschiebt sich mit der Zeit. Beispiel: Schachspielen oder Kopfrechnen galt einmal als Zeichen von Intelligenz; heute würde kaum jemand einen Taschenrechner als KI bezeichnen, obwohl er Rechenleistungen zeigt, die man bei Menschen intelligent nennen würde.",
+      "bewertung": [
+        {
+          "kriterium": "Nennt einen Vorteil, z. B. Unabhängigkeit von der Methode",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Nennt einen Nachteil, z. B. Abhängigkeit von menschlicher Einschätzung, die sich verschiebt",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Gibt ein passendes Beispiel",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Erläutert, wie das Beispiel den Nachteil zeigt",
+          "punkte": 1
+        }
+      ],
+      "art": "wissen"
+    },
+    {
+      "id": "fds-intro-25",
+      "lernziel": "LZ2",
+      "schwierigkeit": "leicht",
+      "punkte": 2,
+      "typ": "multiple_choice",
+      "text": "Welche der folgenden Anwendungsfälle sind **Regressionsprobleme**? (mehrere Antworten möglich)",
+      "optionen": [
+        "Die Lieferzeit einer Bestellung in Tagen vorhersagen",
+        "Vorhersagen, ob ein Kunde den Newsletter abbestellt",
+        "Den Verkaufspreis gebrauchter Gabelstapler schätzen",
+        "Die Sprache einer E-Mail erkennen (Deutsch, Englisch oder Französisch)"
+      ],
+      "richtig": [
+        0,
+        2
+      ],
+      "beispielloesung": "Regression sind die Lieferzeit und der Verkaufspreis.",
+      "erklaerung": "Beide Zielgrößen sind stetig. Newsletter-Abmeldung (ja/nein) und Spracherkennung (drei Klassen) sind Klassifikationsprobleme.",
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-26",
+      "lernziel": "LZ2",
+      "schwierigkeit": "leicht",
+      "punkte": 1,
+      "typ": "multiple_choice",
+      "text": "Ein Kino möchte für jeden Tag die erwartete Zahl der Besucher vorhersagen, um das Personal zu planen. Welcher Problemtyp liegt vor?",
+      "optionen": [
+        "Klassifikation",
+        "Regression",
+        "Clustering"
+      ],
+      "richtig": [
+        1
+      ],
+      "beispielloesung": "Regression.",
+      "erklaerung": "Die Besucherzahl ist eine metrische Zielgröße.",
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-27",
+      "lernziel": "LZ2",
+      "schwierigkeit": "leicht",
+      "punkte": 2,
+      "typ": "lueckentext",
+      "text": "Soll eine Zielgröße mit endlich vielen Kategorien vorhergesagt werden, spricht man von {{1}}. Ist die Zielgröße stetig, etwa ein Preis oder eine Temperatur, spricht man von {{2}}.",
+      "luecken": [
+        [
+          "klassifikation",
+          "classification"
+        ],
+        [
+          "regression"
+        ]
+      ],
+      "beispielloesung": "1: Klassifikation (Classification)  \n2: Regression",
+      "art": "wissen"
+    },
+    {
+      "id": "fds-intro-52",
+      "lernziel": "LZ2",
+      "schwierigkeit": "mittel",
+      "punkte": 2,
+      "typ": "multiple_choice",
+      "text": "Ein Versandhändler will Kundenrezensionen automatisch als „positiv“ oder „negativ“ einordnen. Bisher ist keine Rezension so markiert. Welche Aussagen treffen zu? (mehrere Antworten möglich)",
+      "optionen": [
+        "Für ein Supervised-Learning-Modell muss zunächst eine ausreichende Zahl von Rezensionen gelabelt werden.",
+        "Lässt man einen Teil der Rezensionen von zwei Personen unabhängig labeln, kann man die Qualität der Labels prüfen.",
+        "Labels werden nur für die Testdaten gebraucht, nicht für das Training.",
+        "Eine vorhandene Sternebewertung könnte als Ersatz-Label dienen."
+      ],
+      "richtig": [
+        0,
+        1,
+        3
+      ],
+      "beispielloesung": "Richtig sind die erste, zweite und vierte Aussage.",
+      "erklaerung": "Gelabelte Trainingsdaten sind beim Supervised Learning Pflicht und oft der größte Aufwand. Doppeltes Labeln zeigt, wie eindeutig die Labels sind. Manchmal lässt sich ein vorhandenes Merkmal (hier die Sterne) als Label nutzen, das spart Aufwand, ist aber nur eine Annäherung.",
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-53",
+      "lernziel": "LZ2",
+      "schwierigkeit": "leicht",
+      "punkte": 2,
+      "typ": "lueckentext",
+      "text": "Ein Modell soll den Verkaufspreis gebrauchter Fahrräder aus Marke, Alter und Zustand vorhersagen.\n\nDer Verkaufspreis ist dabei die {{1}}. Marke, Alter und Zustand sind die {{2}}, aus denen das Modell lernt.\n\n_Englische Fachbegriffe oder deutsche Entsprechung._",
+      "luecken": [
+        [
+          "zielgröße",
+          "zielgroesse",
+          "zielvariable",
+          "target",
+          "target variable",
+          "label",
+          "abhängige variable"
+        ],
+        [
+          "merkmale",
+          "features",
+          "feature",
+          "attribute",
+          "einflussgrößen",
+          "einflussgroessen",
+          "eingangsgrößen",
+          "prädiktoren",
+          "unabhängige variablen"
+        ]
+      ],
+      "beispielloesung": "1: Zielgröße (Target, Label)  \n2: Merkmale (Features)",
+      "erklaerung": "Die Zielgröße ist das, was vorhergesagt wird; die Merkmale sind die Eingaben. Weil der Preis stetig ist, handelt es sich um eine Regression.",
+      "art": "wissen"
+    },
+    {
+      "id": "fds-intro-54",
+      "lernziel": "LZ2",
+      "schwierigkeit": "mittel",
+      "punkte": 2,
+      "typ": "multiple_choice",
+      "text": "Von 250.000 Kartentransaktionen einer Bank sind 0,4 % Betrug. Ein Modell sagt für jede Transaktion „kein Betrug“ voraus. Welche Aussagen treffen zu? (mehrere Antworten möglich)",
+      "optionen": [
+        "Das Modell liegt in 99,6 % der Fälle richtig.",
+        "Das Modell ist trotzdem nutzlos, weil es keinen einzigen Betrugsfall erkennt.",
+        "Ein Anteil von 99,6 % richtigen Vorhersagen zeigt, dass das Problem gelöst ist.",
+        "Die Klassen sind stark unausgewogen (imbalanced); das ist eine typische Herausforderung bei der Betrugserkennung."
+      ],
+      "richtig": [
+        0,
+        1,
+        3
+      ],
+      "beispielloesung": "Richtig sind die erste, zweite und vierte Aussage.",
+      "erklaerung": "Bei sehr seltenen Fällen erreicht schon ein Modell, das immer die häufige Klasse vorhersagt, einen hohen Anteil richtiger Vorhersagen. Entscheidend ist aber, ob die seltenen Fälle erkannt werden. Deshalb braucht man genug Beispiele der seltenen Klasse oder Verfahren wie Anomaly Detection.",
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-55",
+      "lernziel": "LZ2",
+      "schwierigkeit": "mittel",
+      "punkte": 2,
+      "typ": "freitext",
+      "text": "Ein Online-Händler will beim Kauf vorhersagen, ob eine Bestellung zurückgeschickt wird. Ein Kollege schlägt als Merkmal „Retourenetikett gedruckt (ja/nein)“ vor, weil es im Testdatensatz fast perfekt mit den Retouren zusammenhängt.\n\nBewerten Sie den Vorschlag.",
+      "beispielloesung": "Der Vorschlag ist unbrauchbar. Das Retourenetikett wird erst **nach** dem Kauf gedruckt, wenn die Kundin die Rücksendung schon beschlossen hat. Zum Zeitpunkt der Vorhersage (beim Kauf) ist das Merkmal noch nicht bekannt. Das Modell wirkt im Test nur deshalb so gut, weil es die Antwort quasi mitgeliefert bekommt (*Data Leakage*); im Betrieb könnte es nichts vorhersagen.",
+      "erklaerung": "Merkmale müssen zum Vorhersagezeitpunkt verfügbar sein. Ein Merkmal, das selbst eine Folge der Zielgröße ist, verfälscht die Bewertung des Modells.",
+      "bewertung": [
+        {
+          "kriterium": "Erkennt, dass das Merkmal zum Vorhersagezeitpunkt (beim Kauf) noch nicht vorliegt bzw. eine Folge der Retoure ist",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Folgert, dass das gute Testergebnis täuscht und das Modell im Betrieb nicht funktioniert (Data Leakage)",
+          "punkte": 1
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-32",
+      "lernziel": "LZ2",
+      "schwierigkeit": "mittel",
+      "punkte": 2,
+      "typ": "multiple_choice",
+      "text": "Welche Aussagen zu Datenanforderungen und Herausforderungen von ML-Projekten sind richtig? (mehrere Antworten möglich)",
+      "optionen": [
+        "Für Supervised Learning braucht man Beispiele, bei denen die Zielgröße bekannt ist.",
+        "Mehr Merkmale verbessern ein Modell immer.",
+        "Historische Daten können Verzerrungen (Bias) enthalten, die das Modell übernimmt.",
+        "Wenn ein Modell im Test gut abschneidet, sind im Betrieb keine Probleme mehr zu erwarten."
+      ],
+      "richtig": [
+        0,
+        2
+      ],
+      "beispielloesung": "Richtig sind die erste und die dritte Aussage.",
+      "erklaerung": "Zusätzliche Merkmale können auch stören (Rauschen, Overfitting). Im Betrieb können sich die Daten verändern, sodass ein gutes Modell mit der Zeit schlechter wird.",
+      "art": "wissen"
+    },
+    {
+      "id": "fds-intro-33",
+      "lernziel": "LZ2",
+      "schwierigkeit": "mittel",
+      "punkte": 2,
+      "typ": "multiple_choice",
+      "text": "Welche der folgenden Punkte sind **Probleme der Datenqualität**? (mehrere Antworten möglich)",
+      "optionen": [
+        "Fehlende Werte in einzelnen Spalten",
+        "Gewichte teils in kg, teils in g erfasst",
+        "Doppelt erfasste Kundendatensätze",
+        "Das Modell hat sehr viele einstellbare Hyperparameter"
+      ],
+      "richtig": [
+        0,
+        1,
+        2
+      ],
+      "beispielloesung": "Die ersten drei Punkte.",
+      "erklaerung": "Hyperparameter betreffen das Modell, nicht die Daten.",
+      "art": "wissen"
+    },
+    {
+      "id": "fds-intro-34",
+      "lernziel": "LZ2",
+      "schwierigkeit": "mittel",
+      "text": "Ein Krankenhaus möchte Machine Learning einsetzen, um die Notaufnahme zu entlasten.",
+      "teile": [
+        {
+          "label": "a",
+          "typ": "freitext",
+          "punkte": 2,
+          "text": "Formulieren Sie einen Klassifikationsfall und nennen Sie die Zielgröße.",
+          "beispielloesung": "Zum Beispiel: Anhand von Vitalwerten und Symptomen bei der Aufnahme vorhersagen, ob ein Patient stationär aufgenommen werden muss (Zielgröße ja/nein). Alternativ: Einstufung in eine von fünf Dringlichkeitsstufen.",
+          "bewertung": [
+            {
+              "kriterium": "Plausibler Klassifikationsfall für die Notaufnahme",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Diskrete Zielgröße klar benannt",
+              "punkte": 1
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "typ": "freitext",
+          "punkte": 2,
+          "text": "Welche Daten bräuchte das Krankenhaus mindestens dafür?",
+          "beispielloesung": "Historische Fälle mit den Merkmalen zum Aufnahmezeitpunkt (Vitalwerte, Symptome, Alter, Vorerkrankungen) und der tatsächlichen Entscheidung bzw. dem Verlauf als Label – genug Fälle für jede Klasse.",
+          "bewertung": [
+            {
+              "kriterium": "Merkmale, die zum Aufnahmezeitpunkt bekannt sind (z. B. Vitalwerte, Symptome)",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Tatsächlicher Ausgang als Label, in ausreichender Zahl je Klasse",
+              "punkte": 1
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "typ": "freitext",
+          "punkte": 2,
+          "text": "Nennen Sie zwei Herausforderungen, die über die reine Modellierung hinausgehen.",
+          "beispielloesung": "Zum Beispiel: Datenschutz bei Gesundheitsdaten (DSGVO, Einwilligung); Haftung und Nachvollziehbarkeit, wenn das Modell falsch liegt; Akzeptanz beim medizinischen Personal; Einbindung in die Abläufe der Notaufnahme.",
+          "bewertung": [
+            {
+              "kriterium": "Erste Herausforderung jenseits der Modellierung (z. B. Datenschutz)",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Zweite Herausforderung jenseits der Modellierung (z. B. Haftung, Akzeptanz, Integration)",
+              "punkte": 1
+            }
+          ]
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-35",
+      "lernziel": "LZ2",
+      "schwierigkeit": "mittel",
+      "text": "Ein Logistikdienstleister plant ein ML-Projekt für seine Zustellung.",
+      "teile": [
+        {
+          "label": "a",
+          "typ": "freitext",
+          "punkte": 2,
+          "text": "Formulieren Sie einen Regressionsfall und nennen Sie die Zielgröße.",
+          "beispielloesung": "Zum Beispiel: Die Zustellzeit einer Tour in Minuten vorhersagen (Zielgröße Minuten).",
+          "bewertung": [
+            {
+              "kriterium": "Plausibler Regressionsfall in der Zustellung",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Stetige Zielgröße klar benannt",
+              "punkte": 1
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "typ": "freitext",
+          "punkte": 2,
+          "text": "Nennen Sie mindestens drei Merkmale, die für die Vorhersage nützlich sein könnten.",
+          "beispielloesung": "Zum Beispiel: Anzahl der Stopps, Gesamtstrecke, Wochentag und Uhrzeit, Wetter, Gebiet (Stadt/Land), Erfahrung des Fahrers.",
+          "bewertung": [
+            {
+              "kriterium": "Mindestens zwei plausible Merkmale",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Ein drittes plausibles Merkmal",
+              "punkte": 1
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "typ": "freitext",
+          "punkte": 2,
+          "text": "Nennen Sie eine Herausforderung, die erst im laufenden Betrieb auftreten kann.",
+          "beispielloesung": "Zum Beispiel: Die Daten verändern sich (Baustellen, neue Zustellgebiete, mehr Pakete vor Weihnachten), sodass das Modell mit der Zeit ungenauer wird und regelmäßig überprüft und neu trainiert werden muss.",
+          "bewertung": [
+            {
+              "kriterium": "Nennt eine Herausforderung im laufenden Betrieb (z. B. sich verändernde Daten)",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Erklärt die Folge oder Gegenmaßnahme (z. B. Modell wird ungenauer, regelmäßig prüfen und neu trainieren)",
+              "punkte": 1
+            }
+          ]
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-36",
+      "lernziel": "LZ2",
+      "schwierigkeit": "mittel",
+      "punkte": 3,
+      "typ": "freitext",
+      "text": "Ein Energieversorger möchte vorhersagen, ob ein Kunde seine nächste Rechnung nicht bezahlt. Welche Daten braucht er mindestens, und woher kommt das Label?",
+      "beispielloesung": "Benötigt werden historische Kundendaten zum Zeitpunkt der Rechnungsstellung (z. B. Vertragsart, Rechnungshöhe, bisheriges Zahlungsverhalten, Mahnungen, Vertragsdauer) über einen längeren Zeitraum.\n\nDas Label (bezahlt ja/nein) ergibt sich aus der Buchhaltung: Ob eine Rechnung innerhalb der Frist beglichen wurde. Wichtig ist, nur Informationen als Merkmale zu verwenden, die zum Vorhersagezeitpunkt schon bekannt sind.",
+      "bewertung": [
+        {
+          "kriterium": "Mehrere sinnvolle historische Merkmale zum Kunden bzw. zur Rechnung",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Erklärt, woher das Label kommt (Zahlungseingang, Buchhaltung)",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Beachtet, dass nur zum Vorhersagezeitpunkt bekannte Informationen verwendet werden dürfen",
+          "punkte": 1
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-37",
+      "lernziel": "LZ2",
+      "schwierigkeit": "schwer",
+      "punkte": 4,
+      "typ": "freitext",
+      "text": "Ein Maschinenbauer möchte vorhersagen, ob ein Kugellager in den nächsten 7 Tagen ausfällt. In 5 Jahren gab es bei seinen Kunden 12 dokumentierte Ausfälle.\n\nBeurteilen Sie die Datenlage für eine Klassifikation und schlagen Sie ein alternatives Vorgehen vor.",
+      "beispielloesung": "Für eine Klassifikation sind 12 Ausfälle viel zu wenige positive Beispiele; das Modell könnte kaum lernen, wie ein bevorstehender Ausfall aussieht, und die Klassen wären extrem unausgewogen.\n\nAlternativen: **Anomaly Detection** auf Sensordaten (Vibration, Temperatur) – das Modell lernt den Normalzustand und meldet Abweichungen; mehr Daten sammeln (weitere Kunden, Prüfstandsversuche); oder die Restlebensdauer aus physikalischen Modellen und Verschleißmessungen schätzen.",
+      "bewertung": [
+        {
+          "kriterium": "Erkennt, dass 12 Ausfälle zu wenige positive Beispiele sind",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Benennt das Problem unausgewogener Klassen",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Schlägt Anomaly Detection oder ein vergleichbares Verfahren vor",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Nennt eine weitere Alternative oder begründet den Vorschlag (z. B. mehr Daten, Prüfstand)",
+          "punkte": 1
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-38",
+      "lernziel": "LZ3",
+      "schwierigkeit": "leicht",
+      "punkte": 1,
+      "typ": "multiple_choice",
+      "text": "Mit welcher Phase beginnt ein Projekt nach CRISP-DM?",
+      "optionen": [
+        "Data Understanding",
+        "Business Understanding",
+        "Data Preparation",
+        "Modeling"
+      ],
+      "richtig": [
+        1
+      ],
+      "beispielloesung": "Business Understanding.",
+      "erklaerung": "Zuerst werden Ziel und Anforderungen geklärt und daraus eine konkrete Problemstellung abgeleitet.",
+      "art": "wissen"
+    },
+    {
+      "id": "fds-intro-39",
+      "lernziel": "LZ3",
+      "schwierigkeit": "leicht",
+      "punkte": 1,
+      "typ": "multiple_choice",
+      "text": "Ein Prognosemodell wird in das Dashboard der Vertriebsleitung eingebunden und liefert dort jeden Morgen aktuelle Zahlen. Zu welcher CRISP-DM-Phase gehört das?",
+      "optionen": [
+        "Modeling",
+        "Evaluation",
+        "Deployment",
+        "Data Preparation"
+      ],
+      "richtig": [
+        2
+      ],
+      "beispielloesung": "Deployment.",
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-40",
+      "lernziel": "LZ3",
+      "schwierigkeit": "leicht",
+      "punkte": 1,
+      "typ": "zahl",
+      "text": "Aus wie vielen Hauptphasen besteht CRISP-DM?",
+      "antwort": 6,
+      "toleranz": 0,
+      "beispielloesung": "6 Phasen: Business Understanding, Data Understanding, Data Preparation, Modeling, Evaluation, Deployment.",
+      "art": "wissen"
+    },
+    {
+      "id": "fds-intro-41",
+      "lernziel": "LZ3",
+      "schwierigkeit": "leicht",
+      "punkte": 1,
+      "typ": "lueckentext",
+      "text": "CRISP-DM steht für CRoss-Industry Standard Process for {{1}}.",
+      "luecken": [
+        [
+          "data mining"
+        ]
+      ],
+      "beispielloesung": "Data Mining",
+      "art": "wissen"
+    },
+    {
+      "id": "fds-intro-42",
+      "lernziel": "LZ3",
+      "schwierigkeit": "mittel",
+      "punkte": 3,
+      "typ": "lueckentext",
+      "text": "In CRISP-DM folgt auf Business Understanding die Phase {{1}}, danach kommt {{2}}. Auf Modeling folgt {{3}}.",
+      "luecken": [
+        [
+          "data understanding",
+          "datenverständnis",
+          "datenverstaendnis"
+        ],
+        [
+          "data preparation",
+          "datenaufbereitung",
+          "datenvorbereitung"
+        ],
+        [
+          "evaluation",
+          "evaluierung",
+          "bewertung"
+        ]
+      ],
+      "beispielloesung": "1: Data Understanding  \n2: Data Preparation  \n3: Evaluation",
+      "art": "wissen"
+    },
+    {
+      "id": "fds-intro-43",
+      "lernziel": "LZ3",
+      "schwierigkeit": "mittel",
+      "text": "Ein Onlineshop möchte seine Retourenquote senken. Geben Sie für jede Tätigkeit die Nummer der CRISP-DM-Phase an:\n\n1 = Business Understanding, 2 = Data Understanding, 3 = Data Preparation, 4 = Modeling, 5 = Evaluation, 6 = Deployment",
+      "teile": [
+        {
+          "label": "a",
+          "typ": "zahl",
+          "punkte": 0.5,
+          "text": "Mit der Geschäftsleitung wird festgelegt, dass die Retourenquote innerhalb eines Jahres um 10 % sinken soll.",
+          "antwort": 1,
+          "toleranz": 0,
+          "beispielloesung": "1 – Business Understanding"
+        },
+        {
+          "label": "b",
+          "typ": "zahl",
+          "punkte": 0.5,
+          "text": "Auffällige Bestellwerte von über 1 Mio. € werden entdeckt und als mögliches Datenqualitätsproblem notiert.",
+          "antwort": 2,
+          "toleranz": 0,
+          "beispielloesung": "2 – Data Understanding"
+        },
+        {
+          "label": "c",
+          "typ": "zahl",
+          "punkte": 0.5,
+          "text": "Die Produktkategorie wird für das Modell in numerische Merkmale umgewandelt.",
+          "antwort": 3,
+          "toleranz": 0,
+          "beispielloesung": "3 – Data Preparation"
+        },
+        {
+          "label": "d",
+          "typ": "zahl",
+          "punkte": 0.5,
+          "text": "Das Modell warnt Kunden direkt im Checkout, wenn eine Größe häufig zurückgeschickt wird.",
+          "antwort": 6,
+          "toleranz": 0,
+          "beispielloesung": "6 – Deployment"
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-44",
+      "lernziel": "LZ3",
+      "schwierigkeit": "mittel",
+      "text": "Eine Stadtverwaltung entwickelt einen Chatbot für Bürgeranfragen. Geben Sie für jede Tätigkeit die Nummer der CRISP-DM-Phase an:\n\n1 = Business Understanding, 2 = Data Understanding, 3 = Data Preparation, 4 = Modeling, 5 = Evaluation, 6 = Deployment",
+      "teile": [
+        {
+          "label": "a",
+          "typ": "zahl",
+          "punkte": 0.5,
+          "text": "In Interviews mit Sachbearbeitern wird geklärt, welche Anfragen am häufigsten sind und woran man Erfolg misst.",
+          "antwort": 1,
+          "toleranz": 0,
+          "beispielloesung": "1 – Business Understanding"
+        },
+        {
+          "label": "b",
+          "typ": "zahl",
+          "punkte": 0.5,
+          "text": "Mehrere Sprachmodelle werden ausprobiert und ihre Einstellungen angepasst.",
+          "antwort": 4,
+          "toleranz": 0,
+          "beispielloesung": "4 – Modeling"
+        },
+        {
+          "label": "c",
+          "typ": "zahl",
+          "punkte": 0.5,
+          "text": "Vor der Einführung wird an 500 gesammelten Testanfragen geprüft, ob der Chatbot wie vereinbart mindestens 70 % der Anfragen korrekt beantwortet.",
+          "antwort": 5,
+          "toleranz": 0,
+          "beispielloesung": "5 – Evaluation"
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-45",
+      "lernziel": "LZ3",
+      "schwierigkeit": "mittel",
+      "punkte": 2,
+      "typ": "multiple_choice",
+      "text": "Welche Aussagen zu CRISP-DM sind richtig? (mehrere Antworten möglich)",
+      "optionen": [
+        "CRISP-DM ist branchenübergreifend angelegt.",
+        "In der Evaluation wird nur die technische Genauigkeit geprüft, nicht das Geschäftsziel.",
+        "Ergebnis des Deployments kann auch ein Bericht oder eine Präsentation sein.",
+        "Data Understanding umfasst die Datensammlung und erste Analysen der Daten."
+      ],
+      "richtig": [
+        0,
+        2,
+        3
+      ],
+      "beispielloesung": "Richtig sind die erste, dritte und vierte Aussage.",
+      "erklaerung": "In der Evaluation werden die Modelle gerade im Hinblick auf das Ziel aus dem Business Understanding bewertet und verglichen.",
+      "art": "wissen"
+    },
+    {
+      "id": "fds-intro-46",
+      "lernziel": "LZ3",
+      "schwierigkeit": "mittel",
+      "punkte": 3,
+      "typ": "freitext",
+      "text": "Die Phase Data Preparation gilt in vielen Projekten als besonders aufwendig. Begründen Sie das und nennen Sie zwei typische Tätigkeiten dieser Phase.",
+      "beispielloesung": "Rohdaten liegen selten in der Form vor, die ein Verfahren braucht: Sie stammen aus verschiedenen Systemen, enthalten Fehler und Lücken und müssen erst zu einem finalen Datensatz zusammengeführt werden. Das ist viel Handarbeit und oft schwer zu automatisieren.\n\nTypische Tätigkeiten: fehlende Werte behandeln, Daten bereinigen (Dubletten, Ausreißer, Einheiten), Tabellen zusammenführen, Merkmale erzeugen oder transformieren (z. B. Kategorien kodieren, skalieren).",
+      "bewertung": [
+        {
+          "kriterium": "Begründet den Aufwand (verschiedene Quellen, Fehler, Lücken, viel Handarbeit)",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Erste typische Tätigkeit der Data Preparation",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Zweite typische Tätigkeit der Data Preparation",
+          "punkte": 1
+        }
+      ],
+      "art": "wissen"
+    },
+    {
+      "id": "fds-intro-47",
+      "lernziel": "LZ3",
+      "schwierigkeit": "mittel",
+      "punkte": 3,
+      "typ": "freitext",
+      "text": "Vergleichen Sie KDD (Knowledge Discovery in Databases) und CRISP-DM: Nennen Sie eine Gemeinsamkeit und einen Unterschied.",
+      "beispielloesung": "**Gemeinsamkeit:** Beide beschreiben den Weg von Rohdaten zu nutzbarem Wissen in mehreren Schritten (Auswahl, Vorverarbeitung, Modellierung bzw. Data Mining, Bewertung) und sehen Iterationen vor.\n\n**Unterschied:** CRISP-DM beginnt ausdrücklich mit dem Business Understanding und endet mit dem Deployment, ist also stärker auf den Einsatz im Unternehmen ausgerichtet. KDD (1996) ist älter, eher wasserfallartig aufgebaut und stärker auf den Analyseprozess selbst fokussiert.",
+      "bewertung": [
+        {
+          "kriterium": "Nennt eine zutreffende Gemeinsamkeit",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Nennt einen zutreffenden Unterschied",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Erläutert den Unterschied (z. B. Business Understanding und Deployment, Alter, Ausrichtung)",
+          "punkte": 1
+        }
+      ],
+      "art": "wissen"
+    },
+    {
+      "id": "fds-intro-48",
+      "lernziel": "LZ3",
+      "schwierigkeit": "mittel",
+      "punkte": 2,
+      "typ": "freitext",
+      "text": "Warum werden Prozessmodelle wie CRISP-DM in Unternehmen häufig angepasst oder erweitert? Nennen Sie ein Beispiel für eine Erweiterung.",
+      "beispielloesung": "Die Prozessmodelle müssen zu den praktischen Engineering-Prozessen des Unternehmens passen, etwa zu agiler Softwareentwicklung, IT-Betrieb oder Projektmanagement. CRISP-DM sagt zu diesen Themen wenig.\n\nBeispiel: **ASUM-DM** (Analytics Solutions Unified Method) erweitert CRISP-DM unter anderem um Projektmanagement und den Betrieb der Lösung.",
+      "bewertung": [
+        {
+          "kriterium": "Begründet mit der Anpassung an praktische Engineering-Prozesse des Unternehmens",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Nennt ein Beispiel wie ASUM-DM",
+          "punkte": 1
+        }
+      ],
+      "art": "wissen"
+    },
+    {
+      "id": "fds-intro-49",
+      "lernziel": "LZ3",
+      "schwierigkeit": "schwer",
+      "punkte": 3,
+      "typ": "freitext",
+      "text": "Im Data Understanding stellt ein Team fest, dass die Zielgröße, die im Projektauftrag vorhergesagt werden soll, im Unternehmen gar nicht erfasst wird. Wie sollte das Team nach CRISP-DM vorgehen?",
+      "beispielloesung": "Das Team sollte zum **Business Understanding** zurückgehen; CRISP-DM sieht diesen Rücksprung zwischen den ersten beiden Phasen ausdrücklich vor. Mit dem Auftraggeber wird geklärt, ob sich die Zielgröße künftig erfassen lässt, ob eine verwandte, vorhandene Größe als Ersatz taugt, oder ob die Problemstellung angepasst werden muss. Einfach mit anderen Daten weiterzumodellieren würde am eigentlichen Ziel vorbeigehen.",
+      "bewertung": [
+        {
+          "kriterium": "Nennt den Rücksprung zum Business Understanding",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Begründet ihn (iteratives Vorgehen, ursprüngliches Ziel so nicht erreichbar)",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Nennt eine konkrete Option (Zielgröße erfassen, Ersatzgröße, Ziel anpassen)",
+          "punkte": 1
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-intro-50",
+      "lernziel": "LZ3",
+      "schwierigkeit": "schwer",
+      "punkte": 4,
+      "typ": "freitext",
+      "text": "Ein Start-up sagt: „Wir haben schon jede Menge Daten – lass uns direkt mit dem Modellieren anfangen.“\n\nNennen Sie mit Bezug auf CRISP-DM drei Risiken dieses Vorgehens.",
+      "beispielloesung": "1. **Kein klares Ziel:** Ohne Business Understanding ist unklar, welches Problem gelöst werden soll und woran Erfolg gemessen wird; in der Evaluation fehlt der Maßstab.\n2. **Unbekannte Datenqualität:** Ohne Data Understanding bleiben Lücken, Fehler oder fehlende Zielgrößen unentdeckt; das Modell lernt dann aus fehlerhaften Daten.\n3. **Unbrauchbares Ergebnis:** Ohne Blick auf Deployment und Anforderungen entsteht womöglich ein Modell, das sich nicht in die Abläufe integrieren lässt oder dessen Vorhersagen niemand nutzt.",
+      "bewertung": [
+        {
+          "kriterium": "Risiko: kein klares Ziel bzw. Erfolgsmaß",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Risiko: unbekannte Datenqualität",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Risiko: Ergebnis lässt sich nicht einsetzen oder wird nicht genutzt",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Bezieht die Risiken auf die übersprungenen CRISP-DM-Phasen",
+          "punkte": 1
+        }
+      ],
+      "art": "anwenden"
+    }
+  ]
+}

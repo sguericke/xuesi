@@ -1,0 +1,1843 @@
+{
+  "titel": "Explorative Datenanalyse: Preprocessing, Ausreißer und PCA",
+  "vorlesung": "fds_eda.tex",
+  "lernziele": [
+    {
+      "id": "LZ1",
+      "kurz": "EDA und Preprocessing",
+      "text": "Zweck der Exploratory Data Analysis, passende Visualisierungen sowie die Schritte des Data Preprocessing und ihre Rolle für die Datenqualität beschreiben"
+    },
+    {
+      "id": "LZ2",
+      "kurz": "Ausreißer erkennen",
+      "text": "Noise und Outlier unterscheiden und Ausreißer mit der Quartilsmethode (Interquartile Method, Tukey's Method) identifizieren"
+    },
+    {
+      "id": "LZ3",
+      "kurz": "Varianz und Kovarianz",
+      "text": "Varianz, Kovarianz und Kovarianzmatrix erklären, berechnen und interpretieren"
+    },
+    {
+      "id": "LZ4",
+      "kurz": "PCA: Prinzip und Schritte",
+      "text": "Prinzip und Schritte der Principal Component Analysis sowie die Rolle der Dimensionsreduktion im Unsupervised Learning beschreiben"
+    },
+    {
+      "id": "LZ5",
+      "kurz": "PCA interpretieren",
+      "text": "PCA-Ergebnisse interpretieren, insbesondere erklärte Varianz und Hauptkomponenten"
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "fds-eda-01",
+      "lernziel": "LZ1",
+      "schwierigkeit": "leicht",
+      "text": "Ein Fahrradverleih hat zwei Jahre Ausleihdaten gesammelt und möchte später die Nachfrage je Station vorhersagen. Zuerst soll eine **Exploratory Data Analysis (EDA)** durchgeführt werden.\n\nWelche Ziele verfolgt die EDA in diesem Projekt? (mehrere Antworten möglich)",
+      "typ": "multiple_choice",
+      "optionen": [
+        "Muster und Trends in der Nachfrage erkennen, z. B. Saisonalität",
+        "Fehlende Werte und Duplikate in den Ausleihdaten finden",
+        "Die Hyperparameter des späteren Prognosemodells optimieren",
+        "Auffällige Werte (Ausreißer) entdecken, etwa Ausleihen mit 300 Stunden Dauer",
+        "Das fertige Modell in der App des Verleihs bereitstellen"
+      ],
+      "richtig": [
+        0,
+        1,
+        3
+      ],
+      "beispielloesung": "Richtig sind Muster/Trends erkennen, fehlende Werte und Duplikate finden sowie Ausreißer entdecken.",
+      "erklaerung": "EDA dient dem ersten Verständnis der Daten: Muster, Anomalien, Ausreißer und fehlende Daten. Hyperparameter-Tuning gehört zum Modeling, die Bereitstellung zum Deployment.",
+      "punkte": 2,
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-eda-02",
+      "lernziel": "LZ1",
+      "schwierigkeit": "leicht",
+      "text": "Ergänzen Sie die Lücken.\n\nIn CRISP-DM gehört die Exploratory Data Analysis zur Phase {{1}}.\n\nClustering und Dimensionsreduktion lernen nur aus den Daten selbst und brauchen keine Labels. Sie sind daher Beispiele für {{2}}.\n\n_Englische Fachbegriffe oder deutsche Entsprechung._",
+      "punkte": 2,
+      "typ": "lueckentext",
+      "luecken": [
+        [
+          "data understanding",
+          "datenverständnis",
+          "datenverstaendnis"
+        ],
+        [
+          "unsupervised learning",
+          "unüberwachtes lernen",
+          "unueberwachtes lernen",
+          "unsupervised"
+        ]
+      ],
+      "beispielloesung": "1: Data Understanding  \n2: Unsupervised Learning",
+      "erklaerung": "Im Data Understanding verschafft man sich einen ersten Überblick über die Daten. Verfahren ohne Labels zählen zum Unsupervised Learning.",
+      "art": "wissen"
+    },
+    {
+      "id": "fds-eda-03",
+      "lernziel": "LZ1",
+      "schwierigkeit": "mittel",
+      "text": "Eine Bäckereikette mit zwölf Filialen wertet ihre Verkaufsdaten aus. Wählen Sie jeweils die **am besten geeignete** Visualisierung.",
+      "teile": [
+        {
+          "typ": "multiple_choice",
+          "text": "Wie häufig kommen welche Tagesumsätze einer einzelnen Filiale vor (Verteilung der 365 Tageswerte eines Jahres, nicht der zeitliche Verlauf)?",
+          "optionen": [
+            "Histogramm",
+            "Kreisdiagramm",
+            "Heatmap",
+            "Scatter Plot"
+          ],
+          "richtig": [
+            0
+          ],
+          "beispielloesung": "Histogramm.",
+          "erklaerung": "Ein Histogramm zeigt die Verteilung einer stetigen Variable: Lage, Streuung, Schiefe und auffällige Werte.",
+          "punkte": 1,
+          "label": "a"
+        },
+        {
+          "typ": "multiple_choice",
+          "text": "Hängt der Umsatz an einem Tag mit der Außentemperatur zusammen?",
+          "optionen": [
+            "Kreisdiagramm",
+            "Scatter Plot",
+            "Balkendiagramm je Wochentag",
+            "Boxplot des Umsatzes"
+          ],
+          "richtig": [
+            1
+          ],
+          "beispielloesung": "Scatter Plot (Streudiagramm).",
+          "erklaerung": "Für den Zusammenhang zweier stetiger Variablen trägt man eine gegen die andere auf.",
+          "punkte": 1,
+          "label": "b"
+        },
+        {
+          "typ": "multiple_choice",
+          "text": "Wie unterscheiden sich die Tagesumsätze der zwölf Filialen in Lage und Streuung?",
+          "optionen": [
+            "Liniendiagramm über die Zeit",
+            "Boxplots nebeneinander, einer je Filiale",
+            "Ein einziges Histogramm über alle Filialen",
+            "Kreisdiagramm der Jahresumsätze"
+          ],
+          "richtig": [
+            1
+          ],
+          "beispielloesung": "Boxplots nebeneinander (side-by-side boxplots).",
+          "erklaerung": "Nebeneinanderliegende Boxplots vergleichen Median, Quartile und Ausreißer mehrerer Gruppen auf einen Blick.",
+          "punkte": 1,
+          "label": "c"
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-eda-04",
+      "lernziel": "LZ1",
+      "schwierigkeit": "mittel",
+      "text": "In der Studierendenverwaltung einer Hochschule fallen folgende Probleme auf. Ordnen Sie jedes Problem dem **Faktor der Datenqualität** zu, der verletzt ist.",
+      "teile": [
+        {
+          "typ": "multiple_choice",
+          "text": "Bei auffällig vielen Studierenden ist der 01.01. als Geburtstag eingetragen, weil das Formular dieses Datum vorschlägt.",
+          "optionen": [
+            "Accuracy",
+            "Timeliness",
+            "Interpretability",
+            "Believability"
+          ],
+          "richtig": [
+            0
+          ],
+          "beispielloesung": "Accuracy (Genauigkeit).",
+          "erklaerung": "Die Werte sind falsch, sehen aber gültig aus. Man spricht von *disguised missing data*: Eigentlich fehlt der Wert.",
+          "punkte": 1,
+          "label": "a"
+        },
+        {
+          "typ": "multiple_choice",
+          "text": "Ein Fachbereich kodiert den Studiengang als „WI“, ein anderer als „Wirtschaftsinf.“, ein dritter mit der Nummer 412.",
+          "optionen": [
+            "Completeness",
+            "Consistency",
+            "Timeliness",
+            "Accuracy"
+          ],
+          "richtig": [
+            1
+          ],
+          "beispielloesung": "Consistency (Konsistenz).",
+          "erklaerung": "Dieselbe Sache wird unterschiedlich kodiert. Das muss vor der Analyse vereinheitlicht werden.",
+          "punkte": 1,
+          "label": "b"
+        },
+        {
+          "typ": "multiple_choice",
+          "text": "Exmatrikulationen werden erst am Semesterende übertragen; eine Auswertung im Mai zählt noch Studierende, die längst gegangen sind.",
+          "optionen": [
+            "Timeliness",
+            "Interpretability",
+            "Consistency",
+            "Believability"
+          ],
+          "richtig": [
+            0
+          ],
+          "beispielloesung": "Timeliness (Aktualität).",
+          "erklaerung": "Die Daten sind zum Zeitpunkt der Nutzung nicht aktuell.",
+          "punkte": 1,
+          "label": "c"
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-eda-05",
+      "lernziel": "LZ1",
+      "schwierigkeit": "mittel",
+      "text": "Ein Energieversorger will aus den Viertelstundenwerten von 50.000 Smart Metern Verbrauchsmuster ableiten. Die Daten kommen aus mehreren Systemen, enthalten Lücken und sind sehr umfangreich.\n\nNennen Sie die **vier Hauptaufgaben des Data Preprocessing** und geben Sie zu jeder ein passendes Beispiel aus diesem Projekt.",
+      "typ": "freitext",
+      "punkte": 4,
+      "beispielloesung": "1. **Data Cleaning:** Fehlende Viertelstundenwerte auffüllen, offensichtliche Messfehler (z. B. negative Verbräuche) korrigieren oder entfernen.\n2. **Data Integration:** Zählerdaten mit Stammdaten (Tarif, Haushaltsgröße) aus dem Abrechnungssystem zusammenführen.\n3. **Data Reduction:** Viertelstundenwerte zu Stundenwerten aggregieren oder eine Stichprobe der Zähler ziehen.\n4. **Data Transformation:** Verbräuche normalisieren, damit große und kleine Haushalte vergleichbar werden.",
+      "erklaerung": "Die vier Aufgaben nach Han et al.: Cleaning, Integration, Reduction, Transformation. Die Beispiele müssen zur jeweiligen Aufgabe passen; viele andere sind möglich.",
+      "bewertung": [
+        {
+          "kriterium": "Data Cleaning mit passendem Beispiel",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Data Integration mit passendem Beispiel",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Data Reduction mit passendem Beispiel",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Data Transformation mit passendem Beispiel",
+          "punkte": 1
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-eda-06",
+      "lernziel": "LZ1",
+      "schwierigkeit": "leicht",
+      "text": "Welche der folgenden Maßnahmen gehören nach der Einteilung der Vorlesung zur **Data Reduction**? (mehrere Antworten möglich)\n\nKreuzen Sie alle zutreffenden an.",
+      "typ": "multiple_choice",
+      "optionen": [
+        "Principal Component Analysis (PCA)",
+        "Fehlende Werte durch den Median ersetzen",
+        "Attribute Subset Selection (nur relevante Merkmale behalten)",
+        "Sampling (Stichprobe ziehen)",
+        "Zwei Kundendatenbanken zusammenführen",
+        "Tagesumsätze zu Monatsumsätzen aggregieren"
+      ],
+      "richtig": [
+        0,
+        2,
+        3,
+        5
+      ],
+      "beispielloesung": "Richtig sind PCA, Attribute Subset Selection, Sampling und Aggregation.",
+      "erklaerung": "Data Reduction verkleinert die Daten (weniger Merkmale oder weniger Zeilen), ohne wesentliche Information zu verlieren. Fehlende Werte ersetzen ist Data Cleaning, Datenbanken zusammenführen ist Data Integration. Die Vorlesung zählt Data Aggregation (z. B. Tages- zu Monatswerten) zur Data Reduction.",
+      "punkte": 2,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-eda-07",
+      "lernziel": "LZ1",
+      "schwierigkeit": "mittel",
+      "text": "Ein Fitness-Tracker zeichnet jede Minute die Herzfrequenz auf. Bei etwa 4 % der Minuten fehlt der Wert, weil das Armband zu locker saß.\n\nNennen Sie **zwei** Möglichkeiten, mit den fehlenden Werten umzugehen, und je einen Nachteil.",
+      "typ": "freitext",
+      "punkte": 4,
+      "beispielloesung": "1. **Zeilen mit fehlendem Wert löschen:** einfach, aber man verliert Daten, und die Lücken treten womöglich gerade bei Bewegung auf (verzerrte Stichprobe).\n2. **Mit einem statistischen Wert auffüllen** (z. B. Median oder Mittelwert der Person): erhält alle Zeilen, glättet aber echte Schwankungen und unterschätzt die Streuung.\n\nWeitere Möglichkeit: aus Nachbarwerten interpolieren (gut bei Zeitreihen, versagt bei längeren Lücken).",
+      "erklaerung": "Missing Values gehören zum Data Cleaning. Jede Methode hat Folgen für die spätere Analyse; welche passt, hängt davon ab, warum die Werte fehlen.",
+      "bewertung": [
+        {
+          "kriterium": "Erste sinnvolle Methode genannt",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Zutreffender Nachteil der ersten Methode",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Zweite, andere Methode genannt",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Zutreffender Nachteil der zweiten Methode",
+          "punkte": 1
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-eda-08",
+      "lernziel": "LZ1",
+      "schwierigkeit": "schwer",
+      "text": "Eine Buchhandlung führt die Verkaufsdaten ihrer Ladengeschäfte (Kassensystem) und ihres Online-Shops zusammen, um das Kaufverhalten zu analysieren.\n\nBeschreiben Sie **zwei typische Probleme**, die bei dieser Data Integration auftreten können, und je einen Preprocessing-Schritt, der sie behebt.",
+      "typ": "freitext",
+      "punkte": 4,
+      "beispielloesung": "1. **Unterschiedliche Kodierung:** Das Kassensystem führt Artikel über die ISBN, der Shop über eine interne Artikelnummer. → Eine Zuordnungstabelle anlegen und auf einen gemeinsamen Schlüssel abbilden.\n2. **Duplikate:** Dieselbe Kundin ist in beiden Systemen mit leicht anderer Schreibweise gespeichert. → Datensätze abgleichen (z. B. über E-Mail und Name) und zusammenführen.\n\nWeitere: abweichende Einheiten oder Formate (Brutto/Netto, Datumsformate) → vereinheitlichen.",
+      "erklaerung": "Data Integration führt Daten aus mehreren Quellen zusammen. Dabei entstehen typischerweise Inkonsistenzen (Codes, Einheiten, Formate) und Redundanzen (Duplikate).",
+      "bewertung": [
+        {
+          "kriterium": "Erstes realistisches Integrationsproblem beschrieben",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Passender Schritt zur Behebung des ersten Problems",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Zweites, anderes Integrationsproblem beschrieben",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Passender Schritt zur Behebung des zweiten Problems",
+          "punkte": 1
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-eda-09",
+      "lernziel": "LZ1",
+      "schwierigkeit": "mittel",
+      "text": "Welche Aussagen zur Exploratory Data Analysis sind richtig? (mehrere Antworten möglich)\n\nKreuzen Sie alle zutreffenden an.",
+      "typ": "multiple_choice",
+      "optionen": [
+        "EDA findet vor der Modellbildung statt und kann sich im Projekt mehrfach wiederholen.",
+        "EDA ist nur möglich, wenn die Daten Labels enthalten.",
+        "Quantile, Duplikate und Korrelationen sind typische Kennzahlen, um Daten zu beschreiben.",
+        "Eine gute Visualisierung kann Messfehler und Ausreißer sofort sichtbar machen.",
+        "Wenn die EDA keine Auffälligkeiten zeigt, sind die Daten garantiert fehlerfrei."
+      ],
+      "richtig": [
+        0,
+        2,
+        3
+      ],
+      "beispielloesung": "Richtig sind die erste, dritte und vierte Aussage.",
+      "erklaerung": "EDA braucht keine Labels; sie beschreibt die Daten selbst. Sie ist iterativ und zeigt Probleme, kann aber nie beweisen, dass keine Fehler mehr in den Daten stecken.",
+      "punkte": 2,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-eda-10",
+      "lernziel": "LZ1",
+      "schwierigkeit": "leicht",
+      "text": "Ein Hotel stellt Ihnen eine Tabelle mit 80.000 Buchungen (Anreise, Nächte, Zimmerkategorie, Preis, Storno ja/nein) zur Verfügung.\n\nNennen Sie **vier** Kennzahlen oder Prüfungen, mit denen Sie sich im Rahmen der EDA einen ersten Überblick verschaffen.",
+      "typ": "freitext",
+      "punkte": 2,
+      "beispielloesung": "Zum Beispiel: Wertebereich (Minimum/Maximum) der Nächte, Mittelwert und Standardabweichung des Preises, Quantile des Preises (Boxplot), Anzahl fehlender Werte je Spalte, Anzahl Duplikate, Trend der Buchungen über die Zeit, Korrelation zwischen Preis und Nächten, Anteil der Stornos.",
+      "erklaerung": "Die Vorlesung nennt u. a. Intervalle, Mittelwerte, Standardabweichungen, Quantile, Trends, Duplikate und Korrelationen. Jede sinnvolle, auf den Datensatz bezogene Kennzahl zählt.",
+      "bewertung": [
+        {
+          "kriterium": "Zwei sinnvolle Kennzahlen/Prüfungen genannt",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Zwei weitere, verschiedene Kennzahlen/Prüfungen genannt",
+          "punkte": 1
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-eda-11",
+      "lernziel": "LZ1",
+      "schwierigkeit": "leicht",
+      "text": "Eine Kantine erfasst Gerichte, Preise und verkaufte Portionen. Ein Ausschnitt der Tabelle (leere Zellen = fehlender Wert):\n\n| Gericht | Preis (€) | Portionen |\n|---|---|---|\n| Linsensuppe | 3,20 | 85 |\n| Pasta | | 120 |\n| | 4,10 | 64 |\n| Curry | | 97 |",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Wie viele Werte fehlen in diesem Ausschnitt insgesamt?",
+          "antwort": 3,
+          "toleranz": 0,
+          "beispielloesung": "**3**: ein Gerichtname und zwei Preise.",
+          "erklaerung": "Fehlende Werte je Spalte zu zählen gehört zu den ersten Prüfungen jeder EDA.",
+          "punkte": 0.5,
+          "label": "a"
+        },
+        {
+          "typ": "multiple_choice",
+          "text": "Zu welcher Aufgabe des Data Preprocessing gehört es, die fehlenden Preise zu ergänzen, z. B. aus der Preisliste der Kantine?",
+          "optionen": [
+            "Data Cleaning",
+            "Data Integration",
+            "Data Reduction",
+            "Data Transformation"
+          ],
+          "richtig": [
+            0
+          ],
+          "beispielloesung": "Data Cleaning.",
+          "erklaerung": "Fehlende Werte auffüllen, Fehler korrigieren und Inkonsistenzen beheben gehört zum Data Cleaning.",
+          "punkte": 1,
+          "label": "b"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-eda-12",
+      "lernziel": "LZ2",
+      "schwierigkeit": "leicht",
+      "text": "Welche Aussagen zu **Noise** und **Outliers** sind richtig? (mehrere Antworten möglich)\n\nKreuzen Sie alle zutreffenden an.",
+      "typ": "multiple_choice",
+      "optionen": [
+        "Noise bezeichnet fehlerhafte Attributwerte oder falsch vergebene Labels.",
+        "Jeder Ausreißer ist ein Messfehler und sollte gelöscht werden.",
+        "Ausreißer können auch aus echter Variation in der Population stammen.",
+        "Ausreißer enthalten oft interessante Informationen über das System.",
+        "Ob man einen Ausreißer entfernt, sollte von seiner Ursache abhängen."
+      ],
+      "richtig": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "beispielloesung": "Richtig sind alle Aussagen außer der zweiten.",
+      "erklaerung": "Outlier ist der weitere Begriff: Er umfasst Fehler, aber auch echte, abweichende Fälle. Deshalb erst die Ursache klären, dann entscheiden.",
+      "punkte": 2,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-eda-13",
+      "lernziel": "LZ2",
+      "schwierigkeit": "mittel",
+      "text": "Ein Pizza-Lieferdienst hat an einem Abend folgende Lieferzeiten in Minuten gemessen:\n\n$$27, 18, 31, 22, 62, 25, 35, 30$$\n\nBestimmen Sie die Quartile als Median der unteren bzw. oberen Hälfte der sortierten Werte.",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie das erste Quartil $Q_1$.",
+          "antwort": 23.5,
+          "toleranz": 0.01,
+          "beispielloesung": "Sortiert: 18, 22, 25, 27, 30, 31, 35, 62. Untere Hälfte 18, 22, 25, 27 → $Q_1 = (22+25)/2 = 23,5$.",
+          "erklaerung": "Bei acht Werten besteht jede Hälfte aus vier Werten; der Median einer Hälfte ist der Mittelwert der beiden mittleren.",
+          "punkte": 1,
+          "einheit": "min",
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie das dritte Quartil $Q_3$.",
+          "antwort": 33.0,
+          "toleranz": 0.01,
+          "beispielloesung": "Obere Hälfte 30, 31, 35, 62 → $Q_3 = (31+35)/2 = 33$.",
+          "erklaerung": "Der extreme Wert 62 verschiebt $Q_3$ kaum – Quartile sind robust.",
+          "punkte": 1,
+          "einheit": "min",
+          "label": "b"
+        },
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie die obere Grenze des **Inner Fence** $Q_3 + 1{,}5 \\cdot IQR$.",
+          "antwort": 47.25,
+          "toleranz": 0.01,
+          "beispielloesung": "$IQR = 33 - 23,5 = 9,5$, also $Q_3 + 1{,}5 \\cdot IQR = 33 + 14,25 = 47,25$.",
+          "erklaerung": "Werte oberhalb dieser Grenze sind mindestens mögliche Ausreißer.",
+          "punkte": 1,
+          "einheit": "min",
+          "label": "c"
+        },
+        {
+          "typ": "multiple_choice",
+          "text": "Wie ist die Lieferzeit von 62 Minuten einzuordnen?",
+          "optionen": [
+            "Kein Ausreißer",
+            "Möglicher Ausreißer (zwischen Inner und Outer Fence)",
+            "Wahrscheinlicher Ausreißer (außerhalb des Outer Fence)"
+          ],
+          "richtig": [
+            2
+          ],
+          "beispielloesung": "Wahrscheinlicher Ausreißer: Outer Fence oben $= 33 + 3 \\cdot 9,5 = 61,5 < 62$.",
+          "erklaerung": "Ein wahrscheinlicher Ausreißer wird sowohl von der Interquartile Method als auch von Tukey's Method entfernt.",
+          "punkte": 1,
+          "label": "d"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-eda-14",
+      "lernziel": "LZ2",
+      "schwierigkeit": "mittel",
+      "text": "Der Boxplot zeigt die Akkulaufzeit eines Smartphone-Modells in Stunden (300 Testgeräte). Lesen Sie die benötigten Werte ab.",
+      "abbildung": {
+        "datei": "abbildungen/eda_boxplot_akku.svg",
+        "beschreibung": "Horizontaler Boxplot der Akkulaufzeit in Stunden: Box von 14 bis 20 h, Median 17 h, Whisker von 9 bis 27 h, ein einzelner Punkt bei 31 h."
+      },
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie die **untere** Grenze des Outer Fence, $Q_1 - 3 \\cdot IQR$.",
+          "antwort": -4,
+          "toleranz": 0.01,
+          "beispielloesung": "Abgelesen: $Q_1 = 14$, $Q_3 = 20$ (Ränder der Box). $IQR = 6$, also $14 - 3 \\cdot 6 = -4$.",
+          "erklaerung": "Die Formel liefert hier einen negativen Wert.",
+          "punkte": 1,
+          "einheit": "h",
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Ab welcher Laufzeit gilt ein Gerät als **wahrscheinlicher** Ausreißer nach **oben**, den **Tukey's Method** entfernt? Geben Sie die Grenze an.",
+          "antwort": 38,
+          "toleranz": 0.01,
+          "beispielloesung": "$Q_3 + 3 \\cdot IQR = 20 + 18 = 38$: Geräte mit **mehr als 38 h** gelten als wahrscheinliche Ausreißer.",
+          "erklaerung": "Tukey's Method entfernt nur wahrscheinliche Ausreißer, also Werte außerhalb des Outer Fence.",
+          "punkte": 1,
+          "einheit": "h",
+          "label": "b"
+        },
+        {
+          "typ": "freitext",
+          "text": "Was bedeutet das Ergebnis aus a) für Ausreißer nach unten?",
+          "beispielloesung": "Eine Laufzeit kann nicht negativ sein. Nach Tukey's Method kann es daher **keine** Ausreißer nach unten geben – auch ein Gerät mit 0 h liegt innerhalb des Outer Fence. Defekte Geräte mit sehr kurzer Laufzeit fallen so nicht auf; dafür wäre z. B. der Inner Fence ($14 - 9 = 5$ h) oder ein fachliches Kriterium nötig.",
+          "erklaerung": "Die Fences sind symmetrisch um die Box. Bei schiefen, nach unten begrenzten Größen greift die untere Grenze oft nicht.",
+          "punkte": 2,
+          "bewertung": [
+            {
+              "kriterium": "Erkennt, dass keine Ausreißer nach unten möglich sind (negative Laufzeit unmöglich)",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Folgerung oder Alternative genannt (z. B. kurze Laufzeiten bleiben unentdeckt, Inner Fence/fachliche Grenze nutzen)",
+              "punkte": 1
+            }
+          ],
+          "label": "c"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-eda-15",
+      "lernziel": "LZ2",
+      "schwierigkeit": "mittel",
+      "text": "Ein Wert $v$ liegt zwischen dem Inner Fence und dem Outer Fence, also z. B. $Q_3 + 1{,}5 \\cdot IQR < v \\le Q_3 + 3 \\cdot IQR$.\n\nWelche Aussagen sind richtig? (mehrere Antworten möglich)",
+      "typ": "multiple_choice",
+      "optionen": [
+        "$v$ ist ein möglicher Ausreißer (possible outlier).",
+        "Die Interquartile Method entfernt $v$.",
+        "Tukey's Method entfernt $v$.",
+        "$v$ ist ein wahrscheinlicher Ausreißer (probable outlier).",
+        "Tukey's Method ist zurückhaltender als die Interquartile Method und entfernt höchstens gleich viele Werte."
+      ],
+      "richtig": [
+        0,
+        1,
+        4
+      ],
+      "beispielloesung": "Richtig: möglicher Ausreißer; die Interquartile Method entfernt ihn; Tukey's Method entfernt höchstens gleich viele Werte.",
+      "erklaerung": "Die Interquartile Method entfernt mögliche **und** wahrscheinliche Ausreißer, Tukey's Method nur wahrscheinliche (außerhalb des Outer Fence).",
+      "punkte": 2,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-eda-16",
+      "lernziel": "LZ2",
+      "schwierigkeit": "mittel",
+      "text": "Eine Hausarztpraxis notiert an einem Vormittag die Wartezeiten von sechs Patienten (in Minuten):\n\n$$14, 3, 16, 12, 18, 15$$\n\nBestimmen Sie die Quartile als Median der unteren bzw. oberen Hälfte der sortierten Werte.",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie die **untere** Grenze des Inner Fence, $Q_1 - 1{,}5 \\cdot IQR$.",
+          "antwort": 6.0,
+          "toleranz": 0.01,
+          "beispielloesung": "Sortiert: 3, 12, 14, 15, 16, 18. $Q_1 = 12$ (Median von 3, 12, 14), $Q_3 = 16$ (Median von 15, 16, 18), $IQR = 4$, also $12 - 6 = 6$.",
+          "erklaerung": "Bei sechs Werten hat jede Hälfte drei Werte; ihr Median ist der mittlere.",
+          "punkte": 1.5,
+          "einheit": "min",
+          "label": "a"
+        },
+        {
+          "typ": "multiple_choice",
+          "text": "Wie ist die Wartezeit von 3 Minuten einzuordnen?",
+          "optionen": [
+            "Kein Ausreißer",
+            "Möglicher Ausreißer",
+            "Wahrscheinlicher Ausreißer"
+          ],
+          "richtig": [
+            1
+          ],
+          "beispielloesung": "Möglicher Ausreißer: Outer Fence unten $= 12 - 3 \\cdot 4 = 0 \\le 3 < 6$.",
+          "erklaerung": "Der Wert liegt zwischen Outer und Inner Fence.",
+          "punkte": 1,
+          "label": "b"
+        },
+        {
+          "typ": "zahl",
+          "text": "Wie viele Werte entfernt **Tukey's Method**?",
+          "antwort": 0,
+          "toleranz": 0,
+          "beispielloesung": "**Keinen**: Tukey's Method entfernt nur wahrscheinliche Ausreißer, und alle Werte liegen innerhalb des Outer Fence $[0;\\ 28]$.",
+          "erklaerung": "Die Interquartile Method würde dagegen die 3 entfernen.",
+          "punkte": 1,
+          "label": "c"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-eda-17",
+      "lernziel": "LZ2",
+      "schwierigkeit": "mittel",
+      "text": "Ein Logistiker misst die Paketgewichte in einem Verteilzentrum. Ein einziges falsch erfasstes Paket mit 9.000 kg statt 9 kg gerät in die Daten.\n\nErklären Sie, warum die Grenzen aus Inner und Outer Fence dadurch kaum verändert werden, und was der Unterschied zwischen dem Faktor 1,5 und dem Faktor 3 bedeutet.",
+      "typ": "freitext",
+      "punkte": 3,
+      "beispielloesung": "Die Fences beruhen auf $Q_1$, $Q_3$ und dem $IQR$. Diese Quartile hängen nur von der **Reihenfolge** der mittleren Werte ab; ob der größte Wert 9 kg oder 9.000 kg beträgt, verschiebt $Q_3$ höchstens um eine Position. Die Grenzen sind also **robust** gegenüber einzelnen Extremwerten, und das falsche Paket fällt klar auf.\n\nDer Faktor **1,5** ergibt den Inner Fence: Werte außerhalb sind **mögliche** Ausreißer (Interquartile Method entfernt sie). Der Faktor **3** ergibt den Outer Fence: Werte außerhalb sind **wahrscheinliche** Ausreißer (auch Tukey's Method entfernt sie).",
+      "erklaerung": "Grenzen aus Minimum und Maximum würden sich dagegen durch den einen Fehler völlig verschieben.",
+      "bewertung": [
+        {
+          "kriterium": "Fences beruhen auf Quartilen bzw. IQR",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Quartile ändern sich durch einen einzelnen Extremwert kaum (robust), Begründung",
+          "punkte": 1
+        },
+        {
+          "kriterium": "1,5 → mögliche Ausreißer (Inner Fence), 3 → wahrscheinliche Ausreißer (Outer Fence)",
+          "punkte": 1
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-eda-18",
+      "lernziel": "LZ2",
+      "schwierigkeit": "mittel",
+      "text": "Ein Bürogebäude misst stündlich seinen Stromverbrauch. In einer Nacht im Dezember liegt der Wert dreimal so hoch wie sonst nachts; die Quartilsmethode markiert ihn als wahrscheinlichen Ausreißer. Ein Kollege möchte ihn „einfach löschen“.\n\nWie gehen Sie vor? Begründen Sie.",
+      "typ": "freitext",
+      "punkte": 3,
+      "beispielloesung": "Erst die **Ursache klären**, z. B. bei der Haustechnik nachfragen. Ist es ein **Messfehler** (Zählerausfall, falscher Übertrag), wird der Wert korrigiert oder entfernt. Ist er **echt** (z. B. Serverwartung oder Heizungsstörung), bleibt er drin: Er enthält wichtige Information, etwa für die Erkennung von Störungen, und ihn zu löschen würde die Daten verzerren.",
+      "erklaerung": "Ausreißer sind nicht automatisch Fehler. Laut Vorlesung entscheidet die Ursache über die Maßnahme.",
+      "bewertung": [
+        {
+          "kriterium": "Fordert, zuerst die Ursache zu klären",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Messfehler → korrigieren oder entfernen",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Echter Wert → behalten, weil informativ (Begründung)",
+          "punkte": 1
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-eda-19",
+      "lernziel": "LZ2",
+      "schwierigkeit": "schwer",
+      "text": "Die Bearbeitungszeiten von zehn Support-Tickets betrugen (in Stunden):\n\n$$8, 3, 26, 5, 2, 17, 4, 7, 3, 6$$\n\nBestimmen Sie die Quartile als Median der unteren bzw. oberen Hälfte der sortierten Werte.",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie den Interquartilsabstand $IQR$.",
+          "antwort": 5,
+          "toleranz": 0.01,
+          "beispielloesung": "Sortiert: 2, 3, 3, 4, 5, 6, 7, 8, 17, 26. $Q_1 = 3$ (Median von 2, 3, 3, 4, 5), $Q_3 = 8$ (Median von 6, 7, 8, 17, 26), $IQR = 5$.",
+          "erklaerung": "Bei zehn Werten hat jede Hälfte fünf Werte; ihr Median ist der dritte Wert.",
+          "punkte": 1.5,
+          "einheit": "h",
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Wie viele Werte entfernt die **Interquartile Method**?",
+          "antwort": 2,
+          "toleranz": 0,
+          "beispielloesung": "Inner Fence: $[3 - 7{,}5;\\ 8 + 7{,}5] = [-4{,}5;\\ 15{,}5]$. Außerhalb liegen 17 und 26 → **2 Werte**.",
+          "erklaerung": "Die Interquartile Method entfernt alle Werte außerhalb des Inner Fence.",
+          "punkte": 1.5,
+          "label": "b"
+        },
+        {
+          "typ": "zahl",
+          "text": "Wie viele Werte entfernt **Tukey's Method**?",
+          "antwort": 1,
+          "toleranz": 0,
+          "beispielloesung": "Outer Fence oben: $8 + 3 \\cdot 5 = 23$. Nur 26 liegt darüber → **1 Wert**. 17 ist nur ein möglicher Ausreißer.",
+          "erklaerung": "Tukey's Method entfernt nur wahrscheinliche Ausreißer.",
+          "punkte": 1,
+          "label": "c"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-eda-20",
+      "lernziel": "LZ2",
+      "schwierigkeit": "leicht",
+      "text": "Was zeigt ein klassischer **Boxplot** nach Tukey? (mehrere Antworten möglich)\n\nKreuzen Sie alle zutreffenden an.",
+      "typ": "multiple_choice",
+      "optionen": [
+        "Die Box reicht vom ersten zum dritten Quartil und enthält die mittleren 50 % der Daten.",
+        "Der Strich in der Box ist der Mittelwert.",
+        "Die Länge der Box entspricht dem Interquartilsabstand.",
+        "Einzeln eingezeichnete Punkte jenseits der Whisker sind auffällige Werte (mögliche oder wahrscheinliche Ausreißer).",
+        "Die Breite der Box gibt die Anzahl der Beobachtungen an."
+      ],
+      "richtig": [
+        0,
+        2,
+        3
+      ],
+      "beispielloesung": "Richtig sind die erste, dritte und vierte Aussage.",
+      "erklaerung": "Der Strich in der Box ist der **Median** ($Q_2$), nicht der Mittelwert. Die Breite hat beim klassischen Boxplot keine Bedeutung. Die Whisker reichen bis zum extremsten Wert innerhalb des Inner Fence ($1{,}5 \\cdot IQR$); alles darüber hinaus wird als Punkt gezeichnet.",
+      "punkte": 2,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-eda-21",
+      "lernziel": "LZ2",
+      "schwierigkeit": "schwer",
+      "text": "Ein Immobilienportal untersucht Wohnungen mit den Merkmalen Wohnfläche (m²) und Kaltmiete (€). Die markierte Wohnung W mit 32 m² und 1.450 € Kaltmiete taucht weder im Boxplot der Fläche noch im Boxplot der Miete als Ausreißer auf.\n\nErklären Sie, warum sie trotzdem ein Ausreißer sein kann und wie man sie entdeckt.",
+      "abbildung": {
+        "datei": "abbildungen/eda_scatter_wohnungen.svg",
+        "beschreibung": "Scatter Plot Wohnfläche gegen Kaltmiete von 60 Wohnungen: Die Punkte bilden ein ansteigendes Band (größere Wohnung, höhere Miete). Die markierte Wohnung W (32 m², 1.450 €) liegt weit oberhalb des Bandes im linken Bereich."
+      },
+      "typ": "freitext",
+      "punkte": 4,
+      "beispielloesung": "Boxplots sind **univariat**: Sie prüfen jedes Merkmal einzeln. 32 m² ist eine normale Fläche, 1.450 € eine normale Miete – erst die **Kombination** ist ungewöhnlich (über 45 €/m²). Solche **multivariaten** Ausreißer erkennt man z. B. im **Scatter Plot** Fläche gegen Miete, wo der Punkt weit abseits der Punktwolke liegt, oder über ein abgeleitetes Merkmal wie den Quadratmeterpreis.",
+      "erklaerung": "Die Vorlesung stellt univariable (Boxplot) und multivariable (Scatter Plot) Ausreißersuche gegenüber.",
+      "bewertung": [
+        {
+          "kriterium": "Boxplot prüft nur ein Merkmal (univariat)",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Erst die Kombination der Werte ist ungewöhnlich",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Begriff multivariater Ausreißer oder sinngemäß",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Geeignete Methode: Scatter Plot oder abgeleitetes Merkmal (€/m²)",
+          "punkte": 1
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-eda-22",
+      "lernziel": "LZ2",
+      "schwierigkeit": "leicht",
+      "text": "In 200 Cafés einer Stadt wurde der Preis für einen Espresso erhoben. Der Boxplot fasst die Preise zusammen.",
+      "abbildung": {
+        "datei": "abbildungen/eda_boxplot_espresso.svg",
+        "beschreibung": "Horizontaler Boxplot des Espressopreises in Euro: Box von 1,20 bis 2,00 €, Median 1,60 €, Whisker von 0,90 bis 2,80 €, ein einzelner Punkt bei 3,80 €."
+      },
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie die obere Grenze des Inner Fence.",
+          "antwort": 3.2,
+          "toleranz": 0.01,
+          "beispielloesung": "$IQR = 0{,}80$, also $2{,}00 + 1{,}5 \\cdot 0{,}80 = 3,20$ €.",
+          "erklaerung": "Inner Fence: $Q_3 + 1{,}5 \\cdot IQR$; $Q_1$ und $Q_3$ sind die Ränder der Box.",
+          "punkte": 1,
+          "einheit": "€",
+          "label": "a"
+        },
+        {
+          "typ": "multiple_choice",
+          "text": "Ein Café verlangt 3,80 € (Kreis im Boxplot). Wie ist dieser Preis einzuordnen?",
+          "optionen": [
+            "Kein Ausreißer",
+            "Möglicher Ausreißer",
+            "Wahrscheinlicher Ausreißer"
+          ],
+          "richtig": [
+            1
+          ],
+          "beispielloesung": "Möglicher Ausreißer: $3{,}20 < 3{,}80 \\le 4,40$ (Outer Fence).",
+          "erklaerung": "Er liegt zwischen Inner und Outer Fence; die Interquartile Method würde ihn entfernen, Tukey's Method nicht.",
+          "punkte": 1,
+          "label": "b"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-eda-23",
+      "lernziel": "LZ3",
+      "schwierigkeit": "leicht",
+      "text": "Ein Sportverein zählt an fünf Tagen die Neuanmeldungen: $X = \\{4, 8, 6, 2, 10\\}$.",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie die (Stichproben-)Varianz $\\tilde{s}^2 = \\frac{1}{N-1}\\sum (x_i - \\bar{x})^2$.",
+          "antwort": 10.0,
+          "toleranz": 0.01,
+          "beispielloesung": "$\\bar{x} = 6$; Abweichungen $-2, 2, 0, -4, 4$; Quadrate $4 + 4 + 0 + 16 + 16 = 40$; $\\tilde{s}^2 = 40/4 = 10$.",
+          "erklaerung": "Die Stichprobenvarianz teilt durch $N-1$, nicht durch $N$.",
+          "punkte": 1.5,
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Wie groß ist die Standardabweichung (zwei Nachkommastellen)?",
+          "antwort": 3.162278,
+          "toleranz": 0.01,
+          "beispielloesung": "$\\tilde{s} = \\sqrt{10} = 3,16$.",
+          "erklaerung": "Die Standardabweichung hat wieder die Einheit der Daten (Anmeldungen).",
+          "punkte": 0.5,
+          "label": "b"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-eda-24",
+      "lernziel": "LZ3",
+      "schwierigkeit": "mittel",
+      "text": "Ein Online-Händler vergleicht seine Werbeausgaben $X$ (in Tsd. €) mit den Bestellungen $Y$ (in Tsd.) in fünf Wochen:\n\n| Woche | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|\n| $X$ | 1 | 2 | 3 | 4 | 5 |\n| $Y$ | 3 | 5 | 4 | 8 | 10 |",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie die (Stichproben-)Kovarianz $cov(X, Y) = \\frac{1}{N-1}\\sum (x_i - \\bar{x})(y_i - \\bar{y})$.",
+          "antwort": 4.25,
+          "toleranz": 0.01,
+          "beispielloesung": "$\\bar{x} = 3$, $\\bar{y} = 6$. Produkte der Abweichungen: $(-2)(-3) + (-1)(-1) + 0 \\cdot (-2) + 1 \\cdot 2 + 2 \\cdot 4 = 6 + 1 + 0 + 2 + 8 = 17$; $cov = 17/4 = 4{,}25$.",
+          "erklaerung": "Erst die Mittelwerte, dann die Abweichungsprodukte, dann durch $N-1$ teilen.",
+          "punkte": 2,
+          "label": "a"
+        },
+        {
+          "typ": "multiple_choice",
+          "text": "Welche Aussagen folgen aus dem Ergebnis? (mehrere Antworten möglich)",
+          "optionen": [
+            "Höhere Werbeausgaben gehen tendenziell mit mehr Bestellungen einher.",
+            "Der Zusammenhang ist stark, weil 4,25 deutlich größer als 1 ist.",
+            "Die Werbung verursacht die zusätzlichen Bestellungen.",
+            "Wie stark der Zusammenhang ist, lässt sich aus der Kovarianz allein nicht ablesen."
+          ],
+          "richtig": [
+            0,
+            3
+          ],
+          "beispielloesung": "Richtig sind die erste und die vierte Aussage.",
+          "erklaerung": "Das Vorzeichen zeigt die Richtung. Die Größe hängt von den Einheiten ab; für die Stärke braucht man die Korrelation. Kausalität lässt sich aus Kovarianz ohnehin nicht folgern.",
+          "punkte": 1,
+          "label": "b"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-eda-25",
+      "lernziel": "LZ3",
+      "schwierigkeit": "mittel",
+      "text": "Welche Aussagen zur Kovarianz sind richtig? (mehrere Antworten möglich)\n\nKreuzen Sie alle zutreffenden an.",
+      "typ": "multiple_choice",
+      "optionen": [
+        "Eine negative Kovarianz bedeutet: Ist $X$ überdurchschnittlich, ist $Y$ tendenziell unterdurchschnittlich.",
+        "Rechnet man $X$ von Metern in Zentimeter um, verhundertfacht sich $cov(X, Y)$.",
+        "Eine Kovarianz von 0 bedeutet, dass $X$ und $Y$ in keinerlei Zusammenhang stehen.",
+        "$cov(X, X)$ ist die Varianz von $X$.",
+        "Die Kovarianz liegt immer zwischen $-1$ und $1$."
+      ],
+      "richtig": [
+        0,
+        1,
+        3
+      ],
+      "beispielloesung": "Richtig sind die erste, zweite und vierte Aussage.",
+      "erklaerung": "Kovarianz 0 heißt nur: kein **linearer** Zusammenhang (ein U-förmiger ist möglich). Zwischen $-1$ und $1$ liegt der Korrelationskoeffizient, nicht die Kovarianz.",
+      "punkte": 2,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-eda-26",
+      "lernziel": "LZ3",
+      "schwierigkeit": "leicht",
+      "text": "Ein Datensatz hat die vier Merkmale Alter, Laufleistung, Preis und Leistung von Gebrauchtwagen. Ergänzen Sie.\n\nDie Kovarianzmatrix hat {{1}} Zeilen. Auf ihrer Diagonale stehen die {{2}} der einzelnen Merkmale. Weil $cov(X, Y) = cov(Y, X)$ gilt, ist die Matrix {{3}}.",
+      "typ": "lueckentext",
+      "punkte": 1.5,
+      "luecken": [
+        [
+          "4",
+          "vier"
+        ],
+        [
+          "varianzen",
+          "varianz",
+          "variances",
+          "variance"
+        ],
+        [
+          "symmetrisch",
+          "symmetric"
+        ]
+      ],
+      "beispielloesung": "1: 4  \n2: Varianzen  \n3: symmetrisch",
+      "erklaerung": "Bei $d$ Merkmalen ist die Kovarianzmatrix $d \\times d$. Diagonale = Varianzen, außerhalb = Kovarianzen, gespiegelt an der Diagonale.",
+      "art": "wissen"
+    },
+    {
+      "id": "fds-eda-27",
+      "lernziel": "LZ3",
+      "schwierigkeit": "schwer",
+      "text": "Eine Studierende hat für die Merkmale Lernzeit [h/Woche], Schlafdauer [h/Nacht] und Kaffee [Tassen/Tag] (in dieser Reihenfolge) folgende Kovarianzmatrix berechnet:\n\n$$C = \\begin{bmatrix} 25 & -3 & 6 \\\\ -3 & -1{,}5 & -2 \\\\ 8 & -2 & 4 \\end{bmatrix}$$",
+      "teile": [
+        {
+          "typ": "multiple_choice",
+          "text": "Welche Aussagen über $C$ sind richtig? (mehrere Antworten möglich)",
+          "optionen": [
+            "Der Eintrag $-1{,}5$ auf der Diagonale ist unmöglich.",
+            "Die Einträge 6 und 8 zeigen, dass die Matrix falsch berechnet ist.",
+            "Die negative Kovarianz zwischen Lernzeit und Schlafdauer ist unmöglich.",
+            "Weil 25 der größte Wert ist, ist die Lernzeit das wichtigste Merkmal."
+          ],
+          "richtig": [
+            0,
+            1
+          ],
+          "beispielloesung": "Richtig sind die ersten beiden Aussagen.",
+          "erklaerung": "Auf der Diagonale stehen Varianzen, und eine Varianz ist nie negativ. Eine Kovarianzmatrix ist symmetrisch, also müssten $C_{13}$ und $C_{31}$ gleich sein. Negative Kovarianzen sind dagegen normal; und eine große Varianz sagt nichts über Wichtigkeit.",
+          "punkte": 2,
+          "label": "a"
+        },
+        {
+          "typ": "freitext",
+          "text": "Lassen Sie den unmöglichen Diagonaleintrag $-1{,}5$ weg und gehen Sie für Lernzeit–Kaffee von einer positiven Kovarianz aus (ob 6 oder 8, ist offen; das Vorzeichen ist in beiden Fällen gleich).\n\nInterpretieren Sie die Varianz der Lernzeit und die Vorzeichen der drei Kovarianzen. Lässt sich aus den Beträgen der Kovarianzen ablesen, welcher Zusammenhang am stärksten ist? Begründen Sie.",
+          "beispielloesung": "- **Lernzeit** hat die größte Varianz (25 h², also eine Standardabweichung von 5 h); sie schwankt am stärksten. Wegen der unterschiedlichen Einheiten ist der Vergleich mit den anderen Varianzen aber nur eingeschränkt möglich.\n- **Lernzeit–Schlaf** negativ ($-3$): Wer mehr lernt, schläft tendenziell weniger.\n- **Lernzeit–Kaffee** positiv: Mehr Lernen geht mit mehr Kaffee einher. **Schlaf–Kaffee** negativ ($-2$): Weniger Schlaf, mehr Kaffee.\n- Über die Stärke der Zusammenhänge sagen die Beträge nichts aus.",
+          "erklaerung": "Vorzeichen außerhalb der Diagonale = Richtung des Zusammenhangs; Diagonale = Streuung je Merkmal.",
+          "punkte": 3,
+          "bewertung": [
+            {
+              "kriterium": "Varianz der Lernzeit als Streuung interpretiert (25 h², Standardabweichung 5 h)",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Vorzeichen der Kovarianzen richtig als Richtung gedeutet (mind. zwei der drei Paare)",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Verneint, dass die Beträge die Stärke zeigen, mit Begründung (abhängig von Einheiten/Skalierung)",
+              "punkte": 1
+            }
+          ],
+          "label": "b"
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-eda-28",
+      "lernziel": "LZ3",
+      "schwierigkeit": "mittel",
+      "text": "Eine Eisdiele hat über einen Sommer die Merkmale Temperatur [°C], verkaufte Kugeln pro Tag und Regenmenge [mm] erfasst. Die Kovarianzmatrix lautet (Reihenfolge wie genannt):\n\n$$C = \\begin{bmatrix} 16 & 240 & -5 \\\\ 240 & 4900 & -90 \\\\ -5 & -90 & 4 \\end{bmatrix}$$",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Wie groß ist die Varianz der verkauften Kugeln?",
+          "antwort": 4900,
+          "toleranz": 0.01,
+          "beispielloesung": "4900 (Diagonaleintrag in Zeile/Spalte 2).",
+          "erklaerung": "Die Diagonale enthält die Varianzen.",
+          "punkte": 0.5,
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Wie groß ist die Standardabweichung der verkauften Kugeln?",
+          "antwort": 70,
+          "toleranz": 0.01,
+          "beispielloesung": "$\\sqrt{4900} = 70$ Kugeln.",
+          "erklaerung": "Die Standardabweichung ist die Wurzel der Varianz.",
+          "punkte": 0.5,
+          "label": "b"
+        },
+        {
+          "typ": "multiple_choice",
+          "text": "Welche Merkmalspaare verändern sich tendenziell **gegenläufig**? (mehrere Antworten möglich)",
+          "optionen": [
+            "Temperatur und Kugeln",
+            "Temperatur und Regen",
+            "Kugeln und Regen"
+          ],
+          "richtig": [
+            1,
+            2
+          ],
+          "beispielloesung": "Temperatur–Regen ($-5$) und Kugeln–Regen ($-90$).",
+          "erklaerung": "Negative Kovarianz = gegenläufig: An regnerischen Tagen ist es kühler, und es wird weniger Eis verkauft.",
+          "punkte": 1,
+          "label": "c"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-eda-29",
+      "lernziel": "LZ3",
+      "schwierigkeit": "mittel",
+      "text": "Ein Maklerbüro berechnet die Kovarianz zwischen Wohnfläche und Kaufpreis. Einmal ist der Preis in Euro angegeben, einmal in Tausend Euro.\n\nWas passiert mit der Kovarianz, und warum eignet sie sich deshalb nicht, um die **Stärke** eines Zusammenhangs zu beurteilen? Was nutzt man stattdessen?",
+      "typ": "freitext",
+      "punkte": 3,
+      "beispielloesung": "In Euro ist die Kovarianz **1000-mal so groß** wie in Tausend Euro, obwohl sich am Zusammenhang nichts ändert. Ihr Betrag hängt also von den **Einheiten** bzw. der Skalierung ab und hat keinen festen Wertebereich. Für die Stärke nutzt man den **Korrelationskoeffizienten nach Bravais-Pearson**, $r = cov(X,Y)/(\\tilde{s}_X \\tilde{s}_Y)$, der immer zwischen $-1$ und $1$ liegt.",
+      "erklaerung": "Die Kovarianz zeigt nur die Richtung. Durch die Standardisierung mit beiden Standardabweichungen wird daraus ein einheitenfreies Maß.",
+      "bewertung": [
+        {
+          "kriterium": "Kovarianz wird um den Faktor 1000 größer/kleiner",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Begründung: Betrag hängt von Einheiten ab, kein fester Wertebereich",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Nennt den Korrelationskoeffizienten (Bravais-Pearson) als Alternative",
+          "punkte": 1
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-eda-30",
+      "lernziel": "LZ3",
+      "schwierigkeit": "schwer",
+      "text": "Vier Studierende geben an, wie viele Stunden $X$ sie für ein Tutorium aufgewendet haben, und welche Punktzahl $Y$ sie im Test erreichten: $X = \\{2, 4, 6, 8\\}$, $Y = \\{50, 60, 58, 72\\}$.\n\nStellen Sie die (Stichproben-)Kovarianzmatrix $C = \\begin{bmatrix} \\tilde{s}^2_X & cov(X,Y) \\\\ cov(X,Y) & \\tilde{s}^2_Y \\end{bmatrix}$ auf. Runden Sie auf zwei Nachkommastellen.",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "$\\tilde{s}^2_X$",
+          "antwort": 6.666667,
+          "toleranz": 0.01,
+          "beispielloesung": "$\\bar{x} = 5$; Abweichungen $-3, -1, 1, 3$; $(9 + 1 + 1 + 9)/3 = 20/3 \\approx 6,67$.",
+          "erklaerung": "Durch $N - 1 = 3$ teilen.",
+          "punkte": 1,
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "$\\tilde{s}^2_Y$",
+          "antwort": 82.666667,
+          "toleranz": 0.01,
+          "beispielloesung": "$\\bar{y} = 60$; Abweichungen $-10, 0, -2, 12$; $(100 + 0 + 4 + 144)/3 = 248/3 \\approx 82,67$.",
+          "erklaerung": "Siehe Rechenweg in der Beispiellösung.",
+          "punkte": 1,
+          "label": "b"
+        },
+        {
+          "typ": "zahl",
+          "text": "$cov(X, Y)$",
+          "antwort": 21.333333,
+          "toleranz": 0.01,
+          "beispielloesung": "$((-3)(-10) + (-1) \\cdot 0 + 1 \\cdot (-2) + 3 \\cdot 12)/3 = 64/3 \\approx 21,33$.",
+          "erklaerung": "Positiv: Mehr Tutoriumsstunden gehen mit mehr Punkten einher.",
+          "punkte": 1.5,
+          "label": "c"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-eda-31",
+      "lernziel": "LZ3",
+      "schwierigkeit": "leicht",
+      "text": "Schätzen Sie für jeden Scatter Plot das Vorzeichen der Kovarianz.",
+      "abbildung": {
+        "datei": "abbildungen/eda_scatter_kovarianz.svg",
+        "beschreibung": "Drei Scatter Plots. A: Punkte in einem Band von links unten nach rechts oben. B: runde Punktwolke ohne Richtung. C: Punkte in einem Band von links oben nach rechts unten."
+      },
+      "teile": [
+        {
+          "typ": "multiple_choice",
+          "text": "Plot A: Lufttemperatur gegen Wasserverbrauch eines Freibads.",
+          "optionen": [
+            "$cov \\approx 0$",
+            "$cov > 0$",
+            "$cov < 0$"
+          ],
+          "richtig": [
+            1
+          ],
+          "beispielloesung": "$cov > 0$.",
+          "erklaerung": "Beide Merkmale steigen gemeinsam.",
+          "punkte": 0.5,
+          "label": "a"
+        },
+        {
+          "typ": "multiple_choice",
+          "text": "Plot B: Hausnummer gegen Körpergröße der Bewohner.",
+          "optionen": [
+            "$cov \\approx 0$",
+            "$cov > 0$",
+            "$cov < 0$"
+          ],
+          "richtig": [
+            0
+          ],
+          "beispielloesung": "$cov \\approx 0$.",
+          "erklaerung": "Kein linearer Zusammenhang erkennbar.",
+          "punkte": 0.5,
+          "label": "b"
+        },
+        {
+          "typ": "multiple_choice",
+          "text": "Plot C: Alter eines Autos gegen Wiederverkaufswert.",
+          "optionen": [
+            "$cov \\approx 0$",
+            "$cov > 0$",
+            "$cov < 0$"
+          ],
+          "richtig": [
+            2
+          ],
+          "beispielloesung": "$cov < 0$.",
+          "erklaerung": "Je älter das Auto, desto geringer der Wert: gegenläufig.",
+          "punkte": 0.5,
+          "label": "c"
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-eda-32",
+      "lernziel": "LZ3",
+      "schwierigkeit": "mittel",
+      "text": "Fünf Teams erreichen in einem Quiz die Punktzahlen $X = \\{2, 4, 6, 8, 10\\}$. Die (Stichproben-)Varianz beträgt $\\tilde{s}^2 = 10$.",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Jedes Team erhält nachträglich 5 Bonuspunkte. Wie groß ist die Varianz der neuen Punktzahlen?",
+          "antwort": 10,
+          "toleranz": 0.01,
+          "beispielloesung": "Weiterhin **10**: Alle Werte und der Mittelwert verschieben sich um 5, die Abweichungen $x_i - \\bar{x}$ bleiben gleich.",
+          "erklaerung": "Die Varianz misst die Streuung um den Mittelwert, nicht die Lage.",
+          "punkte": 1,
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Stattdessen werden alle ursprünglichen Punktzahlen verdoppelt. Wie groß ist die Varianz jetzt?",
+          "antwort": 40,
+          "toleranz": 0.01,
+          "beispielloesung": "$2^2 \\cdot 10 = $ **40**: Alle Abweichungen verdoppeln sich, ihre Quadrate vervierfachen sich.",
+          "erklaerung": "Allgemein gilt für $Y = a X + b$: $\\tilde{s}^2_Y = a^2 \\tilde{s}^2_X$. Deshalb hängen Varianz und Kovarianz von den Einheiten ab.",
+          "punkte": 1,
+          "label": "b"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-eda-33",
+      "lernziel": "LZ4",
+      "schwierigkeit": "leicht",
+      "text": "Wozu dient **Dimensionality Reduction**? (mehrere Antworten möglich)\n\nKreuzen Sie alle zutreffenden an.",
+      "typ": "multiple_choice",
+      "optionen": [
+        "Daten mit vielen Merkmalen in weniger Dimensionen abbilden und dabei möglichst wenig Information verlieren",
+        "Rechenaufwand und Speicherbedarf späterer Verfahren senken",
+        "Hochdimensionale Daten in 2D oder 3D visualisieren",
+        "Fehlende Labels im Datensatz automatisch ergänzen",
+        "Garantieren, dass ein nachfolgendes Modell genauer wird"
+      ],
+      "richtig": [
+        0,
+        1,
+        2
+      ],
+      "beispielloesung": "Richtig sind die ersten drei Aussagen.",
+      "erklaerung": "Dimensionsreduktion erhält möglichst viel Information (Ähnlichkeiten) in weniger Dimensionen. Sie erzeugt keine Labels und garantiert keine bessere Genauigkeit.",
+      "punkte": 2,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-eda-34",
+      "lernziel": "LZ4",
+      "schwierigkeit": "mittel",
+      "text": "Ergänzen Sie die Schritte einer Principal Component Analysis.\n\n1. Daten um den Mittelwert {{1}}\n2. Die {{2}} der vorbereiteten Daten berechnen\n3. Deren {{3}} und Eigenvektoren bestimmen\n4. Eigenvektoren absteigend sortieren und die ersten $k$ zur Matrix $W$ zusammenfassen\n5. Die Daten mit $W$ in den neuen Unterraum transformieren\n\n_Deutsche oder englische Begriffe._",
+      "typ": "lueckentext",
+      "punkte": 1.5,
+      "luecken": [
+        [
+          "zentrieren",
+          "center",
+          "centern",
+          "verschieben",
+          "centre"
+        ],
+        [
+          "kovarianzmatrix",
+          "covariance matrix",
+          "kovarianz-matrix"
+        ],
+        [
+          "eigenwerte",
+          "eigenvalues",
+          "eigenwert",
+          "eigenvalue"
+        ]
+      ],
+      "beispielloesung": "1: zentrieren  \n2: Kovarianzmatrix  \n3: Eigenwerte",
+      "erklaerung": "Die Eigenwerte geben an, wie viel Varianz in Richtung des jeweiligen Eigenvektors liegt; danach wird sortiert.",
+      "art": "wissen"
+    },
+    {
+      "id": "fds-eda-35",
+      "lernziel": "LZ4",
+      "schwierigkeit": "mittel",
+      "text": "Welche der folgenden Verfahren zur Dimensionsreduktion sind **nichtlinear**? (mehrere Antworten möglich)\n\nKreuzen Sie alle zutreffenden an.",
+      "typ": "multiple_choice",
+      "optionen": [
+        "Principal Component Analysis (PCA)",
+        "t-distributed Stochastic Neighbor Embedding (t-SNE)",
+        "Linear Discriminant Analysis (LDA)",
+        "Autoencoder (neuronales Netz)",
+        "Stochastic Neighbor Embedding (SNE)"
+      ],
+      "richtig": [
+        1,
+        3,
+        4
+      ],
+      "beispielloesung": "Nichtlinear sind t-SNE, Autoencoder und SNE.",
+      "erklaerung": "PCA und LDA projizieren linear. Sie sind effizient, können aber komplexe, gekrümmte Strukturen nicht abbilden.",
+      "punkte": 1.5,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-eda-36",
+      "lernziel": "LZ4",
+      "schwierigkeit": "mittel",
+      "text": "Warum werden die Daten vor einer PCA um den Mittelwert zentriert?",
+      "typ": "freitext",
+      "punkte": 2,
+      "beispielloesung": "Die PCA beschreibt die **Streuung** (Varianz) der Punktwolke, nicht ihre Lage. Nach dem Zentrieren liegt der Schwerpunkt im Ursprung, sodass die Hauptkomponenten als Richtungen **durch die Mitte der Wolke** verlaufen. Ohne Zentrieren würde die erste Richtung eher zum Mittelpunkt der Daten zeigen statt in Richtung der größten Streuung.",
+      "erklaerung": "Die Kovarianz arbeitet ohnehin mit Abweichungen vom Mittelwert; die Projektion $Y = \\bar{D} W$ braucht aber ausdrücklich zentrierte Daten.",
+      "bewertung": [
+        {
+          "kriterium": "PCA misst Streuung/Varianz, nicht die Lage",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Hauptkomponenten verlaufen dann durch den Schwerpunkt bzw. Ursprung",
+          "punkte": 1
+        }
+      ],
+      "art": "wissen"
+    },
+    {
+      "id": "fds-eda-37",
+      "lernziel": "LZ4",
+      "schwierigkeit": "mittel",
+      "text": "Zwei Merkmale eines Datensatzes haben die Kovarianzmatrix\n\n$$C = \\begin{bmatrix} 4 & 2 \\\\ 2 & 1 \\end{bmatrix}$$\n\nHinweis: Für $\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$ lautet das charakteristische Polynom $\\lambda^2 - (a + d)\\lambda + (ad - bc) = 0$.",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie den größeren Eigenwert.",
+          "antwort": 5.0,
+          "toleranz": 0.01,
+          "beispielloesung": "$\\lambda^2 - 5\\lambda + (4 - 4) = \\lambda(\\lambda - 5) = 0$ → $\\lambda_1 = 5$.",
+          "erklaerung": "Siehe Rechenweg in der Beispiellösung.",
+          "punkte": 1,
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie den kleineren Eigenwert.",
+          "antwort": 0.0,
+          "toleranz": 0.01,
+          "beispielloesung": "$\\lambda_2 = 0$.",
+          "erklaerung": "Siehe Rechenweg in der Beispiellösung.",
+          "punkte": 1,
+          "label": "b"
+        },
+        {
+          "typ": "freitext",
+          "text": "Was bedeutet der kleinere Eigenwert für die Daten und für eine Reduktion auf eine Dimension?",
+          "beispielloesung": "In Richtung der zweiten Hauptkomponente gibt es **keine Varianz**: Alle Punkte liegen auf einer Geraden (das zweite Merkmal ist ein Vielfaches des ersten). Eine Reduktion auf PC1 erhält daher **100 % der Varianz**, es geht keine Information verloren.",
+          "erklaerung": "Eigenwert = Varianz in Richtung des Eigenvektors. Ohne Varianz keine Information, mit der sich Punkte unterscheiden lassen.",
+          "punkte": 2,
+          "bewertung": [
+            {
+              "kriterium": "Eigenwert 0 = keine Varianz in dieser Richtung / Punkte auf einer Geraden",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Reduktion auf eine Dimension verliert keine Information (100 %)",
+              "punkte": 1
+            }
+          ],
+          "label": "c"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-eda-38",
+      "lernziel": "LZ4",
+      "schwierigkeit": "mittel",
+      "text": "Bei einer PCA werden die Eigenvektoren mit den **größten** Eigenwerten ausgewählt.\n\nWelche Begründungen sind richtig? (mehrere Antworten möglich)",
+      "typ": "multiple_choice",
+      "optionen": [
+        "Der Eigenwert gibt die Varianz der Daten in Richtung des Eigenvektors an.",
+        "Man nimmt an, dass Variation Information ist – große Eigenwerte erhalten also viel Information.",
+        "Eigenvektoren mit großen Eigenwerten sind immer genau die ursprünglichen Merkmale.",
+        "Die Projektion auf die ersten $k$ Eigenvektoren erhält die maximal mögliche Varianz in $k$ Dimensionen."
+      ],
+      "richtig": [
+        0,
+        1,
+        3
+      ],
+      "beispielloesung": "Richtig sind die erste, zweite und vierte Aussage.",
+      "erklaerung": "Die Hauptkomponenten sind in der Regel Linearkombinationen mehrerer Merkmale, nicht einzelne Merkmale.",
+      "punkte": 1.5,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-eda-39",
+      "lernziel": "LZ4",
+      "schwierigkeit": "schwer",
+      "text": "Ein Mobilfunkanbieter möchte seine Kunden anhand von 40 Nutzungsmerkmalen (Datenvolumen, Anrufminuten, Roaming …) in Segmente einteilen. Vor dem Clustering soll eine PCA laufen.\n\nWarum ist die PCA ein Verfahren des **Unsupervised Learning**, und welche zwei Vorteile bringt sie vor dem Clustering?",
+      "typ": "freitext",
+      "punkte": 4,
+      "beispielloesung": "Die PCA nutzt **nur die Merkmale**, keine Labels oder Zielgröße; sie findet die Struktur (Richtungen größter Varianz) allein aus den Daten – das ist Unsupervised Learning.\n\nVorteile vor dem Clustering:\n1. **Weniger Dimensionen** → geringerer Rechenaufwand und Speicherbedarf.\n2. **Visualisierung:** Mit zwei oder drei Hauptkomponenten lassen sich die Segmente im Scatter Plot darstellen und prüfen.\n\nAuch möglich: stark korrelierte Merkmale werden zusammengefasst, sodass sie das Clustering nicht mehrfach dominieren.",
+      "erklaerung": "Clustering und Dimensionsreduktion sind beide unüberwacht und werden oft kombiniert.",
+      "bewertung": [
+        {
+          "kriterium": "Keine Labels/Zielgröße nötig, lernt nur aus den Merkmalen",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Bezug: findet Struktur/Richtungen größter Varianz in den Daten",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Erster passender Vorteil (z. B. weniger Rechenaufwand)",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Zweiter, anderer Vorteil (z. B. Visualisierung, korrelierte Merkmale zusammenfassen)",
+          "punkte": 1
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-eda-40",
+      "lernziel": "LZ4",
+      "schwierigkeit": "mittel",
+      "text": "Ein Datensatz zur Luftqualität hat 1.000 Messungen mit je 12 Merkmalen. Mit einer PCA soll er auf $k = 3$ Dimensionen reduziert werden ($Y = \\bar{D} \\cdot W$). Ergänzen Sie.\n\n$\\bar{D}$ hat 1.000 Zeilen und 12 Spalten.\n\nDie Kovarianzmatrix $C$ hat {{1}} Zeilen und {{2}} Spalten.\n\n$W$ hat {{3}} Zeilen und {{4}} Spalten.\n\n$Y$ hat {{5}} Zeilen und {{6}} Spalten.",
+      "typ": "lueckentext",
+      "punkte": 2,
+      "luecken": [
+        [
+          "12"
+        ],
+        [
+          "12"
+        ],
+        [
+          "12"
+        ],
+        [
+          "3"
+        ],
+        [
+          "1000",
+          "1.000"
+        ],
+        [
+          "3"
+        ]
+      ],
+      "beispielloesung": "$C$: 12 × 12; $W$: 12 × 3; $Y$: 1.000 × 3",
+      "erklaerung": "Die Kovarianzmatrix ist $d \\times d$. $W$ enthält die $k$ ausgewählten Eigenvektoren als Spalten ($d \\times k$). Die Transformation behält alle Zeilen, reduziert aber die Spalten auf $k$.",
+      "art": "wissen"
+    },
+    {
+      "id": "fds-eda-41",
+      "lernziel": "LZ4",
+      "schwierigkeit": "schwer",
+      "text": "Welche Aussagen über die Hauptkomponenten (Principal Components) sind richtig? (mehrere Antworten möglich)\n\nKreuzen Sie alle zutreffenden an.",
+      "typ": "multiple_choice",
+      "optionen": [
+        "Die Hauptkomponenten stehen senkrecht (orthogonal) aufeinander.",
+        "Jede Hauptkomponente ist eine Linearkombination der ursprünglichen Merkmale.",
+        "Die Varianz der Daten, projiziert auf eine Hauptkomponente, ist gleich ihrem Eigenwert.",
+        "Die erste Hauptkomponente stimmt immer mit dem Merkmal mit der größten Varianz überein.",
+        "Die Summe aller Eigenwerte ist gleich der Summe der Varianzen der ursprünglichen Merkmale."
+      ],
+      "richtig": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "beispielloesung": "Richtig sind alle Aussagen außer der vierten.",
+      "erklaerung": "PC1 kann schräg zu allen Achsen liegen, wenn Merkmale korreliert sind. Die Gesamtvarianz bleibt bei der Drehung erhalten: Summe der Eigenwerte = Spur der Kovarianzmatrix.",
+      "punkte": 2.5,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-eda-42",
+      "lernziel": "LZ4",
+      "schwierigkeit": "mittel",
+      "text": "Zwei Luftfeuchtesensoren in derselben Lagerhalle liefern die Kovarianzmatrix\n\n$$C = \\begin{bmatrix} 3 & 1 \\\\ 1 & 3 \\end{bmatrix}$$\n\nPrüfen Sie mit $C v = \\lambda v$, zu welchem Eigenwert die Vektoren gehören.",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Eigenwert zu $v = (1, 1)^T$",
+          "antwort": 4,
+          "toleranz": 0.01,
+          "beispielloesung": "$C v = (3 + 1,\\ 1 + 3)^T = (4, 4)^T = 4 v$ → $\\lambda = 4$.",
+          "erklaerung": "Die Richtung bleibt gleich, der Vektor wird nur gestreckt.",
+          "punkte": 1,
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Eigenwert zu $v = (1, -1)^T$",
+          "antwort": 2,
+          "toleranz": 0.01,
+          "beispielloesung": "$C v = (3 - 1,\\ 1 - 3)^T = (2, -2)^T = 2 v$ → $\\lambda = 2$.",
+          "erklaerung": "Siehe Rechenweg in der Beispiellösung.",
+          "punkte": 1,
+          "label": "b"
+        },
+        {
+          "typ": "zahl",
+          "text": "Welchen Anteil der Gesamtvarianz erklärt die erste Hauptkomponente (in %, eine Nachkommastelle)?",
+          "antwort": 66.666667,
+          "toleranz": 0.1,
+          "beispielloesung": "$4 / (4 + 2) \\approx 66{,}7\\,\\%$.",
+          "erklaerung": "PC1 zeigt in Richtung $(1,1)$: Beide Sensoren steigen und fallen gemeinsam.",
+          "punkte": 1,
+          "einheit": "%",
+          "label": "c"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-eda-43",
+      "lernziel": "LZ5",
+      "schwierigkeit": "leicht",
+      "text": "Eine PCA auf drei Merkmalen liefert die Eigenwerte $\\lambda_1 = 6$, $\\lambda_2 = 3$ und $\\lambda_3 = 1$.",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Wie viel Prozent der Gesamtvarianz erklärt PC1?",
+          "antwort": 60,
+          "toleranz": 0.1,
+          "beispielloesung": "$6 / (6 + 3 + 1) = 60\\,\\%$.",
+          "erklaerung": "Erklärte Varianz = Eigenwert / Summe aller Eigenwerte.",
+          "punkte": 1,
+          "einheit": "%",
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Wie viel Prozent erklären PC1 und PC2 zusammen (kumuliert)?",
+          "antwort": 90,
+          "toleranz": 0.1,
+          "beispielloesung": "$(6 + 3)/10 = 90\\,\\%$.",
+          "erklaerung": "Kumulierte Varianz: Anteile aufsummieren.",
+          "punkte": 1,
+          "einheit": "%",
+          "label": "b"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-eda-44",
+      "lernziel": "LZ5",
+      "schwierigkeit": "mittel",
+      "text": "Für die Zustandsüberwachung einer Windkraftanlage wurde eine PCA auf fünf Sensormerkmale angewendet. Die Eigenwerte sind $12{,}4$; $4{,}1$; $2{,}0$; $1{,}0$; $0{,}5$.",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Wie groß ist die Gesamtvarianz?",
+          "antwort": 20.0,
+          "toleranz": 0.01,
+          "beispielloesung": "$12{,}4 + 4{,}1 + 2{,}0 + 1{,}0 + 0{,}5 = 20$.",
+          "erklaerung": "Siehe Rechenweg in der Beispiellösung.",
+          "punkte": 1,
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Wie viele Hauptkomponenten braucht man mindestens, um **mindestens 90 %** der Varianz zu erklären?",
+          "antwort": 3,
+          "toleranz": 0,
+          "beispielloesung": "Kumuliert: 62 %, 82,5 %, 92,5 % … → **3** Komponenten.",
+          "erklaerung": "Man summiert die Anteile, bis die Schwelle erreicht ist.",
+          "punkte": 1.5,
+          "label": "b"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-eda-45",
+      "lernziel": "LZ5",
+      "schwierigkeit": "mittel",
+      "text": "Eine PCA auf sechs Merkmale eines Online-Lernportals ergibt die abgebildete **kumulierte** erklärte Varianz.\n\nWelche Aussagen sind richtig? (mehrere Antworten möglich)",
+      "abbildung": {
+        "datei": "abbildungen/eda_kumulierte_varianz.svg",
+        "beschreibung": "Liniendiagramm der kumulierten erklärten Varianz über die Anzahl der Hauptkomponenten 1 bis 6: 48 %, 71 %, 85 %, 93 %, 97 %, 100 %."
+      },
+      "typ": "multiple_choice",
+      "optionen": [
+        "PC2 allein erklärt 23 % der Varianz.",
+        "Für mindestens 90 % braucht man vier Komponenten.",
+        "PC6 erklärt 100 % der Varianz.",
+        "Eine Darstellung mit PC1 und PC2 zeigt 71 % der Varianz der Daten.",
+        "Mit allen sechs Komponenten geht keine Varianz verloren."
+      ],
+      "richtig": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "beispielloesung": "Richtig sind alle Aussagen außer der dritten.",
+      "erklaerung": "PC6 erklärt allein nur $100 - 97 = 3\\,\\%$; die 100 % sind der kumulierte Wert. Einzelne Anteile ergeben sich als Differenzen benachbarter Werte.",
+      "punkte": 2,
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-eda-46",
+      "lernziel": "LZ5",
+      "schwierigkeit": "schwer",
+      "text": "Eine Umfrage zur Kundenzufriedenheit einer Fluggesellschaft erfasst vier Bewertungen (Sitzkomfort, Essen, Pünktlichkeit, Gepäckabwicklung). Die PCA liefert folgende Gewichte (Eigenvektoren):\n\n| | Sitzkomfort | Essen | Pünktlichkeit | Gepäck |\n|---|---|---|---|---|\n| PC1 | 0,52 | 0,49 | 0,51 | 0,48 |\n| PC2 | 0,55 | 0,60 | −0,41 | −0,42 |\n\nInterpretieren Sie PC1 und PC2.",
+      "typ": "freitext",
+      "punkte": 4,
+      "beispielloesung": "**PC1:** Alle Gewichte sind positiv und etwa gleich groß. PC1 ist im Wesentlichen der Durchschnitt aller Bewertungen, also die **allgemeine Zufriedenheit**: Wer einen Bereich gut bewertet, bewertet meist auch die anderen gut.\n\n**PC2:** Sitzkomfort und Essen gehen positiv ein, Pünktlichkeit und Gepäck negativ. PC2 ist ein **Kontrast** zwischen dem Erlebnis an Bord und der Abwicklung am Boden: Hohe Werte bedeuten „Bord besser als Abwicklung“, niedrige das Gegenteil.",
+      "erklaerung": "Hauptkomponenten sind gewichtete Summen der Merkmale. Gleiche Vorzeichen → Gesamtniveau; gemischte Vorzeichen → Gegensatz zweier Gruppen.",
+      "bewertung": [
+        {
+          "kriterium": "PC1: alle Gewichte positiv und ähnlich groß erkannt",
+          "punkte": 1
+        },
+        {
+          "kriterium": "PC1 als Gesamtzufriedenheit/Gesamtniveau gedeutet",
+          "punkte": 1
+        },
+        {
+          "kriterium": "PC2: unterschiedliche Vorzeichen der zwei Gruppen erkannt",
+          "punkte": 1
+        },
+        {
+          "kriterium": "PC2 als Kontrast Bord vs. Abwicklung/Boden gedeutet",
+          "punkte": 1
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-eda-47",
+      "lernziel": "LZ5",
+      "schwierigkeit": "schwer",
+      "text": "Wie verläuft in den abgebildeten 2D-Punktwolken jeweils die **erste Hauptkomponente** (PC1)?",
+      "abbildung": {
+        "datei": "abbildungen/eda_pca_formen.svg",
+        "beschreibung": "Drei 2D-Punktwolken. A: längliche Wolke von links oben nach rechts unten. B: kreisrunde Wolke. C: zwei weit getrennte Cluster links und rechts, jedes für sich senkrecht in die Länge gezogen."
+      },
+      "teile": [
+        {
+          "typ": "multiple_choice",
+          "text": "Wolke A",
+          "optionen": [
+            "Horizontal",
+            "Vertikal",
+            "Entlang der Diagonalen von links unten nach rechts oben",
+            "Entlang der Diagonalen von links oben nach rechts unten"
+          ],
+          "richtig": [
+            3
+          ],
+          "beispielloesung": "Entlang der fallenden Diagonalen.",
+          "erklaerung": "PC1 zeigt in Richtung der größten Streuung; die negative Kovarianz kippt sie auf die fallende Diagonale.",
+          "punkte": 1,
+          "label": "a"
+        },
+        {
+          "typ": "multiple_choice",
+          "text": "Wolke B",
+          "optionen": [
+            "Horizontal",
+            "Vertikal",
+            "Nicht eindeutig bestimmt",
+            "Entlang einer Diagonalen"
+          ],
+          "richtig": [
+            2
+          ],
+          "beispielloesung": "Nicht eindeutig bestimmt.",
+          "erklaerung": "Alle Richtungen haben etwa dieselbe Varianz ($\\lambda_1 \\approx \\lambda_2$); welche Richtung PC1 wird, hängt nur vom Zufall der Stichprobe ab.",
+          "punkte": 1,
+          "label": "b"
+        },
+        {
+          "typ": "multiple_choice",
+          "text": "Wolke C",
+          "optionen": [
+            "Horizontal, entlang der Verbindung der Cluster",
+            "Vertikal, entlang der Längsachse der Cluster",
+            "Nicht eindeutig bestimmt"
+          ],
+          "richtig": [
+            0
+          ],
+          "beispielloesung": "Horizontal.",
+          "erklaerung": "Der große Abstand zwischen den Clustern erzeugt mehr Varianz als die Ausdehnung der einzelnen Cluster. PC1 folgt also nicht der Form eines einzelnen Clusters.",
+          "punkte": 1.5,
+          "label": "c"
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-eda-48",
+      "lernziel": "LZ5",
+      "schwierigkeit": "mittel",
+      "text": "Die erste Hauptkomponente eines zentrierten 3D-Datensatzes ist $v_1 = (0{,}6;\\ 0;\\ 0{,}8)^T$. Berechnen Sie den Wert (Score) der folgenden zentrierten Punkte auf PC1, also $\\bar{x}^T v_1$.",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Punkt $\\bar{x} = (2;\\ -1;\\ 3)^T$",
+          "antwort": 3.6,
+          "toleranz": 0.01,
+          "beispielloesung": "$2 \\cdot 0{,}6 + (-1) \\cdot 0 + 3 \\cdot 0{,}8 = 1{,}2 + 2{,}4 = 3{,}6$.",
+          "erklaerung": "Die Projektion ist das Skalarprodukt mit dem Einheitsvektor.",
+          "punkte": 1,
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Punkt $\\bar{x} = (-1;\\ 4;\\ -2)^T$",
+          "antwort": -2.2,
+          "toleranz": 0.01,
+          "beispielloesung": "$-0{,}6 + 0 - 1{,}6 = -2{,}2$.",
+          "erklaerung": "Das zweite Merkmal hat Gewicht 0 und spielt für PC1 keine Rolle.",
+          "punkte": 1,
+          "label": "b"
+        },
+        {
+          "typ": "multiple_choice",
+          "text": "Was lässt sich über das zweite Merkmal sagen?",
+          "optionen": [
+            "Es trägt nicht zu PC1 bei.",
+            "Es hat die größte Varianz aller Merkmale.",
+            "Es muss aus dem Datensatz gelöscht werden."
+          ],
+          "richtig": [
+            0
+          ],
+          "beispielloesung": "Es trägt nicht zu PC1 bei.",
+          "erklaerung": "Gewicht 0 heißt nur: Für PC1 spielt es keine Rolle. In PC2 oder PC3 kann es wichtig sein.",
+          "punkte": 0.5,
+          "label": "c"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-eda-49",
+      "lernziel": "LZ5",
+      "schwierigkeit": "mittel",
+      "text": "Eine PCA auf Messdaten einer Fertigungslinie (drei Merkmale) ergibt die Eigenwerte $9{,}2$; $3{,}1$; $0{,}7$. Die Daten werden mit $W = (v_1, v_2)$ auf zwei Dimensionen transformiert, $Y = \\bar{D} W$.",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Wie groß ist die (Stichproben-)Varianz der ersten Spalte von $Y$?",
+          "antwort": 9.2,
+          "toleranz": 0.01,
+          "beispielloesung": "$9{,}2$ – sie entspricht dem Eigenwert $\\lambda_1$.",
+          "erklaerung": "Die Varianz der projizierten Daten in Richtung eines Eigenvektors ist sein Eigenwert.",
+          "punkte": 1,
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Welcher Anteil der Gesamtvarianz bleibt in $Y$ erhalten (in %, eine Nachkommastelle)?",
+          "antwort": 94.615385,
+          "toleranz": 0.1,
+          "beispielloesung": "$(9{,}2 + 3{,}1)/13 = 94,6\\,\\%$.",
+          "erklaerung": "Der Verlust beträgt nur die Varianz von PC3.",
+          "punkte": 1,
+          "einheit": "%",
+          "label": "b"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-eda-50",
+      "lernziel": "LZ5",
+      "schwierigkeit": "schwer",
+      "text": "Eine Bank reduziert 25 Merkmale ihrer Kreditkunden mit einer PCA auf vier Hauptkomponenten, die 88 % der Varianz erklären. Die Geschäftsleitung fragt: „Welche unserer Merkmale sind also die wichtigsten für das Kreditrisiko?“\n\nNennen Sie **zwei Gründe**, warum die PCA diese Frage nicht direkt beantwortet.",
+      "typ": "freitext",
+      "punkte": 4,
+      "beispielloesung": "1. **Keine direkte Interpretierbarkeit:** Jede Hauptkomponente ist eine gewichtete Summe vieler ursprünglicher Merkmale; sie entspricht nicht einem einzelnen Merkmal.\n2. **Unsupervised:** Die PCA kennt das Kreditrisiko (Zielgröße) nicht. Sie sucht Richtungen großer **Varianz**, nicht Richtungen, die Ausfälle gut vorhersagen. Ein Merkmal mit wenig Varianz kann trotzdem sehr wichtig für das Risiko sein.\n\nAuch möglich: Die PCA findet nur lineare Zusammenhänge; 12 % der Varianz fehlen.",
+      "erklaerung": "PCA reduziert und beschreibt Daten. Welche Merkmale eine Zielgröße erklären, beantworten überwachte Verfahren.",
+      "bewertung": [
+        {
+          "kriterium": "Erster Grund genannt (z. B. PCs sind Linearkombinationen, nicht einzelne Merkmale)",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Erster Grund erläutert",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Zweiter, anderer Grund genannt (z. B. kennt die Zielgröße nicht/Varianz ≠ Relevanz)",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Zweiter Grund erläutert",
+          "punkte": 1
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-eda-51",
+      "lernziel": "LZ5",
+      "schwierigkeit": "mittel",
+      "text": "Ein Werk hat 30 Prozessmerkmale einer Pumpe mit PCA auf zwei Komponenten reduziert. Der Scatter Plot zeigt PC1 gegen PC2; die Punkte sind nachträglich nach Zustand markiert („in Ordnung“ / „defekt“).\n\nWelche Aussagen sind richtig? (mehrere Antworten möglich)",
+      "abbildung": {
+        "datei": "abbildungen/eda_pca_pumpen.svg",
+        "beschreibung": "Scatter Plot PC1 gegen PC2 für Pumpen. Intakte Pumpen (Kreise) streuen breit über die ganze Fläche. Defekte Pumpen (Kreuze) liegen fast alle rechts bei hohen PC1-Werten, dort kommen aber auch einige intakte Pumpen vor."
+      },
+      "typ": "multiple_choice",
+      "optionen": [
+        "Die PCA hat die Zustände beim Berechnen der Komponenten nicht verwendet.",
+        "Hohe PC1-Werte sind ein Hinweis auf einen möglichen Defekt.",
+        "PC1 entspricht genau einem der 30 Prozessmerkmale.",
+        "Die Klassen sind nur teilweise getrennt; intakte Pumpen kommen auch rechts vor.",
+        "Die Darstellung beweist, dass PC1 den Defekt verursacht."
+      ],
+      "richtig": [
+        0,
+        1,
+        3
+      ],
+      "beispielloesung": "Richtig sind die erste, zweite und vierte Aussage.",
+      "erklaerung": "Die Einfärbung kommt erst nach der PCA. Muster in der Projektion sind Hinweise, keine Ursachen; und PC1 ist eine Mischung vieler Merkmale.",
+      "punkte": 2,
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-eda-52",
+      "lernziel": "LZ5",
+      "schwierigkeit": "mittel",
+      "text": "Ein Weingut hat für 400 Weine fünf chemische Messwerte erfasst und eine PCA durchgeführt. Die Eigenwerte sind $5{,}1$; $2{,}9$; $1{,}2$; $0{,}5$; $0{,}3$. Die Weine sollen in einem 2D-Scatter Plot aus PC1 und PC2 dargestellt werden.",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Wie viel Prozent der Gesamtvarianz zeigt dieser Scatter Plot?",
+          "antwort": 80.0,
+          "toleranz": 0.1,
+          "beispielloesung": "$(5{,}1 + 2{,}9)/10 = 80\\,\\%$.",
+          "erklaerung": "Gesamtvarianz = Summe aller Eigenwerte = 10.",
+          "punkte": 1,
+          "einheit": "%",
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Wie viel Prozent der Varianz gehen bei dieser Darstellung verloren?",
+          "antwort": 20.0,
+          "toleranz": 0.1,
+          "beispielloesung": "$(1{,}2 + 0{,}5 + 0{,}3)/10 = 20\\,\\%$.",
+          "erklaerung": "Verloren geht die Varianz der nicht verwendeten Komponenten PC3 bis PC5.",
+          "punkte": 1,
+          "einheit": "%",
+          "label": "b"
+        },
+        {
+          "typ": "multiple_choice",
+          "text": "Zwei Weine liegen im Scatter Plot direkt nebeneinander. Was folgt daraus? (mehrere Antworten möglich)",
+          "optionen": [
+            "Sie sind sich in den Richtungen von PC1 und PC2 ähnlich.",
+            "Sie haben in allen fünf Messwerten identische Werte.",
+            "Sie können sich in Richtung von PC3 bis PC5 noch unterscheiden."
+          ],
+          "richtig": [
+            0,
+            2
+          ],
+          "beispielloesung": "Richtig sind die erste und die dritte Aussage.",
+          "erklaerung": "Die 2D-Darstellung zeigt nur 80 % der Varianz. Unterschiede in den weggelassenen Richtungen sind unsichtbar.",
+          "punkte": 1,
+          "label": "c"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-eda-53",
+      "lernziel": "LZ2",
+      "schwierigkeit": "leicht",
+      "text": "Ein Online-Spiel misst in 500 Spielrunden den Ping (Antwortzeit des Servers) in Millisekunden. Der Boxplot fasst die Messungen zusammen. Lesen Sie die benötigten Werte ab.",
+      "abbildung": {
+        "datei": "abbildungen/eda_boxplot_ping.svg",
+        "beschreibung": "Horizontaler Boxplot des Pings in Millisekunden: Box von 40 bis 56 ms, Median 48 ms, Whisker von 28 bis 78 ms, einzelne Punkte bei 84, 95 und 120 ms."
+      },
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Wie groß ist der Interquartilsabstand $IQR$?",
+          "antwort": 16,
+          "toleranz": 0.01,
+          "beispielloesung": "Die Box reicht von $Q_1 = 40$ bis $Q_3 = 56$ ms, also $IQR = 16$ ms.",
+          "erklaerung": "Der IQR ist die Breite der Box; der Strich in der Box ist der Median und spielt hier keine Rolle.",
+          "punkte": 1,
+          "einheit": "ms",
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie die obere Grenze des Inner Fence.",
+          "antwort": 80.0,
+          "toleranz": 0.01,
+          "beispielloesung": "$Q_3 + 1{,}5 \\cdot IQR = 56 + 24 = 80$ ms.",
+          "erklaerung": "Oberhalb dieser Grenze liegen mögliche oder wahrscheinliche Ausreißer.",
+          "punkte": 1,
+          "einheit": "ms",
+          "label": "b"
+        },
+        {
+          "typ": "zahl",
+          "text": "Wie viele der eingezeichneten Punkte entfernt die **Interquartile Method**?",
+          "antwort": 3,
+          "toleranz": 0,
+          "beispielloesung": "Alle drei (84, 95 und 120 ms) liegen über 80 ms → **3**.",
+          "erklaerung": "Die Interquartile Method entfernt mögliche und wahrscheinliche Ausreißer. Tukey's Method würde nur 120 ms entfernen (Outer Fence: $56 + 48 = 104$).",
+          "punkte": 1,
+          "label": "c"
+        }
+      ],
+      "art": "rechnen"
+    }
+  ]
+}

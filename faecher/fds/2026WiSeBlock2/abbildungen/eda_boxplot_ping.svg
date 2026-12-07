@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 170" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">
+<rect width="560" height="170" fill="#fff"/>
+<text x="280.0" y="24" text-anchor="middle" fill="#222" font-weight="600">Ping von 500 Spielrunden</text>
+<line x1="40.0" y1="40" x2="40.0" y2="132" stroke="#d9dde3"/>
+<text x="40.0" y="150" text-anchor="middle" fill="#222" font-size="12">10</text>
+<line x1="80.8" y1="40" x2="80.8" y2="132" stroke="#d9dde3"/>
+<text x="80.8" y="150" text-anchor="middle" fill="#222" font-size="12">20</text>
+<line x1="121.7" y1="40" x2="121.7" y2="132" stroke="#d9dde3"/>
+<text x="121.7" y="150" text-anchor="middle" fill="#222" font-size="12">30</text>
+<line x1="162.5" y1="40" x2="162.5" y2="132" stroke="#d9dde3"/>
+<text x="162.5" y="150" text-anchor="middle" fill="#222" font-size="12">40</text>
+<line x1="203.3" y1="40" x2="203.3" y2="132" stroke="#d9dde3"/>
+<text x="203.3" y="150" text-anchor="middle" fill="#222" font-size="12">50</text>
+<line x1="244.2" y1="40" x2="244.2" y2="132" stroke="#d9dde3"/>
+<text x="244.2" y="150" text-anchor="middle" fill="#222" font-size="12">60</text>
+<line x1="285.0" y1="40" x2="285.0" y2="132" stroke="#d9dde3"/>
+<text x="285.0" y="150" text-anchor="middle" fill="#222" font-size="12">70</text>
+<line x1="325.8" y1="40" x2="325.8" y2="132" stroke="#d9dde3"/>
+<text x="325.8" y="150" text-anchor="middle" fill="#222" font-size="12">80</text>
+<line x1="366.7" y1="40" x2="366.7" y2="132" stroke="#d9dde3"/>
+<text x="366.7" y="150" text-anchor="middle" fill="#222" font-size="12">90</text>
+<line x1="407.5" y1="40" x2="407.5" y2="132" stroke="#d9dde3"/>
+<text x="407.5" y="150" text-anchor="middle" fill="#222" font-size="12">100</text>
+<line x1="448.3" y1="40" x2="448.3" y2="132" stroke="#d9dde3"/>
+<text x="448.3" y="150" text-anchor="middle" fill="#222" font-size="12">110</text>
+<line x1="489.2" y1="40" x2="489.2" y2="132" stroke="#d9dde3"/>
+<text x="489.2" y="150" text-anchor="middle" fill="#222" font-size="12">120</text>
+<line x1="530.0" y1="40" x2="530.0" y2="132" stroke="#d9dde3"/>
+<text x="530.0" y="150" text-anchor="middle" fill="#222" font-size="12">130</text>
+<line x1="40" y1="132" x2="530" y2="132" stroke="#222"/>
+<text x="280.0" y="166" text-anchor="middle" fill="#222" font-size="12">Ping in ms</text>
+<line x1="113.5" y1="92.0" x2="162.5" y2="92.0" stroke="#2f5fa8" stroke-width="2"/>
+<line x1="227.8" y1="92.0" x2="317.7" y2="92.0" stroke="#2f5fa8" stroke-width="2"/>
+<line x1="113.5" y1="80" x2="113.5" y2="104" stroke="#2f5fa8" stroke-width="2"/>
+<line x1="317.7" y1="80" x2="317.7" y2="104" stroke="#2f5fa8" stroke-width="2"/>
+<rect x="162.5" y="70" width="65.3" height="44" fill="#2f5fa8" fill-opacity=".15" stroke="#2f5fa8" stroke-width="2"/>
+<line x1="195.2" y1="70" x2="195.2" y2="114" stroke="#2f5fa8" stroke-width="3"/>
+<circle cx="342.2" cy="92.0" r="4.5" fill="none" stroke="#c0392b" stroke-width="2"/>
+<circle cx="387.1" cy="92.0" r="4.5" fill="none" stroke="#c0392b" stroke-width="2"/>
+<circle cx="489.2" cy="92.0" r="4.5" fill="none" stroke="#c0392b" stroke-width="2"/>
+</svg>

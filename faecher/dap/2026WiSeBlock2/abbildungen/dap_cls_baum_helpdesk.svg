@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 484 264" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">
+<rect width="484" height="264" fill="#fff"/>
+<line x1="324.0" y1="156" x2="242.0" y2="204" stroke="#8a93a3" stroke-width="1.5"/>
+<rect x="264.0" y="171.0" width="38" height="18" rx="4" fill="#fff"/><text x="283.0" y="184.0" text-anchor="middle" fill="#222">ja</text>
+<line x1="324.0" y1="156" x2="406.0" y2="204" stroke="#8a93a3" stroke-width="1.5"/>
+<rect x="346.0" y="171.0" width="38" height="18" rx="4" fill="#fff"/><text x="365.0" y="184.0" text-anchor="middle" fill="#222">nein</text>
+<line x1="201.0" y1="60" x2="78.0" y2="108" stroke="#8a93a3" stroke-width="1.5"/>
+<rect x="120.5" y="75.0" width="38" height="18" rx="4" fill="#fff"/><text x="139.5" y="88.0" text-anchor="middle" fill="#222">ja</text>
+<line x1="201.0" y1="60" x2="324.0" y2="108" stroke="#8a93a3" stroke-width="1.5"/>
+<rect x="243.5" y="75.0" width="38" height="18" rx="4" fill="#fff"/><text x="262.5" y="88.0" text-anchor="middle" fill="#222">nein</text>
+<rect x="8.0" y="108" width="140" height="31" rx="16" fill="#fdf3e7" stroke="#d9822b" stroke-width="1.5"/>
+<text x="78.0" y="128" text-anchor="middle" fill="#222">sofort</text>
+<rect x="172.0" y="204" width="140" height="31" rx="16" fill="#fdf3e7" stroke="#d9822b" stroke-width="1.5"/>
+<text x="242.0" y="224" text-anchor="middle" fill="#222">am selben Tag</text>
+<rect x="336.0" y="204" width="140" height="48" rx="16" fill="#fdf3e7" stroke="#d9822b" stroke-width="1.5"/>
+<text x="406.0" y="224" text-anchor="middle" fill="#222">innerhalb</text>
+<text x="406.0" y="241" text-anchor="middle" fill="#222">einer Woche</text>
+<rect x="254.0" y="108" width="140" height="48" rx="8" fill="#eef3fb" stroke="#2f5fa8" stroke-width="1.5"/>
+<text x="324.0" y="128" text-anchor="middle" fill="#222">Kundentermin</text>
+<text x="324.0" y="145" text-anchor="middle" fill="#222">in 24 Stunden?</text>
+<rect x="131.0" y="12" width="140" height="48" rx="8" fill="#eef3fb" stroke="#2f5fa8" stroke-width="1.5"/>
+<text x="201.0" y="32" text-anchor="middle" fill="#222">Ganzes Team</text>
+<text x="201.0" y="49" text-anchor="middle" fill="#222">arbeitsunfähig?</text>
+</svg>

@@ -1,0 +1,1951 @@
+{
+ "titel": "Clustering",
+ "vorlesung": "fds_clustering.pdf",
+ "lernziele": [
+  {
+   "id": "LZ1",
+   "kurz": "Clustering-Ansätze",
+   "text": "Die Idee von Partitional und Hierarchical Clustering beschreiben"
+  },
+  {
+   "id": "LZ2",
+   "kurz": "Distanz- und Ähnlichkeitsmaße",
+   "text": "Gängige Distanz- und Ähnlichkeitsmaße (euklidische und Manhattan-Distanz, Simple Matching und Jaccard's Coefficient) beschreiben und passend zu Datentyp und Skala anwenden"
+  },
+  {
+   "id": "LZ3",
+   "kurz": "Data Preparation",
+   "text": "Begründen, warum Daten vor dem Clustering vorbereitet werden müssen, und Normalisierung sowie One-Hot Encoding anwenden"
+  },
+  {
+   "id": "LZ4",
+   "kurz": "K-Means und Elbow",
+   "text": "K-Means durchführen und die Clusteranzahl K mit dem Elbow-Kriterium wählen"
+  },
+  {
+   "id": "LZ5",
+   "kurz": "Agglomeratives Clustering",
+   "text": "Agglomeratives Clustering mit verschiedenen Linkage-Verfahren durchführen und das Dendrogramm zeichnen und interpretieren"
+  },
+  {
+   "id": "LZ6",
+   "kurz": "Stärken, Schwächen, Auswahl",
+   "text": "Stärken und Schwächen von K-Means und agglomerativem Clustering analysieren (Clusterform, Ausreißer, Parameter) und begründet ein passendes Verfahren wählen"
+  }
+ ],
+ "aufgaben": [
+  {
+   "id": "dap-clu-01",
+   "lernziel": "LZ1",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Wofür wird **Clustering** eingesetzt?",
+   "optionen": [
+    "Natürliche Gruppen in Daten ohne Labels finden",
+    "Hypothesen aus Daten gewinnen und Anomalien entdecken",
+    "Daten organisieren und durch Cluster-Prototypen zusammenfassen",
+    "Eine bekannte Zielgröße für neue Datenpunkte vorhersagen"
+   ],
+   "richtig": [
+    0,
+    1,
+    2
+   ],
+   "beispielloesung": "Richtig sind die ersten drei Aussagen.",
+   "erklaerung": "Clustering ist Unsupervised Learning. Eine bekannte Zielgröße vorherzusagen ist Supervised Learning (Klassifikation oder Regression).",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-clu-03",
+   "lernziel": "LZ1",
+   "schwierigkeit": "leicht",
+   "punkte": 3,
+   "typ": "lueckentext",
+   "text": "Beim {{1}} Clustering werden Datenpunkte Clustern zugeordnet und die Zuordnung wird iterativ verbessert; jeder Cluster hat einen Mittelpunkt, den {{2}}. Hierarchische Verfahren arbeiten entweder {{3}} (bottom-up, schrittweises Zusammenführen) oder divisiv (top-down).",
+   "luecken": [
+    [
+     "partitionalen",
+     "partitional",
+     "partitionierenden",
+     "centroid-based"
+    ],
+    [
+     "Centroid",
+     "Zentroid",
+     "Schwerpunkt"
+    ],
+    [
+     "agglomerativ",
+     "agglomerative"
+    ]
+   ],
+   "beispielloesung": "1: partitionalen, 2: Centroid, 3: agglomerativ.",
+   "erklaerung": "In der Praxis sind agglomerative Verfahren häufiger als divisive.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-clu-04",
+   "lernziel": "LZ1",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen zu **hierarchischen** Clustering-Verfahren treffen zu?",
+   "optionen": [
+    "Agglomerative Verfahren beginnen damit, dass jedes Objekt einen eigenen Cluster bildet",
+    "Divisive Verfahren teilen einen großen Cluster schrittweise in kleinere auf",
+    "In der Praxis sind divisive Verfahren deutlich verbreiteter als agglomerative",
+    "Das Ergebnis lässt sich als Dendrogramm darstellen"
+   ],
+   "richtig": [
+    0,
+    1,
+    3
+   ],
+   "beispielloesung": "Richtig sind die erste, zweite und vierte Aussage.",
+   "erklaerung": "In der Praxis wird meist agglomerativ (bottom-up) gearbeitet.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-clu-05",
+   "lernziel": "LZ1",
+   "schwierigkeit": "leicht",
+   "punkte": 3,
+   "typ": "freitext",
+   "text": "Ordnen Sie K-Means und agglomeratives Clustering jeweils einer Kategorie von Clustering-Verfahren zu und nennen Sie den wesentlichen Unterschied im Ergebnis.",
+   "beispielloesung": "1. K-Means ist **Partitional Clustering**.\n2. Agglomeratives Clustering ist **Hierarchical Clustering**.\n3. Partitional Clustering liefert eine flache Aufteilung in $K$ Cluster, Hierarchical Clustering eine Hierarchie von Clustern (Dendrogramm).",
+   "erklaerung": "Die Hierarchie kann man auf verschiedenen Höhen schneiden und erhält so unterschiedlich viele Cluster.",
+   "bewertung": [
+    {
+     "kriterium": "K-Means als Partitional Clustering",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Agglomeratives Clustering als Hierarchical Clustering",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Unterschied: flache Aufteilung gegenüber Hierarchie",
+     "punkte": 1
+    }
+   ],
+   "art": "wissen"
+  },
+  {
+   "id": "dap-clu-06",
+   "lernziel": "LZ1",
+   "schwierigkeit": "leicht",
+   "punkte": 1,
+   "typ": "multiple_choice",
+   "text": "Wie ist der **Centroid** eines Clusters bei partitionalen Verfahren wie K-Means definiert?",
+   "optionen": [
+    "Als Mittelwert aller dem Cluster zugeordneten Datenpunkte",
+    "Als der Datenpunkt mit dem größten Abstand zu allen anderen",
+    "Als zufällig gewählter Punkt, der sich nie ändert",
+    "Als Median der Clustergrößen"
+   ],
+   "richtig": [
+    0
+   ],
+   "beispielloesung": "Als Mittelwert (Durchschnitt) aller zugeordneten Datenpunkte.",
+   "erklaerung": "Der Centroid wird in jeder Iteration neu als Mittelwert berechnet.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-clu-07",
+   "lernziel": "LZ1",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Für welche Fragestellungen ist **Clustering** geeignet?",
+   "optionen": [
+    "Eine Buchhandlung möchte ihre Kunden in Gruppen mit ähnlichem Kaufverhalten einteilen, ohne die Gruppen vorzugeben",
+    "Eine Versicherung möchte für jeden Antrag vorhersagen, ob ein Schaden gemeldet wird",
+    "Eine Nachrichtenredaktion möchte Tausende Artikel nach inhaltlicher Ähnlichkeit gruppieren",
+    "Ein Energieversorger möchte den Stromverbrauch von morgen in kWh vorhersagen"
+   ],
+   "richtig": [
+    0,
+    2
+   ],
+   "beispielloesung": "Geeignet sind die Kundengruppen und die Gruppierung der Artikel.",
+   "erklaerung": "Bei den anderen beiden Fragestellungen gibt es eine bekannte Zielgröße; das sind Klassifikation bzw. Regression.",
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-clu-08",
+   "lernziel": "LZ1",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "Erklären Sie, was Clustering ist und warum es zum Unsupervised Learning gehört.",
+   "beispielloesung": "Clustering (Clusteranalyse) sucht Gruppen von Datenpunkten mit ähnlichen Eigenschaften, also natürliche Gruppierungen in den Daten. Es gehört zum Unsupervised Learning, weil es nur mit den Merkmalen arbeitet: Es gibt keine Labels, die vorgeben, zu welcher Gruppe ein Punkt gehört.",
+   "erklaerung": "Ob die gefundenen Cluster sinnvoll sind, muss man anschließend fachlich beurteilen.",
+   "bewertung": [
+    {
+     "kriterium": "Clustering als Bildung von Gruppen ähnlicher Datenpunkte beschrieben",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Begründung: keine Labels nötig/vorhanden",
+     "punkte": 1
+    }
+   ],
+   "art": "wissen"
+  },
+  {
+   "id": "dap-clu-09",
+   "lernziel": "LZ1",
+   "schwierigkeit": "leicht",
+   "punkte": 1,
+   "typ": "multiple_choice",
+   "text": "Was ist bei K-Means der Parameter $K$?",
+   "optionen": [
+    "Ein vom Anwender vorgegebener Hyperparameter für die Zahl der Cluster",
+    "Die Zahl der Iterationen bis zur Konvergenz",
+    "Ein Wert, den der Algorithmus selbst aus den Daten lernt",
+    "Die Zahl der Merkmale des Datensatzes"
+   ],
+   "richtig": [
+    0
+   ],
+   "beispielloesung": "Ein vom Anwender vorgegebener Hyperparameter: die Zahl der Cluster.",
+   "erklaerung": "Wie man ein gutes $K$ findet, zeigt z. B. das Elbow-Kriterium.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-clu-11",
+   "lernziel": "LZ2",
+   "schwierigkeit": "leicht",
+   "text": "Ein Kino vergleicht zwei Stammkunden anhand der Zahl der Besuche pro Jahr und des Jahresumsatzes in €:\n\n| Kunde | Besuche | Umsatz (€) |\n|---|---|---|\n| A | 12 | 340 |\n| B | 4 | 280 |",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die euklidische Distanz zwischen A und B.",
+     "antwort": 60.531,
+     "toleranz": 0.01,
+     "beispielloesung": "$d = \\sqrt{(12-4)^2 + (340-280)^2} = \\sqrt{64 + 3600} = \\sqrt{3664} \\approx 60{,}53$.",
+     "erklaerung": "Die Distanz wird fast vollständig vom Umsatz bestimmt, weil er auf einer viel größeren Skala liegt.",
+     "punkte": 2,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die Manhattan-Distanz zwischen A und B.",
+     "antwort": 68,
+     "toleranz": 0.01,
+     "beispielloesung": "$d = |12-4| + |340-280| = 8 + 60 = 68$.",
+     "erklaerung": "Die Manhattan-Distanz summiert die absoluten Differenzen je Merkmal.",
+     "punkte": 1,
+     "label": "b"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-clu-13",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "text": "Ein Baumarkt erfasst, welche von acht Aktionsartikeln zwei Kunden gekauft haben (1 = gekauft, 0 = nicht gekauft):\n\n| Artikel | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |\n|---|---|---|---|---|---|---|---|---|\n| Kunde A | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 0 |\n| Kunde B | 1 | 0 | 0 | 0 | 1 | 1 | 0 | 0 |",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Wie groß ist $M_{11}$ (beide gekauft)?",
+     "antwort": 2,
+     "toleranz": 0,
+     "beispielloesung": "Artikel 1 und 5: $M_{11} = 2$.",
+     "erklaerung": "Außerdem $M_{10} = 1$ (Artikel 2), $M_{01} = 1$ (Artikel 6), $M_{00} = 4$.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie den Simple Matching Coefficient (SMC).",
+     "antwort": 0.75,
+     "toleranz": 0.01,
+     "beispielloesung": "$SMC = \\frac{M_{00} + M_{11}}{M_{00} + M_{10} + M_{01} + M_{11}} = \\frac{4 + 2}{8} = 0{,}75$.",
+     "erklaerung": "Der SMC zählt gemeinsame Einsen und gemeinsame Nullen.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie Jaccard's Coefficient $J$.",
+     "antwort": 0.5,
+     "toleranz": 0.01,
+     "beispielloesung": "$J = \\frac{M_{11}}{M_{11} + M_{10} + M_{01}} = \\frac{2}{2 + 1 + 1} = 0{,}5$.",
+     "erklaerung": "Jaccard ignoriert gemeinsame Nullen.",
+     "punkte": 1,
+     "label": "c"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Welches Maß beschreibt die Ähnlichkeit der Kunden hier sinnvoller?",
+     "optionen": [
+      "SMC, weil er alle acht Artikel berücksichtigt",
+      "Jaccard's Coefficient, weil gemeinsames Nicht-Kaufen wenig über Ähnlichkeit aussagt"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "Jaccard's Coefficient.",
+     "erklaerung": "Die meisten Kunden kaufen die meisten Artikel nicht. Gemeinsame Nullen würden die Ähnlichkeit künstlich erhöhen.",
+     "punkte": 1,
+     "label": "d"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-clu-14",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "Eine Streamingplattform beschreibt jede Nutzerin durch einen Vektor mit 4000 Einträgen: 1, wenn sie einen Film gesehen hat, sonst 0. Im Mittel hat jede Nutzerin 60 Filme gesehen. Sollte man die Ähnlichkeit zweier Nutzerinnen mit dem SMC oder mit Jaccard's Coefficient messen? Begründen Sie.",
+   "beispielloesung": "Mit **Jaccard's Coefficient**. Fast alle Einträge sind 0, weil jede Nutzerin nur einen kleinen Teil der Filme gesehen hat. Der SMC zählt gemeinsame Nullen mit und wäre deshalb für fast alle Paare nahe 1, auch wenn sie keinen einzigen Film gemeinsam gesehen haben. Jaccard berücksichtigt nur Filme, die mindestens eine der beiden gesehen hat, und misst so die tatsächliche Übereinstimmung.",
+   "erklaerung": "Bei dünn besetzten (sparse) binären Merkmalen tragen gemeinsame Nullen kaum Information.",
+   "bewertung": [
+    {
+     "kriterium": "Wählt Jaccard's Coefficient",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Begründet mit den vielen gemeinsamen Nullen, die den SMC verzerren",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-clu-15",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Bei welchen Eigenschaften der Daten ist die **euklidische Distanz** problematisch?",
+   "optionen": [
+    "Bei Ausreißern, weil Differenzen quadriert und dadurch stark gewichtet werden",
+    "Bei stark korrelierten Merkmalen",
+    "Bei einer großen Zahl von Merkmalen",
+    "Bei kategorialen Merkmalen, die nicht vorher in Zahlen umgewandelt wurden",
+    "Bei genau zwei metrischen Merkmalen auf derselben Skala"
+   ],
+   "richtig": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "beispielloesung": "Problematisch sind die ersten vier Fälle.",
+   "erklaerung": "Alternativen sind z. B. die Mahalanobis-Distanz bei Korrelation. Kategoriale Merkmale müssen vorher z. B. per One-Hot Encoding umgewandelt werden.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-clu-16",
+   "lernziel": "LZ2",
+   "schwierigkeit": "schwer",
+   "text": "Ein Onlineshop beschreibt Bestellungen durch die Zahlungsart (Rechnung, Kreditkarte, PayPal) und die Versandart (Standard, Express). Bestellung X: Rechnung, Express. Bestellung Y: Rechnung, Standard.\n\nWandeln Sie beide Merkmale per One-Hot Encoding in die Spalten (Rechnung, Kreditkarte, PayPal, Standard, Express) um.",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Wie viele Spalten haben in X **und** Y den Wert 1 ($M_{11}$)?",
+     "antwort": 1,
+     "toleranz": 0,
+     "beispielloesung": "$X = (1, 0, 0, 0, 1)$, $Y = (1, 0, 0, 1, 0)$. Nur „Rechnung“ ist in beiden 1.",
+     "erklaerung": "One-Hot Encoding erzeugt je Ausprägung eine eigene Spalte.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie Jaccard's Coefficient zwischen X und Y.",
+     "antwort": 0.3333,
+     "toleranz": 0.01,
+     "beispielloesung": "$M_{11} = 1$, $M_{10} = 1$ (Express), $M_{01} = 1$ (Standard). $J = \\frac{1}{1 + 1 + 1} \\approx 0{,}33$.",
+     "erklaerung": "Gemeinsame Nullen (Kreditkarte, PayPal) zählen nicht.",
+     "punkte": 2,
+     "label": "b"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie den SMC zwischen X und Y.",
+     "antwort": 0.6,
+     "toleranz": 0.01,
+     "beispielloesung": "$M_{00} = 2$. $SMC = \\frac{2 + 1}{5} = 0{,}6$.",
+     "erklaerung": "Der SMC zählt auch die beiden gemeinsamen Nullen.",
+     "punkte": 1,
+     "label": "c"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-clu-17",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "text": "Wählen Sie für jede Situation ein passendes Distanz- bzw. Ähnlichkeitsmaß.",
+   "teile": [
+    {
+     "typ": "multiple_choice",
+     "text": "Zwei Kunden werden über die Liste der gekauften Artikel verglichen (gekauft ja/nein, sehr viele Artikel).",
+     "optionen": [
+      "Euklidische Distanz",
+      "Jaccard's Coefficient",
+      "Simple Matching Coefficient"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "Jaccard's Coefficient.",
+     "erklaerung": "Binäre, dünn besetzte Merkmale: gemeinsame Nullen sollen nicht zählen.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Zwei Messpunkte werden über zwei metrische Merkmale auf derselben Skala verglichen, ohne Ausreißer.",
+     "optionen": [
+      "Euklidische Distanz",
+      "Jaccard's Coefficient",
+      "Simple Matching Coefficient"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "Euklidische Distanz.",
+     "erklaerung": "Für wenige metrische, gleich skalierte Merkmale ist die euklidische Distanz der Standard.",
+     "punkte": 1,
+     "label": "b"
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-clu-18",
+   "lernziel": "LZ2",
+   "schwierigkeit": "leicht",
+   "punkte": 1,
+   "typ": "zahl",
+   "text": "Berechnen Sie die euklidische Distanz zwischen den Punkten $P$ und $Q$:\n\n| Punkt | $x_1$ | $x_2$ | $x_3$ |\n|---|---|---|---|\n| $P$ | 1 | 4 | 2 |\n| $Q$ | 4 | 0 | 2 |",
+   "antwort": 5,
+   "toleranz": 0.01,
+   "beispielloesung": "$\\sqrt{(1-4)^2 + (4-0)^2 + (2-2)^2} = \\sqrt{9 + 16 + 0} = 5$.",
+   "erklaerung": "Die euklidische Distanz entspricht der direkten (diagonalen) Verbindung zwischen den Punkten.",
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-clu-20",
+   "lernziel": "LZ2",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "lueckentext",
+   "text": "Die Manhattan-Distanz summiert die {{1}} Differenzen der Merkmale. Die euklidische Distanz ist die Wurzel aus der Summe der {{2}} Differenzen.",
+   "luecken": [
+    [
+     "absoluten",
+     "betragsmäßigen",
+     "Beträge der"
+    ],
+    [
+     "quadrierten",
+     "quadratischen",
+     "Quadrate der"
+    ]
+   ],
+   "beispielloesung": "1: absoluten, 2: quadrierten.",
+   "erklaerung": "Durch das Quadrieren gewichtet die euklidische Distanz große Differenzen stärker.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-clu-21",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "text": "Ein Großhändler beschreibt Kunden unter anderem durch das kategoriale Merkmal Vertriebsregion mit den Ausprägungen Nord, Süd und West. Kunde 2 gehört zu Süd, Kunde 4 zu West, Kunde 5 zu Süd. Wandeln Sie die Region per One-Hot Encoding um (Spalten Nord, Süd, West) und vergleichen Sie die Kunden mit Jaccard's Coefficient.",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie Jaccard's Coefficient zwischen Kunde 2 und Kunde 4.",
+     "antwort": 0,
+     "toleranz": 0.01,
+     "beispielloesung": "Kunde 2 $= (0, 1, 0)$, Kunde 4 $= (0, 0, 1)$. $M_{11} = 0$, $M_{10} = 1$, $M_{01} = 1$. $J = \\frac{0}{0 + 1 + 1} = 0$.",
+     "erklaerung": "Verschiedene Ausprägungen haben bei One-Hot Encoding keine gemeinsame 1.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die Distanz $1 - J$ zwischen Kunde 2 und Kunde 5.",
+     "antwort": 0,
+     "toleranz": 0.01,
+     "beispielloesung": "Beide $= (0, 1, 0)$: $M_{11} = 1$, $M_{10} = M_{01} = 0$, also $J = 1$ und $1 - J = 0$.",
+     "erklaerung": "Gleiche Ausprägung bedeutet maximale Ähnlichkeit.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "zahl",
+     "text": "Welchen SMC hätten Kunde 2 und Kunde 4?",
+     "antwort": 0.3333,
+     "toleranz": 0.01,
+     "beispielloesung": "$M_{00} = 1$ (Nord), $M_{11} = 0$: $SMC = \\frac{1 + 0}{3} \\approx 0{,}33$.",
+     "erklaerung": "Der SMC zählt die gemeinsame Null bei Nord als Übereinstimmung, obwohl die Kunden in verschiedenen Regionen sind.",
+     "punkte": 1,
+     "label": "c"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-clu-23",
+   "lernziel": "LZ3",
+   "schwierigkeit": "leicht",
+   "text": "Die Wohnflächen von fünf Wohnungen lauten:\n\n| Wohnung | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|\n| Fläche (m²) | 45 | 60 | 72 | 110 | 95 |\n\nNormalisieren Sie mit der **Min-Max-Normalisierung**.",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Welchen Wert erhält die Wohnung mit 72 m²?",
+     "antwort": 0.4154,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{72 - 45}{110 - 45} = \\frac{27}{65} \\approx 0{,}415$.",
+     "erklaerung": "Min-Max-Normalisierung bildet auf das Intervall $[0, 1]$ ab.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Welchen Wert erhält die Wohnung mit 110 m²?",
+     "antwort": 1,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{110 - 45}{65} = 1$.",
+     "erklaerung": "Das Maximum wird immer auf 1, das Minimum auf 0 abgebildet.",
+     "punkte": 1,
+     "label": "b"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-clu-24",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "text": "Ein Merkmal (Bestellungen pro Monat) hat folgende Werte:\n\n| Nr. | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|\n| Bestellungen | 3 | 5 | 7 | 9 | 11 |\n\nNormalisieren Sie mit der **z-Normalisierung**. Verwenden Sie für die Standardabweichung die Stichprobenformel mit $\\frac{1}{N-1}$.",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die Standardabweichung.",
+     "antwort": 3.1623,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\bar{x} = 7$; Quadrate der Abweichungen $16, 4, 0, 4, 16$; Summe $40$; $s = \\sqrt{40/4} = \\sqrt{10} \\approx 3{,}162$.",
+     "erklaerung": "Mit $N - 1 = 4$ im Nenner.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Welchen z-Wert erhält der Wert 11?",
+     "antwort": 1.2649,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{11 - 7}{3{,}162} \\approx 1{,}265$.",
+     "erklaerung": "Der z-Wert misst den Abstand zum Mittelwert in Standardabweichungen.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "zahl",
+     "text": "Welchen z-Wert erhält der Wert 5?",
+     "antwort": -0.6325,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{5 - 7}{3{,}162} \\approx -0{,}632$.",
+     "erklaerung": "Werte unter dem Mittelwert erhalten negative z-Werte.",
+     "punkte": 1,
+     "label": "c"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-clu-25",
+   "lernziel": "LZ3",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "Warum müssen Merkmale vor einem distanzbasierten Clustering häufig normalisiert werden?",
+   "beispielloesung": "Distanzmaße wie die euklidische Distanz behandeln alle Merkmale gleich. Liegt ein Merkmal auf einer viel größeren Skala (z. B. Einkommen in € gegenüber Alter in Jahren), dominiert es die Distanz, und die anderen Merkmale spielen praktisch keine Rolle. Die Normalisierung bringt die Merkmale auf vergleichbare Wertebereiche.",
+   "erklaerung": "Ohne Normalisierung hängt das Clustering-Ergebnis von den gewählten Einheiten ab.",
+   "bewertung": [
+    {
+     "kriterium": "Erklärt, dass Merkmale mit großer Skala die Distanz dominieren",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Normalisierung schafft vergleichbare Wertebereiche",
+     "punkte": 1
+    }
+   ],
+   "art": "wissen"
+  },
+  {
+   "id": "dap-clu-26",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen zu **Min-Max-** und **z-Normalisierung** treffen zu?",
+   "optionen": [
+    "Die Min-Max-Normalisierung garantiert, dass alle Merkmale denselben Wertebereich $[0, 1]$ haben",
+    "Die Min-Max-Normalisierung ist anfällig für Ausreißer",
+    "Nach der z-Normalisierung hat jedes Merkmal den Mittelwert 0 und die Standardabweichung 1",
+    "Die z-Normalisierung erzeugt immer exakt denselben Wertebereich für alle Merkmale"
+   ],
+   "richtig": [
+    0,
+    1,
+    2
+   ],
+   "beispielloesung": "Richtig sind die ersten drei Aussagen.",
+   "erklaerung": "Ein einzelner Ausreißer bestimmt bei Min-Max das Maximum und staucht alle anderen Werte zusammen. Die z-Normalisierung geht besser mit Ausreißern um, garantiert aber keinen festen Wertebereich.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-clu-27",
+   "lernziel": "LZ3",
+   "schwierigkeit": "leicht",
+   "text": "Ein Carsharing-Anbieter hat das Merkmal Antriebsart mit den Ausprägungen Benzin, Diesel und Elektro.",
+   "teile": [
+    {
+     "typ": "lueckentext",
+     "text": "Bei One-Hot Encoding mit den Spalten (Benzin, Diesel, Elektro) wird „Elektro“ als Vektor {{1}} dargestellt.",
+     "luecken": [
+      [
+       "(0, 0, 1)",
+       "[0, 0, 1]",
+       "0,0,1",
+       "001",
+       "(0,0,1)",
+       "[0,0,1]"
+      ]
+     ],
+     "beispielloesung": "$(0, 0, 1)$.",
+     "erklaerung": "Jede Ausprägung bekommt einen Vektor mit genau einer 1.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Später kommen Hybrid und Wasserstoff hinzu. Wie viele Spalten entstehen dann durch One-Hot Encoding aus diesem Merkmal?",
+     "antwort": 5,
+     "toleranz": 0,
+     "beispielloesung": "Fünf Ausprägungen ergeben fünf Spalten.",
+     "erklaerung": "Jede Ausprägung wird zu einem eigenen Merkmal.",
+     "punkte": 1,
+     "label": "b"
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-clu-28",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "punkte": 1,
+   "typ": "multiple_choice",
+   "text": "Eine Kollegin kodiert die Antriebsart als Zahl: Benzin = 1, Diesel = 2, Elektro = 3, und berechnet damit euklidische Distanzen. Was ist das Problem?",
+   "optionen": [
+    "Die Kodierung unterstellt eine Reihenfolge und Abstände: Benzin wäre Diesel ähnlicher als Elektro",
+    "Euklidische Distanzen lassen sich mit ganzen Zahlen nicht berechnen",
+    "Es gibt kein Problem, solange die Zahlen eindeutig sind",
+    "Die Kodierung verdoppelt die Zahl der Merkmale"
+   ],
+   "richtig": [
+    0
+   ],
+   "beispielloesung": "Die Kodierung unterstellt eine Ordnung und Abstände, die es nicht gibt.",
+   "erklaerung": "One-Hot Encoding vermeidet das: Alle Ausprägungen haben dann denselben Abstand zueinander.",
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-clu-29",
+   "lernziel": "LZ3",
+   "schwierigkeit": "schwer",
+   "text": "Eine Bank vergleicht vier Kunden anhand von Alter (Jahre) und Jahreseinkommen (€):\n\n| Kunde | Alter | Einkommen |\n|---|---|---|\n| P1 | 25 | 32 000 |\n| P2 | 55 | 33 000 |\n| P3 | 27 | 38 000 |\n| P4 | 40 | 52 000 |",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die euklidische Distanz zwischen P1 und P2 **ohne** Normalisierung.",
+     "antwort": 1000.45,
+     "toleranz": 0.1,
+     "beispielloesung": "$\\sqrt{30^2 + 1000^2} = \\sqrt{1\\,000\\,900} \\approx 1000{,}45$.",
+     "erklaerung": "Das Einkommen bestimmt die Distanz fast allein.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die euklidische Distanz zwischen P1 und P3 **ohne** Normalisierung.",
+     "antwort": 6000.0,
+     "toleranz": 0.1,
+     "beispielloesung": "$\\sqrt{2^2 + 6000^2} \\approx 6000$.",
+     "erklaerung": "Ohne Normalisierung ist P2 der nächste Nachbar von P1.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "zahl",
+     "text": "Normalisieren Sie beide Merkmale mit Min-Max über alle vier Kunden und berechnen Sie die euklidische Distanz zwischen P1 und P3.",
+     "antwort": 0.3073,
+     "toleranz": 0.01,
+     "beispielloesung": "Alter: $\\frac{x - 25}{30}$, Einkommen: $\\frac{x - 32000}{20000}$. P1 $= (0; 0)$, P3 $= (0{,}067; 0{,}3)$. $d = \\sqrt{0{,}067^2 + 0{,}3^2} \\approx 0{,}307$.",
+     "erklaerung": "Nach der Normalisierung tragen beide Merkmale vergleichbar zur Distanz bei.",
+     "punkte": 2,
+     "label": "c"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die normalisierte euklidische Distanz zwischen P1 und P2.",
+     "antwort": 1.0012,
+     "toleranz": 0.01,
+     "beispielloesung": "P2 $= (1; 0{,}05)$. $d = \\sqrt{1^2 + 0{,}05^2} \\approx 1{,}001$.",
+     "erklaerung": "Nach der Normalisierung ist P2 deutlich weiter von P1 entfernt als P3.",
+     "punkte": 1,
+     "label": "d"
+    },
+    {
+     "typ": "freitext",
+     "text": "Vergleichen Sie die Ergebnisse. Was folgt daraus für ein Clustering?",
+     "beispielloesung": "Ohne Normalisierung ist P2 der nächste Nachbar von P1, obwohl P2 dreißig Jahre älter ist; das Einkommen dominiert wegen seiner großen Skala. Nach der Normalisierung ist P3 der nächste Nachbar (ähnliches Alter, etwas höheres Einkommen). Ein Clustering ohne Normalisierung würde praktisch nur nach Einkommen gruppieren.",
+     "erklaerung": "Die Wahl der Normalisierung kann die Clusterzuordnung vollständig verändern.",
+     "punkte": 2,
+     "bewertung": [
+      {
+       "kriterium": "Erkennt, dass sich der nächste Nachbar ändert (P2 → P3)",
+       "punkte": 1
+      },
+      {
+       "kriterium": "Erklärt das mit der Skala des Einkommens und folgert die Bedeutung für das Clustering",
+       "punkte": 1
+      }
+     ],
+     "label": "e"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-clu-30",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Ein Datensatz enthält metrische und kategoriale Merkmale. Wie kann man laut Vorlesung Distanzen berechnen?",
+   "optionen": [
+    "Kategoriale Merkmale per One-Hot Encoding in numerische Merkmale umwandeln",
+    "Merkmale nach Typ gruppieren, je Gruppe ein passendes Distanzmaß verwenden und eine gewichtete Summe bilden",
+    "Kategoriale Merkmale einfach weglassen, weil sie keine Information enthalten",
+    "Die Kategorien alphabetisch durchnummerieren und wie metrische Werte behandeln"
+   ],
+   "richtig": [
+    0,
+    1
+   ],
+   "beispielloesung": "Richtig sind die ersten beiden Aussagen.",
+   "erklaerung": "Weglassen verschenkt Information, eine Durchnummerierung erzeugt eine künstliche Ordnung.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-clu-31",
+   "lernziel": "LZ3",
+   "schwierigkeit": "schwer",
+   "punkte": 2,
+   "typ": "zahl",
+   "text": "Zwei Ferienwohnungen werden über zwei kategoriale Merkmale (Region, Haustiere erlaubt) und zwei metrische, bereits normalisierte Merkmale (Preis, Größe) verglichen. Die Distanz der kategorialen Merkmale ist $1 - SMC = 0{,}5$, die euklidische Distanz der metrischen Merkmale beträgt $0{,}4$. Berechnen Sie die Gesamtdistanz, indem Sie die beiden Teildistanzen mit der Zahl ihrer Merkmale gewichten.",
+   "antwort": 0.45,
+   "toleranz": 0.01,
+   "beispielloesung": "$\\frac{2 \\cdot 0{,}5 + 2 \\cdot 0{,}4}{2 + 2} = \\frac{1{,}8}{4} = 0{,}45$.",
+   "erklaerung": "Bei gemischten Datentypen kann man je Typ ein passendes Maß nutzen und die Teildistanzen gewichtet zusammenfassen.",
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-clu-32",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "Ein Datensatz zu Hotels enthält Zimmerpreis (€), Bewertung (1 bis 5 Sterne) und die Stadt (40 verschiedene Städte). Beschreiben Sie, wie Sie die Daten vorbereiten, bevor Sie K-Means mit euklidischer Distanz anwenden.",
+   "beispielloesung": "1. **Stadt** per One-Hot Encoding in 40 binäre Spalten umwandeln, weil K-Means mit euklidischer Distanz nur numerische Merkmale verarbeiten kann.\n2. **Preis und Bewertung normalisieren** (z. B. Min-Max oder z-Normalisierung), damit der Preis mit seinem großen Wertebereich die Distanz nicht dominiert.\n3. Optional prüfen, ob die 40 One-Hot-Spalten das Ergebnis zu stark bestimmen, und sie gegebenenfalls gewichten.",
+   "erklaerung": "Datenvorbereitung entscheidet bei distanzbasierten Verfahren maßgeblich über das Ergebnis.",
+   "bewertung": [
+    {
+     "kriterium": "One-Hot Encoding für die Stadt mit Begründung",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Normalisierung der metrischen Merkmale mit Begründung",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-clu-33",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "text": "Vier Filialen verkaufen pro Tag folgende Mengen:\n\n| Filiale | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| Brote | 30 | 90 | 45 | 75 |\n\nNormalisieren Sie das Merkmal mit der z-Normalisierung. Verwenden Sie für die Standardabweichung die Stichprobenformel mit $\\frac{1}{N-1}$.",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die Standardabweichung.",
+     "antwort": 27.3861,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\bar{x} = 60$; Quadrate der Abweichungen $900, 900, 225, 225$; Summe $2250$; $s = \\sqrt{2250/3} = \\sqrt{750} \\approx 27{,}39$.",
+     "erklaerung": "Mit $N - 1 = 3$ im Nenner.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie den z-Wert der ersten Filiale (30 Brote).",
+     "antwort": -1.0954,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{30 - 60}{27{,}39} \\approx -1{,}095$.",
+     "erklaerung": "Negativ, weil unter dem Mittelwert.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die z-normalisierte euklidische Distanz zwischen der ersten und der dritten Filiale.",
+     "antwort": 0.5477,
+     "toleranz": 0.01,
+     "beispielloesung": "$z_3 = \\frac{45 - 60}{27{,}39} \\approx -0{,}548$; $d = |-1{,}095 - (-0{,}548)| \\approx 0{,}548$.",
+     "erklaerung": "Bei nur einem Merkmal ist die euklidische Distanz der Betrag der Differenz.",
+     "punkte": 1,
+     "label": "c"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-clu-34",
+   "lernziel": "LZ4",
+   "schwierigkeit": "schwer",
+   "text": "Ein Einkaufsteam gruppiert sechs Lieferanten nach Lieferzeit (Tage) und Stückpreis (€):\n\n| Lieferant | Lieferzeit | Preis |\n|---|---|---|\n| L1 | 2 | 40 |\n| L2 | 3 | 44 |\n| L3 | 9 | 20 |\n| L4 | 10 | 24 |\n| L5 | 4 | 38 |\n| L6 | 8 | 30 |\n\nFühren Sie **eine Iteration** von K-Means mit $K = 2$ und **Manhattan-Distanz** durch. Startcentroide: $\\mu_1 = (3; 40)$, $\\mu_2 = (9; 25)$. Normalisieren Sie nicht.",
+   "teile": [
+    {
+     "typ": "multiple_choice",
+     "text": "Welche Lieferanten werden Cluster 1 zugeordnet?",
+     "optionen": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "L6"
+     ],
+     "richtig": [
+      0,
+      1,
+      4
+     ],
+     "beispielloesung": "Cluster 1: L1, L2, L5.\n\n| Lieferant | $d(\\cdot, \\mu_1)$ | $d(\\cdot, \\mu_2)$ | Cluster |\n|---|---|---|---|\n| L1 | 1 + 0 = 1 | 7 + 15 = 22 | 1 |\n| L2 | 0 + 4 = 4 | 6 + 19 = 25 | 1 |\n| L3 | 6 + 20 = 26 | 0 + 5 = 5 | 2 |\n| L4 | 7 + 16 = 23 | 1 + 1 = 2 | 2 |\n| L5 | 1 + 2 = 3 | 5 + 13 = 18 | 1 |\n| L6 | 5 + 10 = 15 | 1 + 5 = 6 | 2 |",
+     "erklaerung": "Jeder Punkt wird dem Centroid mit der kleinsten Distanz zugeordnet.",
+     "punkte": 4,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die erste Koordinate (Lieferzeit) des neuen Centroids $\\mu_1$.",
+     "antwort": 3.0,
+     "toleranz": 0.01,
+     "beispielloesung": "Mittelwert der Lieferzeiten in Cluster 1: $\\frac{2 + 3 + 4}{3} = 3$.",
+     "erklaerung": "Der neue Centroid ist der Mittelwert der zugeordneten Punkte.",
+     "punkte": 1.5,
+     "einheit": "Tage",
+     "label": "b"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die zweite Koordinate (Preis) des neuen Centroids $\\mu_1$.",
+     "antwort": 40.6667,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{40 + 44 + 38}{3} = 40{,}67$.",
+     "erklaerung": "Mittelwert der Koordinate über alle Punkte des Clusters.",
+     "punkte": 1.5,
+     "einheit": "€",
+     "label": "c"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die erste Koordinate des neuen Centroids $\\mu_2$.",
+     "antwort": 9.0,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{9 + 10 + 8}{3} = 9$.",
+     "erklaerung": "Mittelwert der Koordinate über alle Punkte des Clusters.",
+     "punkte": 1.5,
+     "einheit": "Tage",
+     "label": "d"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die zweite Koordinate des neuen Centroids $\\mu_2$.",
+     "antwort": 24.6667,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{20 + 24 + 30}{3} = 24{,}67$.",
+     "erklaerung": "Mittelwert der Koordinate über alle Punkte des Clusters.",
+     "punkte": 1.5,
+     "einheit": "€",
+     "label": "e"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-clu-35",
+   "lernziel": "LZ4",
+   "schwierigkeit": "mittel",
+   "text": "Eine Eisdiele gruppiert die Zahl verkaufter Becher (in Dutzend) an sechs Tagen mit K-Means, $K = 2$:\n\n| Tag | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|\n| Becher | 2 | 4 | 5 | 10 | 12 | 20 |\n\nStartcentroide: $\\mu_1 = 4$ und $\\mu_2 = 12$.",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie den neuen Centroid $\\mu_1$ nach der ersten Iteration.",
+     "antwort": 3.6667,
+     "toleranz": 0.01,
+     "beispielloesung": "Zu $\\mu_1$ gehören 2, 4, 5 (10 liegt näher an 12). $\\mu_1 = \\frac{11}{3} \\approx 3{,}67$.",
+     "erklaerung": "Der Wert 10 hat Abstand 6 zu $\\mu_1$ und 2 zu $\\mu_2$.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie den neuen Centroid $\\mu_2$.",
+     "antwort": 14.0,
+     "toleranz": 0.01,
+     "beispielloesung": "Zu $\\mu_2$ gehören 10, 12, 20. $\\mu_2 = \\frac{42}{3} = 14$.",
+     "erklaerung": "Mittelwert der Werte im Cluster.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Ändert eine zweite Iteration die Zuordnung?",
+     "optionen": [
+      "Ja",
+      "Nein"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "Nein. Mit $\\mu_1 \\approx 3{,}67$ und $\\mu_2 = 14$ bleiben alle Zuordnungen gleich (z. B. 5: Abstand 1,33 gegenüber 9; 10: 6,33 gegenüber 4).",
+     "erklaerung": "Wenn sich die Zuordnung nicht mehr ändert, endet der Algorithmus.",
+     "punkte": 1,
+     "label": "c"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-clu-36",
+   "lernziel": "LZ4",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen zum Ablauf von **K-Means** treffen zu?",
+   "optionen": [
+    "Zu Beginn werden $K$ Centroide initialisiert",
+    "Jeder Datenpunkt wird dem Cluster mit dem nächstgelegenen Centroid zugeordnet",
+    "Danach wird jeder Centroid als Mittelwert der ihm zugeordneten Punkte neu berechnet",
+    "Der Algorithmus endet, sobald ein Punkt den Cluster wechselt",
+    "Das Ergebnis ist eine Zuordnung jedes Punkts zu einem Cluster sowie die Centroide"
+   ],
+   "richtig": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "beispielloesung": "Richtig sind alle Aussagen außer der vierten.",
+   "erklaerung": "Der Algorithmus wiederholt Zuordnung und Neuberechnung, bis sich die Cluster nicht mehr ändern.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-clu-37",
+   "lernziel": "LZ4",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "Das Ergebnis von K-Means hängt von den Startcentroiden ab. Wie geht man in der Praxis damit um?",
+   "beispielloesung": "Man initialisiert die Centroide gezielt zufällig, z. B. mit **k-means++**, das die Startpunkte möglichst weit voneinander entfernt wählt, und **wiederholt** das Verfahren mehrmals mit unterschiedlichen Startpunkten. Von allen Läufen wählt man das Ergebnis mit dem kleinsten Zielfunktionswert $J$ (Summe der quadrierten Distanzen der Punkte zu ihren Centroiden).",
+   "erklaerung": "Ein einzelner Lauf kann in einer schlechten Lösung enden.",
+   "bewertung": [
+    {
+     "kriterium": "Nennt k-means++ oder gezielte Initialisierung bzw. mehrfache Wiederholung",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Auswahl des Laufs mit kleinstem Zielfunktionswert J",
+     "punkte": 1
+    }
+   ],
+   "art": "wissen"
+  },
+  {
+   "id": "dap-clu-38",
+   "lernziel": "LZ4",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "zahl",
+   "text": "Ein Cluster hat den Centroid $\\mu$ und enthält drei Punkte:\n\n|  | $x_1$ | $x_2$ |\n|---|---|---|\n| Centroid $\\mu$ | 2 | 3 |\n| Punkt 1 | 1 | 3 |\n| Punkt 2 | 3 | 4 |\n| Punkt 3 | 2 | 1 |\n\nBerechnen Sie seinen Beitrag zur Zielfunktion $J = \\sum (d^{Eucl}_{x_i, \\mu_{C(i)}})^2$.",
+   "antwort": 7,
+   "toleranz": 0.01,
+   "beispielloesung": "Quadrierte euklidische Distanzen: $(1)^2 + 0 = 1$; $1 + 1 = 2$; $0 + 2^2 = 4$. Summe $J = 7$.",
+   "erklaerung": "Die Wurzel der euklidischen Distanz entfällt durch das Quadrieren.",
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-clu-39",
+   "lernziel": "LZ4",
+   "schwierigkeit": "mittel",
+   "text": "Ein Logistiker clustert Lagerstandorte mit K-Means für $K = 1$ bis $8$. Die Abbildung zeigt die Zielfunktion $J$.",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Welches $K$ empfiehlt das Elbow-Kriterium?",
+     "antwort": 3,
+     "toleranz": 0,
+     "beispielloesung": "$K = 3$: Bis dahin sinkt $J$ stark (950 → 520 → 260), danach nur noch wenig.",
+     "erklaerung": "Man wählt den Knick, ab dem weitere Cluster kaum noch Verbesserung bringen.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "freitext",
+     "text": "Warum wählt man nicht einfach das $K$ mit dem kleinsten $J$?",
+     "beispielloesung": "$J$ sinkt mit jedem zusätzlichen Cluster weiter; bei $K = m$ (jeder Punkt ein eigener Cluster) wäre $J = 0$. Das kleinste $J$ führt also zu sehr vielen, nutzlosen Clustern. Gesucht ist ein Kompromiss zwischen guter Anpassung und wenigen, interpretierbaren Clustern.",
+     "erklaerung": "Das Elbow-Kriterium sucht den Punkt, ab dem zusätzliche Cluster kaum noch Nutzen bringen.",
+     "punkte": 2,
+     "bewertung": [
+      {
+       "kriterium": "J sinkt immer weiter mit K (bis 0 bei K = m)",
+       "punkte": 1
+      },
+      {
+       "kriterium": "Kompromiss zwischen Anpassung und Zahl der Cluster",
+       "punkte": 1
+      }
+     ],
+     "label": "b"
+    }
+   ],
+   "art": "anwenden",
+   "abbildung": {
+    "datei": "abbildungen/dap_clu_elbow_lager.svg",
+    "beschreibung": "Liniendiagramm der Zielfunktion J über K = 1 bis 8: 950, 520, 260, 210, 180, 160, 145, 135. Bis K = 3 fällt J stark, danach nur noch wenig."
+   }
+  },
+  {
+   "id": "dap-clu-40",
+   "lernziel": "LZ4",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen zur Wahl von $K$ treffen zu?",
+   "optionen": [
+    "$K$ kann von außen vorgegeben sein, z. B. durch eine feste Zahl von Vertriebsregionen",
+    "Beim Elbow-Kriterium trägt man $J$ gegen $K$ ab",
+    "Weitere Ansätze sind z. B. der Silhouette Coefficient oder der BIC Score",
+    "K-Means bestimmt $K$ automatisch"
+   ],
+   "richtig": [
+    0,
+    1,
+    2
+   ],
+   "beispielloesung": "Richtig sind die ersten drei Aussagen.",
+   "erklaerung": "K-Means braucht $K$ als Eingabe.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-clu-41",
+   "lernziel": "LZ4",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "lueckentext",
+   "text": "Bei K-Means ist $K$ ein {{1}}, den der Anwender vorgibt. Der Centroid eines Clusters ist der {{2}} aller ihm zugeordneten Punkte.",
+   "luecken": [
+    [
+     "Hyperparameter",
+     "Parameter",
+     "Eingabeparameter"
+    ],
+    [
+     "Mittelwert",
+     "Durchschnitt",
+     "Mean",
+     "arithmetische Mittel"
+    ]
+   ],
+   "beispielloesung": "1: Hyperparameter, 2: Mittelwert.",
+   "erklaerung": "Daher der Name K-*Means*.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-clu-42",
+   "lernziel": "LZ4",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "Nach der dritten Iteration von K-Means stellt ein Team fest, dass sich die Zuordnung der Punkte gegenüber der zweiten Iteration nicht geändert hat. Was bedeutet das, und muss das Team weiterrechnen?",
+   "beispielloesung": "Der Algorithmus ist **konvergiert**: Bleibt die Zuordnung gleich, bleiben auch die Mittelwerte und damit die Centroide gleich, und jede weitere Iteration liefert dasselbe Ergebnis. Das Team kann aufhören. Das Ergebnis ist allerdings nur ein lokales Optimum, das von den Startcentroiden abhängt; ein Lauf mit anderen Startpunkten kann besser sein.",
+   "erklaerung": "Abbruchkriterium von K-Means: keine Änderung der Cluster mehr.",
+   "bewertung": [
+    {
+     "kriterium": "Erkennt Konvergenz bzw. Abbruch, weil sich nichts mehr ändert",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Begründet (Centroide bleiben gleich) oder weist auf Abhängigkeit vom Start hin",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-clu-43",
+   "lernziel": "LZ4",
+   "schwierigkeit": "schwer",
+   "text": "Der Punkt $x$ soll einem von zwei Centroiden zugeordnet werden:\n\n|  | $x_1$ | $x_2$ |\n|---|---|---|\n| Punkt $x$ | 0 | 0 |\n| Centroid $\\mu_A$ | 3 | 3 |\n| Centroid $\\mu_B$ | 0 | 5 |",
+   "teile": [
+    {
+     "typ": "multiple_choice",
+     "text": "Welchem Centroid wird $x$ bei **Manhattan-Distanz** zugeordnet?",
+     "optionen": [
+      "$\\mu_A$",
+      "$\\mu_B$"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "$\\mu_B$: $d(x, \\mu_A) = 3 + 3 = 6$, $d(x, \\mu_B) = 0 + 5 = 5$.",
+     "erklaerung": "Bei Manhattan zählt die Summe der Koordinatenabstände.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Welchem Centroid wird $x$ bei **euklidischer Distanz** zugeordnet?",
+     "optionen": [
+      "$\\mu_A$",
+      "$\\mu_B$"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "$\\mu_A$: $d(x, \\mu_A) = \\sqrt{18} \\approx 4{,}24$, $d(x, \\mu_B) = 5$.",
+     "erklaerung": "Die Wahl des Distanzmaßes kann die Zuordnung verändern.",
+     "punkte": 1,
+     "label": "b"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-clu-44",
+   "lernziel": "LZ4",
+   "schwierigkeit": "mittel",
+   "punkte": 1,
+   "typ": "multiple_choice",
+   "text": "Ein Modehändler möchte seine Kunden für Werbekampagnen in genau vier Zielgruppen einteilen, weil das Marketing vier Kampagnenteams hat. Wie sollte $K$ gewählt werden?",
+   "optionen": [
+    "$K = 4$, weil die Zahl von außen vorgegeben ist",
+    "Immer mit dem Elbow-Kriterium, unabhängig von der Vorgabe",
+    "$K$ so groß wie möglich",
+    "$K = 1$"
+   ],
+   "richtig": [
+    0
+   ],
+   "beispielloesung": "$K = 4$.",
+   "erklaerung": "Ist die Clusterzahl fachlich vorgegeben, braucht man kein Elbow-Kriterium. Man sollte aber prüfen, ob vier Cluster die Daten sinnvoll trennen.",
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-clu-45",
+   "lernziel": "LZ4",
+   "schwierigkeit": "schwer",
+   "text": "Ein Fahrradladen beschreibt fünf Kunden durch Werkstattbesuche pro Jahr und Zubehörkäufe pro Jahr:\n\n| Kunde | Werkstatt | Zubehör |\n|---|---|---|\n| K1 | 1 | 7 |\n| K2 | 2 | 5 |\n| K3 | 6 | 2 |\n| K4 | 7 | 3 |\n| K5 | 4 | 6 |\n\nFühren Sie **eine Iteration** von K-Means mit $K = 2$ und **euklidischer Distanz** durch. Startcentroide: $\\mu_1 = (2; 6)$, $\\mu_2 = (6; 4)$.",
+   "teile": [
+    {
+     "typ": "multiple_choice",
+     "text": "Welche Kunden werden Cluster 1 zugeordnet?",
+     "optionen": [
+      "K1",
+      "K2",
+      "K3",
+      "K4",
+      "K5"
+     ],
+     "richtig": [
+      0,
+      1,
+      4
+     ],
+     "beispielloesung": "Cluster 1: K1, K2, K5.\n\n| Kunde | $d(\\cdot, \\mu_1)$ | $d(\\cdot, \\mu_2)$ | Cluster |\n|---|---|---|---|\n| K1 | 1{,}41 | 5{,}83 | 1 |\n| K2 | 1 | 4{,}12 | 1 |\n| K3 | 5{,}66 | 2 | 2 |\n| K4 | 5{,}83 | 1{,}41 | 2 |\n| K5 | 2 | 2{,}83 | 1 |",
+     "erklaerung": "Zuordnung zum Centroid mit der kleinsten euklidischen Distanz.",
+     "punkte": 3,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Erste Koordinate des neuen $\\mu_1$:",
+     "antwort": 2.3333,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{1 + 2 + 4}{3} \\approx 2{,}33$.",
+     "erklaerung": "Mittelwert der Werkstattbesuche in Cluster 1.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "zahl",
+     "text": "Zweite Koordinate des neuen $\\mu_1$:",
+     "antwort": 6.0,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{7 + 5 + 6}{3} = 6$.",
+     "erklaerung": "Mittelwert der Zubehörkäufe in Cluster 1.",
+     "punkte": 1,
+     "label": "c"
+    },
+    {
+     "typ": "zahl",
+     "text": "Erste Koordinate des neuen $\\mu_2$:",
+     "antwort": 6.5,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{6 + 7}{2} = 6{,}5$.",
+     "erklaerung": "Mittelwert in Cluster 2.",
+     "punkte": 1,
+     "label": "d"
+    },
+    {
+     "typ": "zahl",
+     "text": "Zweite Koordinate des neuen $\\mu_2$:",
+     "antwort": 2.5,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{2 + 3}{2} = 2{,}5$.",
+     "erklaerung": "Mittelwert in Cluster 2.",
+     "punkte": 1,
+     "label": "e"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-clu-46",
+   "lernziel": "LZ5",
+   "schwierigkeit": "schwer",
+   "text": "Fünf Filialen einer Kette sollen nach ihrem Sortiment gruppiert werden. Die Distanzmatrix lautet:\n\n| | A | B | C | D | E |\n|---|---|---|---|---|---|\n| A | 0 | 2 | 6 | 10 | 9 |\n| B | 2 | 0 | 5 | 9 | 8 |\n| C | 6 | 5 | 0 | 4 | 5 |\n| D | 10 | 9 | 4 | 0 | 3 |\n| E | 9 | 8 | 5 | 3 | 0 |\n\nFühren Sie ein agglomeratives Clustering mit **Single-Linkage** durch, bis alle Filialen in einem Cluster sind.",
+   "teile": [
+    {
+     "typ": "multiple_choice",
+     "text": "Welche beiden Filialen werden zuerst zusammengeführt?",
+     "optionen": [
+      "A und B",
+      "D und E",
+      "C und D",
+      "B und C"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "A und B mit der kleinsten Distanz 2.",
+     "erklaerung": "Im ersten Schritt ist jede Filiale ein eigener Cluster; man fusioniert das Paar mit der kleinsten Distanz.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Bei welcher Distanz findet die **zweite** Fusion statt?",
+     "antwort": 3,
+     "toleranz": 0.01,
+     "beispielloesung": "D und E bei Distanz 3.",
+     "erklaerung": "Nach der ersten Fusion ist die kleinste verbleibende Distanz die zwischen D und E.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "zahl",
+     "text": "Bei welcher Distanz wird Filiale C erstmals mit einem anderen Cluster zusammengeführt?",
+     "antwort": 4,
+     "toleranz": 0.01,
+     "beispielloesung": "Single-Linkage: $d(C, \\{D,E\\}) = \\min(4, 5) = 4$, $d(C, \\{A,B\\}) = \\min(6, 5) = 5$. Also bei 4 mit $\\{D, E\\}$.",
+     "erklaerung": "Bei Single-Linkage ist die Clusterdistanz die kleinste Distanz zwischen zwei Objekten verschiedener Cluster.",
+     "punkte": 2,
+     "label": "c"
+    },
+    {
+     "typ": "zahl",
+     "text": "Bei welcher Distanz findet die letzte Fusion statt?",
+     "antwort": 5,
+     "toleranz": 0.01,
+     "beispielloesung": "$d(\\{A,B\\}, \\{C,D,E\\}) = \\min(6, 10, 9, 5, 9, 8) = 5$.\n\nAlle Fusionen: {A} + {B} bei 2; {D} + {E} bei 3; {C} + {D,E} bei 4; {A,B} + {C,D,E} bei 5.",
+     "erklaerung": "Im Dendrogramm entspricht das der Höhe des obersten Knotens.",
+     "punkte": 2,
+     "label": "d"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-clu-47",
+   "lernziel": "LZ5",
+   "schwierigkeit": "schwer",
+   "text": "Verwenden Sie dieselbe Distanzmatrix wie oben, nun aber mit **Complete-Linkage**:\n\n| | A | B | C | D | E |\n|---|---|---|---|---|---|\n| A | 0 | 2 | 6 | 10 | 9 |\n| B | 2 | 0 | 5 | 9 | 8 |\n| C | 6 | 5 | 0 | 4 | 5 |\n| D | 10 | 9 | 4 | 0 | 3 |\n| E | 9 | 8 | 5 | 3 | 0 |",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Bei welcher Distanz wird C erstmals mit einem anderen Cluster zusammengeführt?",
+     "antwort": 5,
+     "toleranz": 0.01,
+     "beispielloesung": "Nach $\\{A,B\\}$ (2) und $\\{D,E\\}$ (3): $d(C, \\{A,B\\}) = \\max(6, 5) = 6$, $d(C, \\{D,E\\}) = \\max(4, 5) = 5$, $d(\\{A,B\\}, \\{D,E\\}) = 10$. Also bei 5 mit $\\{D, E\\}$.",
+     "erklaerung": "Bei Complete-Linkage ist die Clusterdistanz die größte Distanz zwischen zwei Objekten verschiedener Cluster.",
+     "punkte": 2,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Bei welcher Distanz findet die letzte Fusion statt?",
+     "antwort": 10,
+     "toleranz": 0.01,
+     "beispielloesung": "$d(\\{A,B\\}, \\{C,D,E\\}) = \\max(6, 10, 9, 5, 9, 8) = 10$.\n\nAlle Fusionen: {A} + {B} bei 2; {D} + {E} bei 3; {C} + {D,E} bei 5; {A,B} + {C,D,E} bei 10.",
+     "erklaerung": "Complete-Linkage führt zu höheren Fusionsdistanzen als Single-Linkage, weil immer die größte Distanz zählt.",
+     "punkte": 2,
+     "label": "b"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-clu-48",
+   "lernziel": "LZ5",
+   "schwierigkeit": "mittel",
+   "text": "Die Abbildung zeigt das Dendrogramm eines agglomerativen Clusterings von sieben Kunden A bis G.",
+   "teile": [
+    {
+     "typ": "multiple_choice",
+     "text": "Welche beiden Kunden wurden zuerst zusammengeführt?",
+     "optionen": [
+      "A und B",
+      "C und D",
+      "F und G",
+      "D und E"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "A und B bei Distanz 1,0.",
+     "erklaerung": "Die niedrigste Fusion im Dendrogramm ist die erste.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Wie viele Cluster erhält man, wenn man das Dendrogramm bei der Distanz 4 schneidet?",
+     "antwort": 3,
+     "toleranz": 0,
+     "beispielloesung": "Unter 4 sind folgende Cluster entstanden: $\\{A,B\\}$, $\\{C,D,E\\}$, $\\{F,G\\}$. Also 3 Cluster.",
+     "erklaerung": "Man zählt die senkrechten Linien, die eine waagerechte Schnittlinie bei 4 kreuzt.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "freitext",
+     "text": "Welche Clusterzahl würden Sie vorschlagen? Begründen Sie mit dem Dendrogramm.",
+     "beispielloesung": "Drei Cluster: $\\{A,B\\}$, $\\{C,D,E\\}$ und $\\{F,G\\}$. Bis zur Distanz 2,5 werden nur sehr ähnliche Kunden zusammengeführt; danach folgt ein großer Sprung auf 6,5. Ein großer Abstand zwischen zwei Fusionen zeigt, dass ab dort deutlich unterschiedliche Gruppen verbunden würden.",
+     "erklaerung": "Man schneidet das Dendrogramm dort, wo der Abstand zwischen aufeinanderfolgenden Fusionen am größten ist.",
+     "punkte": 2,
+     "bewertung": [
+      {
+       "kriterium": "Schlägt drei Cluster vor (oder begründet eine andere Zahl schlüssig)",
+       "punkte": 1
+      },
+      {
+       "kriterium": "Begründet mit dem großen Sprung der Fusionsdistanz (2,5 → 6,5)",
+       "punkte": 1
+      }
+     ],
+     "label": "c"
+    }
+   ],
+   "art": "anwenden",
+   "abbildung": {
+    "datei": "abbildungen/dap_clu_dendrogramm_kunden.svg",
+    "beschreibung": "Dendrogramm mit sieben Objekten A bis G. Fusionen: A und B bei 1,0; C und D bei 1,5; {C,D} mit E bei 2,0; F und G bei 2,5; {A,B} mit {C,D,E} bei 6,5; zuletzt {A,B,C,D,E} mit {F,G} bei 7,0."
+   }
+  },
+  {
+   "id": "dap-clu-49",
+   "lernziel": "LZ5",
+   "schwierigkeit": "leicht",
+   "text": "Ordnen Sie die Beschreibungen den Linkage-Verfahren zu.",
+   "teile": [
+    {
+     "typ": "multiple_choice",
+     "text": "Die Clusterdistanz ist die **kleinste** Distanz zwischen zwei Objekten aus verschiedenen Clustern.",
+     "optionen": [
+      "Single-Linkage",
+      "Complete-Linkage",
+      "Ward"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "Single-Linkage.",
+     "erklaerung": "Single = nächstes Paar.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Die Clusterdistanz ist die **größte** Distanz zwischen zwei Objekten aus verschiedenen Clustern.",
+     "optionen": [
+      "Single-Linkage",
+      "Complete-Linkage",
+      "Ward"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "Complete-Linkage.",
+     "erklaerung": "Complete = entferntestes Paar.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Es werden die Cluster fusioniert, bei denen die quadrierten Distanzen zu den Centroiden am wenigsten zunehmen.",
+     "optionen": [
+      "Single-Linkage",
+      "Complete-Linkage",
+      "Ward"
+     ],
+     "richtig": [
+      2
+     ],
+     "beispielloesung": "Ward.",
+     "erklaerung": "Ward minimiert den Zuwachs der quadrierten Abweichungen.",
+     "punkte": 1,
+     "label": "c"
+    }
+   ],
+   "art": "wissen"
+  },
+  {
+   "id": "dap-clu-50",
+   "lernziel": "LZ5",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen zu den Linkage-Verfahren treffen zu?",
+   "optionen": [
+    "Single-Linkage ist schnell, neigt aber zur Kettenbildung (Chaining)",
+    "Complete-Linkage ist weniger anfällig für Rauschen und Ausreißer, neigt aber dazu, große Cluster aufzuteilen",
+    "Ward wird oft bevorzugt, weil es meist gute Cluster-Hierarchien erzeugt",
+    "Complete-Linkage erzeugt bevorzugt lange, kettenförmige Cluster"
+   ],
+   "richtig": [
+    0,
+    1,
+    2
+   ],
+   "beispielloesung": "Richtig sind die ersten drei Aussagen.",
+   "erklaerung": "Complete und Ward bevorzugen kompakte, kugelförmige (globular) Cluster; Kettenbildung ist typisch für Single-Linkage.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-clu-51",
+   "lernziel": "LZ5",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "lueckentext",
+   "text": "Agglomerative Verfahren arbeiten {{1}}: Zu Beginn ist jedes Objekt ein eigener Cluster. Die schrittweisen Fusionen stellt man in einem {{2}} dar.",
+   "luecken": [
+    [
+     "bottom-up",
+     "bottom up",
+     "von unten nach oben"
+    ],
+    [
+     "Dendrogramm",
+     "Dendrogram",
+     "Baumdiagramm"
+    ]
+   ],
+   "beispielloesung": "1: bottom-up, 2: Dendrogramm.",
+   "erklaerung": "Divisive Verfahren arbeiten top-down.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-clu-52",
+   "lernziel": "LZ5",
+   "schwierigkeit": "mittel",
+   "text": "Gegeben sind die Cluster $\\{A, B\\}$ und $\\{C, D\\}$ mit folgenden Distanzen:\n\n|  | $C$ | $D$ |\n|---|---|---|\n| $A$ | 4 | 6 |\n| $B$ | 5 | 9 |\n\nBerechnen Sie die Clusterdistanz.",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "mit Single-Linkage",
+     "antwort": 4,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\min(4, 6, 5, 9) = 4$.",
+     "erklaerung": "Kleinste Paardistanz.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "mit Complete-Linkage",
+     "antwort": 9,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\max(4, 6, 5, 9) = 9$.",
+     "erklaerung": "Größte Paardistanz.",
+     "punkte": 1,
+     "label": "b"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-clu-53",
+   "lernziel": "LZ5",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Wann kann ein agglomeratives Clustering beendet werden?",
+   "optionen": [
+    "Wenn alle Objekte in einem Cluster sind; die Clusterzahl wählt man dann z. B. am Dendrogramm",
+    "Wenn eine fachlich vorgegebene Zahl von Clustern erreicht ist",
+    "Wenn die Summe der quadrierten Abweichungen des Proximitätsmaßes konvergiert",
+    "Sobald die ersten beiden Objekte fusioniert wurden"
+   ],
+   "richtig": [
+    0,
+    1,
+    2
+   ],
+   "beispielloesung": "Richtig sind die ersten drei Aussagen.",
+   "erklaerung": "Alle drei sind übliche Abbruchkriterien.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-clu-54",
+   "lernziel": "LZ5",
+   "schwierigkeit": "mittel",
+   "punkte": 1,
+   "typ": "zahl",
+   "text": "Nach der Fusion von $A$ und $B$ wird die Distanzmatrix aktualisiert. Bisher gilt:\n\n|  | $A$ | $B$ |\n|---|---|---|\n| $C$ | 7 | 3 |\n\nWie groß ist $d(\\{A, B\\}, C)$ bei **Single-Linkage**?",
+   "antwort": 3,
+   "toleranz": 0.01,
+   "beispielloesung": "$\\min(7, 3) = 3$.",
+   "erklaerung": "Bei Complete-Linkage wäre es $\\max(7, 3) = 7$.",
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-clu-55",
+   "lernziel": "LZ5",
+   "schwierigkeit": "mittel",
+   "text": "Ein agglomeratives Clustering wird auf 12 Messstationen angewandt und läuft, bis alle Stationen in einem Cluster sind.",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Wie viele Fusionen finden insgesamt statt?",
+     "antwort": 11,
+     "toleranz": 0,
+     "beispielloesung": "Mit jeder Fusion sinkt die Zahl der Cluster um 1: von 12 auf 1 sind es 11 Fusionen.",
+     "erklaerung": "Bei $n$ Objekten sind es immer $n - 1$ Fusionen.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Wie viele Cluster gibt es unmittelbar nach der vierten Fusion?",
+     "antwort": 8,
+     "toleranz": 0,
+     "beispielloesung": "$12 - 4 = 8$ Cluster.",
+     "erklaerung": "Jede Fusion vereint zwei Cluster zu einem.",
+     "punkte": 1,
+     "label": "b"
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-clu-56",
+   "lernziel": "LZ5",
+   "schwierigkeit": "schwer",
+   "text": "Gegeben sind vier Messpunkte:\n\n| Punkt | $x_1$ | $x_2$ |\n|---|---|---|\n| $A$ | 1 | 1 |\n| $B$ | 2 | 1 |\n| $C$ | 5 | 4 |\n| $D$ | 6 | 6 |\n\nFühren Sie ein agglomeratives Clustering mit **Single-Linkage** und **euklidischer Distanz** durch.",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Bei welcher Distanz findet die erste Fusion statt?",
+     "antwort": 1,
+     "toleranz": 0.01,
+     "beispielloesung": "Paardistanzen: $d(A,B) = 1$, $d(C,D) = \\sqrt{5} \\approx 2{,}24$, $d(B,C) = \\sqrt{18} \\approx 4{,}24$, $d(A,C) = 5$, $d(B,D) \\approx 6{,}40$, $d(A,D) \\approx 7{,}07$. Erste Fusion: A und B bei 1.",
+     "erklaerung": "Zuerst die Distanzmatrix aller Paare berechnen.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Bei welcher Distanz findet die zweite Fusion statt?",
+     "antwort": 2.2361,
+     "toleranz": 0.01,
+     "beispielloesung": "C und D bei $\\sqrt{5} \\approx 2{,}24$.",
+     "erklaerung": "Kleinste verbleibende Distanz.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "zahl",
+     "text": "Bei welcher Distanz werden die beiden verbleibenden Cluster fusioniert?",
+     "antwort": 4.2426,
+     "toleranz": 0.01,
+     "beispielloesung": "$d(\\{A,B\\}, \\{C,D\\}) = \\min(5; 7{,}07; 4{,}24; 6{,}40) = 4{,}24$.",
+     "erklaerung": "Single-Linkage nimmt das nächstgelegene Paar aus beiden Clustern (hier B und C).",
+     "punkte": 2,
+     "label": "c"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-clu-57",
+   "lernziel": "LZ6",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche **Schwächen** hat K-Means?",
+   "optionen": [
+    "Die Zahl der Cluster $K$ muss vorgegeben werden",
+    "Das Ergebnis hängt von den Startcentroiden ab",
+    "Es bevorzugt kompakte, kugelförmige Cluster",
+    "Ausreißer verschieben die Centroide",
+    "Es ist bei großen Datenmengen grundsätzlich nicht anwendbar"
+   ],
+   "richtig": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "beispielloesung": "Richtig sind die ersten vier Aussagen.",
+   "erklaerung": "Für K-Means gibt es sehr effiziente Implementierungen; es eignet sich gut für große Datenmengen.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-clu-58",
+   "lernziel": "LZ6",
+   "schwierigkeit": "mittel",
+   "text": "Die Abbildung zeigt zwei Datensätze.",
+   "teile": [
+    {
+     "typ": "multiple_choice",
+     "text": "Für welchen Datensatz liefert K-Means voraussichtlich die natürlichen Gruppen?",
+     "optionen": [
+      "Datensatz 1",
+      "Datensatz 2",
+      "Für beide"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "Für Datensatz 1.",
+     "erklaerung": "K-Means teilt den Raum nach dem nächsten Centroid auf und findet kompakte, kugelförmige Cluster gut.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "freitext",
+     "text": "Warum scheitert K-Means an Datensatz 2, und welche Art von Verfahren wäre besser geeignet?",
+     "beispielloesung": "Beide Ringe haben denselben Mittelpunkt. K-Means ordnet jeden Punkt dem nächsten Centroid zu und kann daher nur kompakte, konvexe Bereiche bilden; es würde die Ringe quer durchschneiden. Besser ist hier agglomeratives Clustering mit Single-Linkage, das entlang benachbarter Punkte Ketten bilden und so jedem Ring folgen kann.",
+     "erklaerung": "Die Form der Cluster ist ein zentrales Kriterium für die Wahl des Verfahrens.",
+     "punkte": 2,
+     "bewertung": [
+      {
+       "kriterium": "Erklärt die Schwäche von K-Means bei nicht kugelförmigen Clustern",
+       "punkte": 1
+      },
+      {
+       "kriterium": "Nennt agglomeratives Clustering mit Single-Linkage als Alternative",
+       "punkte": 1
+      }
+     ],
+     "label": "b"
+    }
+   ],
+   "art": "anwenden",
+   "abbildung": {
+    "datei": "abbildungen/dap_clu_formen_ringe.svg",
+    "beschreibung": "Zwei Scatter Plots. Datensatz 1: drei kompakte, runde Punktwolken, deutlich voneinander getrennt. Datensatz 2: zwei konzentrische Ringe, ein kleiner innerer Ring und ein großer äußerer Ring um denselben Mittelpunkt."
+   }
+  },
+  {
+   "id": "dap-clu-59",
+   "lernziel": "LZ6",
+   "schwierigkeit": "mittel",
+   "punkte": 4,
+   "typ": "freitext",
+   "text": "Ein Mobilfunkanbieter will die Nutzungsprofile von 2 Mio. Verträgen gruppieren. Das Ergebnis soll dem Vertrieb mit einem „typischen Kunden“ je Gruppe erklärt werden. Außerdem gibt es einige extreme Vielnutzer.\n\nDiskutieren Sie, ob K-Means oder agglomeratives Clustering besser passt und was dabei zu beachten ist.",
+   "beispielloesung": "**K-Means** passt besser: Es ist auch bei großen Datenmengen effizient, während agglomeratives Clustering alle paarweisen Distanzen braucht. Der Centroid liefert direkt den typischen Kunden je Gruppe.\n\nZu beachten: Die extremen Vielnutzer verschieben die Centroide und sollten vorab erkannt und gesondert behandelt werden. $K$ muss gewählt werden, z. B. mit dem Elbow-Kriterium.",
+   "erklaerung": "Die Wahl hängt hier an Datenmenge und Erklärbarkeit.",
+   "bewertung": [
+    {
+     "kriterium": "Effizienz bzw. Aufwand bei großen Datenmengen",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Centroid als typischer Kunde",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Ausreißer beeinflussen die Centroide und werden behandelt",
+     "punkte": 1
+    },
+    {
+     "kriterium": "K muss gewählt werden, z. B. per Elbow-Kriterium",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-clu-60",
+   "lernziel": "LZ6",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen zum **agglomerativen Clustering** treffen zu?",
+   "optionen": [
+    "Die Zahl der Cluster muss nicht vorab festgelegt werden",
+    "Das Dendrogramm zeigt die Hierarchie der Fusionen und hilft bei der Wahl der Clusterzahl",
+    "Für sehr viele Datenpunkte wird die Distanzmatrix groß, was den Rechenaufwand erhöht",
+    "Das Ergebnis hängt wie bei K-Means von zufälligen Startcentroiden ab"
+   ],
+   "richtig": [
+    0,
+    1,
+    2
+   ],
+   "beispielloesung": "Richtig sind die ersten drei Aussagen.",
+   "erklaerung": "Agglomeratives Clustering ist deterministisch: Bei gleicher Distanzmatrix und gleichem Linkage entsteht immer dasselbe Dendrogramm.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-clu-62",
+   "lernziel": "LZ6",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "Eine Supermarktkette mit 80 000 Kundenkarten möchte ihre Kunden in genau fünf Segmente für unterschiedliche Prospekte einteilen. Welches Verfahren schlagen Sie vor? Begründen Sie.",
+   "beispielloesung": "**K-Means mit $K = 5$.** Die Clusterzahl ist fachlich vorgegeben, K-Means ist auch für 80 000 Datensätze effizient, und die Centroide lassen sich als typische Kunden je Segment beschreiben und für die Prospektgestaltung nutzen.",
+   "erklaerung": "Bei vorgegebener Clusterzahl und vielen Daten ist K-Means oft die erste Wahl.",
+   "bewertung": [
+    {
+     "kriterium": "Schlägt K-Means mit K = 5 vor",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Begründet mit vorgegebener Clusterzahl, Effizienz oder interpretierbaren Centroiden",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-clu-63",
+   "lernziel": "LZ6",
+   "schwierigkeit": "mittel",
+   "punkte": 1,
+   "typ": "multiple_choice",
+   "text": "Eine Kollegin möchte das Ergebnis eines K-Means-Clusterings zusätzlich als Dendrogramm darstellen. Ist das sinnvoll?",
+   "optionen": [
+    "Nein, weil K-Means keine Hierarchie von Fusionen erzeugt, sondern eine einzige Aufteilung in $K$ Cluster",
+    "Ja, jedes Clustering-Verfahren erzeugt automatisch ein Dendrogramm",
+    "Ja, aber nur bei Manhattan-Distanz",
+    "Nein, weil Dendrogramme nur für kategoriale Daten möglich sind"
+   ],
+   "richtig": [
+    0
+   ],
+   "beispielloesung": "Nein. K-Means liefert keine Hierarchie.",
+   "erklaerung": "Ein Dendrogramm stellt die schrittweisen Fusionen eines hierarchischen Verfahrens dar.",
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-clu-65",
+   "lernziel": "LZ6",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "Ein Verband möchte seine 30 Mitgliedsunternehmen nach Kennzahlen gruppieren und dabei sehen, welche Unternehmen sich besonders ähneln und wie sich Gruppen auf verschiedenen Ebenen zusammensetzen. Eine Clusterzahl ist nicht vorgegeben. Welches Verfahren empfehlen Sie?",
+   "beispielloesung": "**Agglomeratives Clustering.** Das Dendrogramm zeigt die Hierarchie: welche Unternehmen sich am ähnlichsten sind und wie sich Gruppen auf höheren Ebenen bilden. Die Clusterzahl muss nicht vorgegeben werden; man kann sie am Dendrogramm wählen. Mit 30 Objekten ist der Rechenaufwand unproblematisch.",
+   "erklaerung": "Hierarchische Verfahren eignen sich besonders, wenn die Struktur auf mehreren Ebenen interessiert und der Datensatz klein ist.",
+   "bewertung": [
+    {
+     "kriterium": "Empfiehlt agglomeratives Clustering",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Begründet mit Dendrogramm/Hierarchie oder nicht vorgegebener Clusterzahl",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-clu-66",
+   "lernziel": "LZ6",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen zu den **Parametern** der Verfahren treffen zu?",
+   "optionen": [
+    "K-Means benötigt die Zahl der Cluster $K$",
+    "Beim agglomerativen Clustering wählt man ein Linkage-Verfahren und, wo man das Dendrogramm schneidet",
+    "Keines der Verfahren hat Parameter, die man wählen muss"
+   ],
+   "richtig": [
+    0,
+    1
+   ],
+   "beispielloesung": "Richtig sind die ersten beiden Aussagen.",
+   "erklaerung": "K-Means braucht $K$ vorab; beim agglomerativen Clustering legt man Linkage und Schnitthöhe fest.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-clu-67",
+   "lernziel": "LZ1",
+   "schwierigkeit": "mittel",
+   "art": "anwenden",
+   "text": "Ein Logistikdienstleister hat zwei Analyseaufgaben. Welche Kategorie von Clustering-Verfahren passt jeweils am besten?",
+   "teile": [
+    {
+     "label": "a",
+     "typ": "multiple_choice",
+     "punkte": 1,
+     "text": "Die Lieferadressen sollen in genau acht kompakte Gebiete aufgeteilt werden, jedes mit einem zentralen Depot als Mittelpunkt.",
+     "optionen": [
+      "Partitional Clustering",
+      "Hierarchical Clustering"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "Partitional Clustering.",
+     "erklaerung": "Eine vorgegebene Zahl kompakter Cluster mit Mittelpunkt ist die Grundidee partitionaler Verfahren wie K-Means."
+    },
+    {
+     "label": "b",
+     "typ": "multiple_choice",
+     "punkte": 1,
+     "text": "Für 25 Lagerstandorte soll sichtbar werden, welche Standorte sich am stärksten ähneln und wie sich diese Gruppen schrittweise zu größeren Gruppen zusammenfassen lassen.",
+     "optionen": [
+      "Partitional Clustering",
+      "Hierarchical Clustering"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "Hierarchical Clustering.",
+     "erklaerung": "Eine schrittweise Zusammenfassung lässt sich als Dendrogramm darstellen; das leisten hierarchische Verfahren wie das agglomerative Clustering."
+    }
+   ]
+  },
+  {
+   "id": "dap-clu-68",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "art": "rechnen",
+   "text": "Zwei Fahrradkuriere $i$ und $k$ werden durch ihre Werte eines Tages beschrieben:\n\n| Kurier | Aufträge | Kilometer | Verspätungen |\n|---|---|---|---|\n| $i$ | 12 | 45 | 2 |\n| $k$ | 9 | 49 | 2 |",
+   "teile": [
+    {
+     "label": "a",
+     "typ": "zahl",
+     "punkte": 1,
+     "text": "Berechnen Sie die Manhattan-Distanz.",
+     "antwort": 7,
+     "toleranz": 0.01,
+     "beispielloesung": "$d = |12-9| + |45-49| + |2-2| = 3 + 4 + 0 = 7$",
+     "erklaerung": "Die Manhattan-Distanz summiert die absoluten Differenzen der Merkmale."
+    },
+    {
+     "label": "b",
+     "typ": "zahl",
+     "punkte": 1.5,
+     "text": "Berechnen Sie die euklidische Distanz.",
+     "antwort": 5,
+     "toleranz": 0.01,
+     "beispielloesung": "$d = \\sqrt{3^2 + (-4)^2 + 0^2} = \\sqrt{25} = 5$",
+     "erklaerung": "Die euklidische Distanz ist die Wurzel aus der Summe der quadrierten Differenzen."
+    }
+   ]
+  },
+  {
+   "id": "dap-clu-69",
+   "lernziel": "LZ1",
+   "schwierigkeit": "leicht",
+   "art": "wissen",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen zu **Partitional** und **Hierarchical Clustering** treffen zu?",
+   "optionen": [
+    "Partitional Clustering teilt die Objekte in nicht überlappende Gruppen",
+    "Hierarchical Clustering erzeugt ineinander geschachtelte Cluster",
+    "Ein Dendrogramm stellt das Ergebnis von K-Means dar",
+    "Beide Ansätze benötigen gelabelte Trainingsdaten"
+   ],
+   "richtig": [
+    0,
+    1
+   ],
+   "beispielloesung": "Richtig sind die ersten beiden Aussagen.",
+   "erklaerung": "Das Dendrogramm gehört zum hierarchischen Verfahren; Clustering ist Unsupervised Learning."
+  },
+  {
+   "id": "dap-clu-70",
+   "lernziel": "LZ6",
+   "schwierigkeit": "leicht",
+   "art": "wissen",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen zu **Ausreißern** beim Clustering treffen zu?",
+   "optionen": [
+    "Ein extremer Ausreißer kann einen K-Means-Centroid deutlich verschieben",
+    "Single-Linkage kann Cluster über einzelne Zwischenpunkte zu Ketten verbinden",
+    "K-Means lässt Ausreißer automatisch ohne Cluster",
+    "Im Dendrogramm fällt ein Ausreißer oft durch eine sehr späte Fusion auf"
+   ],
+   "richtig": [
+    0,
+    1,
+    3
+   ],
+   "beispielloesung": "Richtig sind Aussage 1, 2 und 4.",
+   "erklaerung": "K-Means ordnet jeden Punkt einem Cluster zu."
+  },
+  {
+   "id": "dap-clu-71",
+   "lernziel": "LZ6",
+   "schwierigkeit": "leicht",
+   "art": "anwenden",
+   "punkte": 1,
+   "typ": "multiple_choice",
+   "text": "Ein Museum möchte für 60 Exponate sehen, welche Stücke sich stufenweise zu immer größeren Gruppen zusammenfassen lassen. Welches Verfahren passt am besten?",
+   "optionen": [
+    "K-Means",
+    "Agglomeratives Clustering"
+   ],
+   "richtig": [
+    1
+   ],
+   "beispielloesung": "Agglomeratives Clustering.",
+   "erklaerung": "Gefragt ist eine Hierarchie; bei 60 Objekten ist der Aufwand unkritisch."
+  }
+ ]
+}

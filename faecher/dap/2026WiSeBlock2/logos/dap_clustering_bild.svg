@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" font-family="system-ui, sans-serif">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f2a2e"/><stop offset="1" stop-color="#1f7a6a"/></linearGradient></defs>
+  <rect width="320" height="180" fill="url(#g)"/>
+  <!-- drei Cluster mit Centroid -->
+  <g>
+    <circle cx="62" cy="58" r="30" fill="#9ff0d4" fill-opacity=".12" stroke="#9ff0d4" stroke-opacity=".6" stroke-dasharray="4 4"/>
+    <g fill="#9ff0d4"><circle cx="50" cy="50" r="4"/><circle cx="68" cy="44" r="4"/><circle cx="58" cy="68" r="4"/><circle cx="76" cy="62" r="4"/><circle cx="46" cy="66" r="4"/></g>
+    <circle cx="120" cy="128" r="30" fill="#f7c86b" fill-opacity=".12" stroke="#f7c86b" stroke-opacity=".6" stroke-dasharray="4 4"/>
+    <g fill="#f7c86b"><circle cx="108" cy="120" r="4"/><circle cx="128" cy="114" r="4"/><circle cx="116" cy="140" r="4"/><circle cx="134" cy="134" r="4"/><circle cx="102" cy="136" r="4"/></g>
+    <circle cx="160" cy="52" r="26" fill="#e9fbf4" fill-opacity=".1" stroke="#e9fbf4" stroke-opacity=".5" stroke-dasharray="4 4"/>
+    <g fill="#e9fbf4"><circle cx="152" cy="46" r="4"/><circle cx="168" cy="44" r="4"/><circle cx="160" cy="62" r="4"/><circle cx="172" cy="58" r="4"/></g>
+    <g stroke="#ffffff" stroke-width="2.5"><path d="M56 52l12 12M68 52l-12 12"/><path d="M113 122l12 12M125 122l-12 12"/><path d="M154 47l12 12M166 47l-12 12"/></g>
+  </g>
+  <!-- Dendrogramm -->
+  <g fill="none" stroke="#e9fbf4" stroke-width="2.5" transform="translate(206 30)">
+    <path d="M8 120V96H28V120"/><path d="M48 120V104H68V120"/><path d="M18 96V70H58V104"/>
+    <path d="M88 120V88H104V120"/><path d="M38 70V22H96V88" stroke="#f7c86b"/>
+  </g>
+</svg>

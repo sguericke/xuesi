@@ -1,0 +1,1648 @@
+{
+ "titel": "Explorative Datenanalyse und Dimensionsreduktion",
+ "vorlesung": "fds_eda.pdf",
+ "lernziele": [
+  {
+   "id": "LZ1",
+   "kurz": "EDA und Preprocessing",
+   "text": "Zweck der Exploratory Data Analysis, passende Visualisierungen sowie die Schritte des Data Preprocessing und ihre Rolle für die Datenqualität beschreiben"
+  },
+  {
+   "id": "LZ2",
+   "kurz": "Ausreißer erkennen",
+   "text": "Noise und Outlier unterscheiden und Ausreißer mit der Quartilsmethode (Interquartile Method, Tukey's Method) identifizieren"
+  },
+  {
+   "id": "LZ3",
+   "kurz": "Varianz und Kovarianz",
+   "text": "Varianz, Kovarianz und Kovarianzmatrix erklären, berechnen und interpretieren"
+  },
+  {
+   "id": "LZ4",
+   "kurz": "PCA: Prinzip und Schritte",
+   "text": "Prinzip und Schritte der Principal Component Analysis sowie die Rolle der Dimensionsreduktion im Unsupervised Learning beschreiben"
+  },
+  {
+   "id": "LZ5",
+   "kurz": "PCA interpretieren",
+   "text": "PCA-Ergebnisse interpretieren, insbesondere erklärte Varianz und Hauptkomponenten"
+  }
+ ],
+ "aufgaben": [
+  {
+   "id": "dap-eda-01",
+   "lernziel": "LZ1",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Ziele verfolgt die **Exploratory Data Analysis (EDA)**?",
+   "optionen": [
+    "Muster in den Daten erkennen",
+    "Anomalien und Ausreißer aufspüren",
+    "Fehlende Werte identifizieren",
+    "Das endgültige Modell für den Einsatz trainieren"
+   ],
+   "richtig": [
+    0,
+    1,
+    2
+   ],
+   "beispielloesung": "Richtig sind die ersten drei Aussagen.",
+   "erklaerung": "EDA dient dazu, ein erstes Verständnis der Daten aufzubauen, bevor Modelle gebaut werden. Das Training des Modells gehört in eine spätere Phase.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-eda-02",
+   "lernziel": "LZ1",
+   "schwierigkeit": "leicht",
+   "punkte": 1,
+   "typ": "multiple_choice",
+   "text": "In welche CRISP-DM-Phase fällt die Exploratory Data Analysis?",
+   "optionen": [
+    "Business Understanding",
+    "Data Understanding",
+    "Modeling",
+    "Deployment"
+   ],
+   "richtig": [
+    1
+   ],
+   "beispielloesung": "Data Understanding.",
+   "erklaerung": "In dieser Phase werden Daten gesammelt, erste Analysen gemacht und Qualitätsprobleme erkannt; genau das leistet die EDA.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-eda-03",
+   "lernziel": "LZ1",
+   "schwierigkeit": "mittel",
+   "text": "Ein Stadtwerk analysiert die Daten seiner Ladesäulen für Elektroautos. Wählen Sie jeweils eine passende Visualisierung.",
+   "teile": [
+    {
+     "typ": "multiple_choice",
+     "text": "Verteilung der Ladedauer (in Minuten) aller Ladevorgänge im letzten Jahr.",
+     "optionen": [
+      "Histogramm oder Boxplot",
+      "Scatter Plot",
+      "Liniendiagramm",
+      "Kreis- oder Balkendiagramm"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "Histogramm oder Boxplot.",
+     "erklaerung": "Für die Verteilung eines metrischen Merkmals eignen sich Histogramm und Boxplot; der Boxplot zeigt zusätzlich Ausreißer.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Zusammenhang zwischen geladener Energie (kWh) und Ladedauer (Minuten) je Ladevorgang.",
+     "optionen": [
+      "Histogramm oder Boxplot",
+      "Scatter Plot",
+      "Liniendiagramm",
+      "Kreis- oder Balkendiagramm"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "Scatter Plot.",
+     "erklaerung": "Zwei metrische Merkmale je Beobachtung stellt man als Punktwolke dar.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Entwicklung der Zahl der Ladevorgänge pro Monat über drei Jahre.",
+     "optionen": [
+      "Histogramm oder Boxplot",
+      "Scatter Plot",
+      "Liniendiagramm",
+      "Kreis- oder Balkendiagramm"
+     ],
+     "richtig": [
+      2
+     ],
+     "beispielloesung": "Liniendiagramm.",
+     "erklaerung": "Zeitliche Verläufe zeigt man als Linie über der Zeitachse.",
+     "punkte": 1,
+     "label": "c"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Anteile der Ladevorgänge nach Fahrzeugmarke.",
+     "optionen": [
+      "Histogramm oder Boxplot",
+      "Scatter Plot",
+      "Liniendiagramm",
+      "Kreis- oder Balkendiagramm"
+     ],
+     "richtig": [
+      3
+     ],
+     "beispielloesung": "Kreis- oder Balkendiagramm.",
+     "erklaerung": "Anteile eines kategorialen Merkmals lassen sich als Kreis- oder Balkendiagramm darstellen.",
+     "punkte": 1,
+     "label": "d"
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-eda-04",
+   "lernziel": "LZ1",
+   "schwierigkeit": "leicht",
+   "punkte": 3,
+   "typ": "lueckentext",
+   "text": "Daten haben eine ausreichende Qualität, wenn sie die Anforderungen des beabsichtigten Einsatzes erfüllen. Zu den Faktoren der Datenqualität zählen neben Accuracy, Believability und Interpretability auch {{1}} (Vollständigkeit), {{2}} (Widerspruchsfreiheit) und {{3}} (Aktualität).",
+   "luecken": [
+    [
+     "Completeness",
+     "Vollständigkeit"
+    ],
+    [
+     "Consistency",
+     "Konsistenz"
+    ],
+    [
+     "Timeliness",
+     "Aktualität",
+     "Rechtzeitigkeit"
+    ]
+   ],
+   "beispielloesung": "1: Completeness, 2: Consistency, 3: Timeliness.",
+   "erklaerung": "Die sechs Faktoren sind Accuracy, Completeness, Consistency, Timeliness, Believability und Interpretability.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-eda-05",
+   "lernziel": "LZ1",
+   "schwierigkeit": "mittel",
+   "text": "Die Patientendatenbank einer Tierarztpraxis wird für eine Auswertung geprüft. Welcher Faktor der Datenqualität ist jeweils hauptsächlich verletzt?",
+   "teile": [
+    {
+     "typ": "multiple_choice",
+     "text": "Bei 30 % der Tiere fehlt das Geburtsdatum.",
+     "optionen": [
+      "Accuracy",
+      "Completeness",
+      "Consistency",
+      "Timeliness",
+      "Believability",
+      "Interpretability"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "Completeness.",
+     "erklaerung": "Es fehlen Werte.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Das Gewicht ist teils in Kilogramm, teils in Gramm eingetragen, ohne dass die Einheit vermerkt ist.",
+     "optionen": [
+      "Accuracy",
+      "Completeness",
+      "Consistency",
+      "Timeliness",
+      "Believability",
+      "Interpretability"
+     ],
+     "richtig": [
+      2
+     ],
+     "beispielloesung": "Consistency.",
+     "erklaerung": "Dieselbe Größe wird uneinheitlich erfasst.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Die Telefonnummern der Halter stammen aus dem Jahr 2015 und wurden seitdem nicht aktualisiert.",
+     "optionen": [
+      "Accuracy",
+      "Completeness",
+      "Consistency",
+      "Timeliness",
+      "Believability",
+      "Interpretability"
+     ],
+     "richtig": [
+      3
+     ],
+     "beispielloesung": "Timeliness.",
+     "erklaerung": "Die Daten sind veraltet.",
+     "punkte": 1,
+     "label": "c"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Eine Katze ist mit einem Gewicht von 48 kg erfasst.",
+     "optionen": [
+      "Accuracy",
+      "Completeness",
+      "Consistency",
+      "Timeliness",
+      "Believability",
+      "Interpretability"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "Accuracy.",
+     "erklaerung": "Der Wert ist offensichtlich falsch erfasst.",
+     "punkte": 1,
+     "label": "d"
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-eda-06",
+   "lernziel": "LZ1",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche der folgenden sind **Hauptaufgaben des Data Preprocessing**?",
+   "optionen": [
+    "Data Cleaning",
+    "Data Integration",
+    "Data Reduction",
+    "Data Transformation",
+    "Deployment"
+   ],
+   "richtig": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "beispielloesung": "Richtig sind Data Cleaning, Data Integration, Data Reduction und Data Transformation.",
+   "erklaerung": "Deployment ist eine CRISP-DM-Phase nach der Modellierung, keine Aufgabe des Preprocessing.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-eda-07",
+   "lernziel": "LZ1",
+   "schwierigkeit": "mittel",
+   "text": "Eine Hochschule bereitet die Daten ihres Studierendenservice auf. Ordnen Sie jede Tätigkeit einer Aufgabe des Data Preprocessing zu.",
+   "teile": [
+    {
+     "typ": "multiple_choice",
+     "text": "Daten aus dem Prüfungsverwaltungssystem und aus der Bibliothek über die Matrikelnummer zusammenführen.",
+     "optionen": [
+      "Data Cleaning",
+      "Data Integration",
+      "Data Reduction",
+      "Data Transformation"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "Data Integration.",
+     "erklaerung": "Daten aus mehreren Quellen werden zu einem Datensatz vereint.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Tippfehler in Studiengangsnamen korrigieren und doppelte Einträge löschen.",
+     "optionen": [
+      "Data Cleaning",
+      "Data Integration",
+      "Data Reduction",
+      "Data Transformation"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "Data Cleaning.",
+     "erklaerung": "Fehler werden bereinigt bzw. korrigiert.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Für eine erste Analyse eine Zufallsstichprobe von 10 % aller Datensätze ziehen.",
+     "optionen": [
+      "Data Cleaning",
+      "Data Integration",
+      "Data Reduction",
+      "Data Transformation"
+     ],
+     "richtig": [
+      2
+     ],
+     "beispielloesung": "Data Reduction.",
+     "erklaerung": "Sampling verkleinert die Datenmenge.",
+     "punkte": 1,
+     "label": "c"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Alle Noten- und Punktwerte auf eine gemeinsame Skala normalisieren.",
+     "optionen": [
+      "Data Cleaning",
+      "Data Integration",
+      "Data Reduction",
+      "Data Transformation"
+     ],
+     "richtig": [
+      3
+     ],
+     "beispielloesung": "Data Transformation.",
+     "erklaerung": "Normalisierung ist ein typisches Beispiel für Data Transformation.",
+     "punkte": 1,
+     "label": "d"
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-eda-08",
+   "lernziel": "LZ1",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "Warum sollte man vor dem Bau eines Modells eine Exploratory Data Analysis durchführen? Nennen Sie zwei Gründe.",
+   "beispielloesung": "1. Man erkennt Probleme der Datenqualität (fehlende Werte, Duplikate, Ausreißer), die das Modell sonst verfälschen würden.\n2. Man versteht Verteilungen und Zusammenhänge der Merkmale und kann so passende Verfahren und Merkmale auswählen.",
+   "erklaerung": "Es ist verlockend, sofort Modelle zu bauen; ohne Kenntnis der Daten baut man aber leicht auf fehlerhaften oder missverstandenen Daten auf.",
+   "bewertung": [
+    {
+     "kriterium": "Grund zur Datenqualität (Fehler, Ausreißer, fehlende Werte erkennen)",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Grund zum Datenverständnis (Verteilungen, Zusammenhänge, Auswahl von Verfahren/Merkmalen)",
+     "punkte": 1
+    }
+   ],
+   "art": "wissen"
+  },
+  {
+   "id": "dap-eda-09",
+   "lernziel": "LZ1",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Techniken zählen laut Vorlesung zur **Data Reduction**?",
+   "optionen": [
+    "Principal Component Analysis",
+    "Attribute Subset Selection",
+    "Sampling",
+    "Data Aggregation",
+    "Korrektur von Tippfehlern"
+   ],
+   "richtig": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "beispielloesung": "Richtig sind PCA, Attribute Subset Selection, Sampling und Data Aggregation.",
+   "erklaerung": "Die Korrektur von Tippfehlern ist Data Cleaning. Data Reduction verkleinert die Daten, entweder in der Zahl der Merkmale oder der Datensätze.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-eda-10",
+   "lernziel": "LZ1",
+   "schwierigkeit": "mittel",
+   "punkte": 3,
+   "typ": "freitext",
+   "text": "Sie erhalten die Messdaten einer Wetterstation: eine Zeile pro Stunde mit Temperatur, Luftfeuchte und Niederschlag über fünf Jahre. Nennen Sie drei Kennzahlen oder Prüfungen, die Sie in der EDA ermitteln, und was Sie damit jeweils aufdecken wollen.",
+   "beispielloesung": "Beispiele:\n1. **Minimum und Maximum** (Intervalle) je Merkmal: unplausible Werte wie 150 % Luftfeuchte oder −80 °C finden.\n2. **Anzahl fehlender Werte und Lücken in der Zeitreihe**: Ausfälle der Station erkennen.\n3. **Duplikate**: doppelt gespeicherte Stunden finden.\n4. **Mittelwert, Standardabweichung, Quantile oder Boxplot**: Verteilung und Ausreißer beurteilen.\n5. **Trends**, z. B. Monatsmittel im Liniendiagramm: Saisonalität erkennen.",
+   "erklaerung": "Typische Kennzahlen der EDA sind Intervalle, Mittelwerte, Standardabweichungen, Quantile, Trends, Duplikate und Korrelationen.",
+   "bewertung": [
+    {
+     "kriterium": "Erste Kennzahl/Prüfung mit passendem Zweck",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Zweite Kennzahl/Prüfung mit passendem Zweck",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Dritte Kennzahl/Prüfung mit passendem Zweck",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-eda-11",
+   "lernziel": "LZ1",
+   "schwierigkeit": "mittel",
+   "punkte": 1,
+   "typ": "multiple_choice",
+   "text": "Warum gelten Clustering und Dimensionality Reduction als **Unsupervised Learning**?",
+   "optionen": [
+    "Weil sie ausschließlich aus den Daten lernen und keine Labels benötigen",
+    "Weil sie immer ohne Computer durchgeführt werden",
+    "Weil sie eine Belohnung maximieren",
+    "Weil sie nur für Zeitreihen geeignet sind"
+   ],
+   "richtig": [
+    0
+   ],
+   "beispielloesung": "Sie lernen nur aus den Daten, ohne Labels.",
+   "erklaerung": "Beim Supervised Learning wären zu jedem Beispiel erwartete Ausgabewerte nötig.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-eda-12",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen zu **Noise** und **Outliern** treffen zu?",
+   "optionen": [
+    "Ein Outlier ist ein Datenpunkt, der sich von den übrigen Daten unterscheidet",
+    "Noise kann aus falsch gelabelten Beispielen (Class Noise) oder fehlerhaften Merkmalswerten (Attribute Noise) bestehen",
+    "Outlier sind immer Messfehler und sollten stets gelöscht werden",
+    "Outlier können wertvolle Informationen über das zugrunde liegende System enthalten"
+   ],
+   "richtig": [
+    0,
+    1,
+    3
+   ],
+   "beispielloesung": "Richtig sind die erste, zweite und vierte Aussage.",
+   "erklaerung": "Outlier sind ein weiterer Begriff als Noise: Sie umfassen auch echte, aber ungewöhnliche Werte aus der natürlichen Streuung. Bevor man handelt, muss man die Ursache klären.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-eda-13",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "In den Verkaufsdaten eines Getränkemarkts fällt ein Tag mit dem zehnfachen Wasserabsatz auf. Ein Kollege will den Wert als Ausreißer löschen. Wie gehen Sie vor? Begründen Sie.",
+   "beispielloesung": "Erst die **Ursache klären**, dann entscheiden. War es ein Erfassungsfehler (z. B. ein Tippfehler an der Kasse), ist der Wert Noise und kann korrigiert oder entfernt werden. War es ein echtes Ereignis (z. B. eine Hitzewelle oder ein Störfall in der Trinkwasserversorgung), enthält der Wert wichtige Information und sollte bleiben oder gesondert gekennzeichnet werden.",
+   "erklaerung": "Ausreißer enthalten oft interessante Informationen. Ob man sie entfernt, hängt von ihrer Ursache ab.",
+   "bewertung": [
+    {
+     "kriterium": "Fordert, zuerst die Ursache zu klären",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Unterscheidet Fehler (entfernen/korrigieren) von echtem Ereignis (behalten)",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-eda-14",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "text": "Ein Onlineshop misst die Lieferzeit von acht Bestellungen in Tagen:\n\n| Bestellung | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |\n|---|---|---|---|---|---|---|---|---|\n| Tage | 2 | 3 | 3 | 4 | 4 | 5 | 6 | 15 |\n\nBestimmen Sie Quartile als Median der unteren bzw. oberen Hälfte der sortierten Werte.",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Bestimmen Sie $Q_1$.",
+     "antwort": 3.0,
+     "toleranz": 0.01,
+     "beispielloesung": "Untere Hälfte $2, 3, 3, 4$; Median $= \\frac{3+3}{2} = 3$.",
+     "erklaerung": "Die Werte sind bereits sortiert.",
+     "punkte": 1,
+     "einheit": "Tage",
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Bestimmen Sie $Q_3$.",
+     "antwort": 5.5,
+     "toleranz": 0.01,
+     "beispielloesung": "Obere Hälfte $4, 5, 6, 15$; Median $= \\frac{5+6}{2} = 5{,}5$.",
+     "erklaerung": "Der Ausreißer 15 beeinflusst den Median der oberen Hälfte nicht.",
+     "punkte": 1,
+     "einheit": "Tage",
+     "label": "b"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die obere Grenze des Inner Fence, $Q_3 + 1{,}5 \\cdot IQR$.",
+     "antwort": 9.25,
+     "toleranz": 0.01,
+     "beispielloesung": "$IQR = 5{,}5 - 3 = 2{,}5$; $5{,}5 + 1{,}5 \\cdot 2{,}5 = 9{,}25$.",
+     "erklaerung": "Werte oberhalb liegen außerhalb des Inner Fence.",
+     "punkte": 1,
+     "einheit": "Tage",
+     "label": "c"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die obere Grenze des Outer Fence, $Q_3 + 3 \\cdot IQR$.",
+     "antwort": 13.0,
+     "toleranz": 0.01,
+     "beispielloesung": "$5{,}5 + 3 \\cdot 2{,}5 = 13$.",
+     "erklaerung": "Werte oberhalb des Outer Fence gelten als wahrscheinliche Ausreißer.",
+     "punkte": 1,
+     "einheit": "Tage",
+     "label": "d"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Wie ist die Lieferzeit von 15 Tagen einzuordnen?",
+     "optionen": [
+      "Kein Ausreißer",
+      "Möglicher Ausreißer (Possible Outlier)",
+      "Wahrscheinlicher Ausreißer (Probable Outlier)"
+     ],
+     "richtig": [
+      2
+     ],
+     "beispielloesung": "Wahrscheinlicher Ausreißer, da $15 > 13$.",
+     "erklaerung": "Sie liegt außerhalb des Outer Fence; auch Tukey's Method würde sie entfernen.",
+     "punkte": 1,
+     "label": "e"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-eda-15",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "text": "Eine Hausarztpraxis notiert die Wartezeit von acht Patienten in Minuten:\n\n| Patient | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |\n|---|---|---|---|---|---|---|---|---|\n| Minuten | 12 | 14 | 15 | 16 | 18 | 20 | 22 | 38 |\n\nBestimmen Sie Quartile als Median der unteren bzw. oberen Hälfte der sortierten Werte.",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie den Interquartilsabstand $IQR$.",
+     "antwort": 6.5,
+     "toleranz": 0.01,
+     "beispielloesung": "$Q_1 = \\frac{14+15}{2} = 14{,}5$, $Q_3 = \\frac{20+22}{2} = 21$, $IQR = 21 - 14{,}5 = 6{,}5$.",
+     "erklaerung": "$IQR = Q_3 - Q_1$.",
+     "punkte": 1,
+     "einheit": "min",
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die obere Grenze des Inner Fence.",
+     "antwort": 30.75,
+     "toleranz": 0.01,
+     "beispielloesung": "$21 + 1{,}5 \\cdot 6{,}5 = 30{,}75$.",
+     "erklaerung": "Inner Fence oben: $Q_3 + 1{,}5 \\cdot IQR$.",
+     "punkte": 1,
+     "einheit": "min",
+     "label": "b"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die obere Grenze des Outer Fence.",
+     "antwort": 40.5,
+     "toleranz": 0.01,
+     "beispielloesung": "$21 + 3 \\cdot 6{,}5 = 40{,}5$.",
+     "erklaerung": "Outer Fence oben: $Q_3 + 3 \\cdot IQR$.",
+     "punkte": 1,
+     "einheit": "min",
+     "label": "c"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Welche Methode entfernt die Wartezeit von 38 Minuten?",
+     "optionen": [
+      "Die Interquartile Method",
+      "Tukey's Method",
+      "Beide Methoden",
+      "Keine der beiden Methoden"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "Nur die Interquartile Method.",
+     "erklaerung": "38 liegt zwischen Inner Fence (30,75) und Outer Fence (40,5) und ist damit ein möglicher Ausreißer. Die Interquartile Method entfernt mögliche und wahrscheinliche Ausreißer, Tukey's Method nur wahrscheinliche.",
+     "punkte": 1,
+     "label": "d"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-eda-16",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "text": "Eine Abfüllanlage für Saft wird überwacht. Der Boxplot zeigt die Füllmenge von 500 Flaschen. Lesen Sie die benötigten Werte ab.",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Wie viel muss eine Flasche **mindestens** enthalten, damit sie nach **Tukey's Method** als Ausreißer nach oben gilt? Geben Sie die Grenze an.",
+     "antwort": 1070,
+     "toleranz": 0.01,
+     "beispielloesung": "Abgelesen: $Q_1 = 990$, $Q_3 = 1010$, also $IQR = 20$. Obere Grenze des Outer Fence: $1010 + 3 \\cdot 20 = 1070$ ml. Flaschen mit mehr als 1070 ml gelten als wahrscheinliche Ausreißer.",
+     "erklaerung": "Tukey's Method entfernt nur wahrscheinliche Ausreißer, also Werte außerhalb des Outer Fence.",
+     "punkte": 1,
+     "einheit": "ml",
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Bestimmen Sie die untere Grenze des Outer Fence.",
+     "antwort": 930,
+     "toleranz": 0.01,
+     "beispielloesung": "$990 - 3 \\cdot 20 = 930$ ml.",
+     "erklaerung": "Outer Fence unten: $Q_1 - 3 \\cdot IQR$.",
+     "punkte": 1,
+     "einheit": "ml",
+     "label": "b"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Welche Aussagen zu den eingezeichneten Punkten bei 955 ml und 1045 ml treffen zu?",
+     "optionen": [
+      "Beide liegen außerhalb des Inner Fence (960 bis 1040 ml)",
+      "Beide sind mögliche Ausreißer",
+      "Tukey's Method entfernt beide",
+      "Die Interquartile Method entfernt beide"
+     ],
+     "richtig": [
+      0,
+      1,
+      3
+     ],
+     "beispielloesung": "Richtig sind die erste, zweite und vierte Aussage.",
+     "erklaerung": "Inner Fence: $990 - 30 = 960$ bis $1010 + 30 = 1040$. Beide Punkte liegen außerhalb des Inner Fence, aber innerhalb des Outer Fence (930 bis 1070), sind also mögliche Ausreißer.",
+     "punkte": 2,
+     "label": "c"
+    }
+   ],
+   "art": "rechnen",
+   "abbildung": {
+    "datei": "abbildungen/dap_eda_boxplot_saft.svg",
+    "beschreibung": "Horizontaler Boxplot der Füllmenge in ml (Achse 940 bis 1080): Box von 990 bis 1010 ml, Median 1000 ml, Whisker von 975 bis 1030 ml, einzelne Punkte bei 955 und 1045 ml."
+   }
+  },
+  {
+   "id": "dap-eda-17",
+   "lernziel": "LZ2",
+   "schwierigkeit": "schwer",
+   "text": "Ein Unternehmen hat seine Beschäftigten nach der Fahrzeit zur Arbeit befragt. Der Boxplot fasst die Antworten zusammen; die beiden eingezeichneten Punkte sind die einzigen Werte außerhalb der Whisker.",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Wie viele Antworten entfernt die **Interquartile Method**?",
+     "antwort": 2,
+     "toleranz": 0,
+     "beispielloesung": "$IQR = 40 - 25 = 15$. Inner Fence oben: $40 + 22{,}5 = 62{,}5$. Beide Punkte (70 und 95) liegen darüber, also werden 2 Antworten entfernt.",
+     "erklaerung": "Die Interquartile Method entfernt alle möglichen und wahrscheinlichen Ausreißer.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Wie viele Antworten entfernt **Tukey's Method**?",
+     "antwort": 1,
+     "toleranz": 0,
+     "beispielloesung": "Outer Fence oben: $40 + 3 \\cdot 15 = 85$. Nur 95 liegt darüber, also 1 Antwort.",
+     "erklaerung": "Tukey's Method entfernt nur wahrscheinliche Ausreißer außerhalb des Outer Fence.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "freitext",
+     "text": "Sollte die Antwort mit 95 Minuten aus der Auswertung entfernt werden? Begründen Sie kurz.",
+     "beispielloesung": "Nicht automatisch. 95 Minuten Arbeitsweg sind ungewöhnlich, aber realistisch, etwa bei Fernpendlern mit dem Zug. Wenn der Wert plausibel ist, gehört er zur echten Streuung und sollte bleiben. Nur wenn er ein Erfassungsfehler ist (z. B. Minuten und Kilometer verwechselt), wird er entfernt.",
+     "erklaerung": "Statistische Grenzen zeigen Auffälligkeiten an; ob man einen Wert entfernt, hängt von seiner Ursache ab.",
+     "punkte": 2,
+     "bewertung": [
+      {
+       "kriterium": "Prüft die Plausibilität bzw. Ursache des Werts",
+       "punkte": 1
+      },
+      {
+       "kriterium": "Kommt zu einer begründeten Entscheidung",
+       "punkte": 1
+      }
+     ],
+     "label": "c"
+    }
+   ],
+   "art": "rechnen",
+   "abbildung": {
+    "datei": "abbildungen/dap_eda_boxplot_pendel.svg",
+    "beschreibung": "Horizontaler Boxplot der Fahrzeit zur Arbeit in Minuten (Achse 0 bis 100): Box von 25 bis 40 min, Median 32 min, Whisker von 12 bis 62 min, einzelne Punkte bei 70 und 95 min."
+   }
+  },
+  {
+   "id": "dap-eda-18",
+   "lernziel": "LZ2",
+   "schwierigkeit": "leicht",
+   "punkte": 3,
+   "typ": "lueckentext",
+   "text": "Der Interquartilsabstand ist definiert als $IQR = $ {{1}} $-$ {{2}}. Werte zwischen Inner Fence und Outer Fence gelten als {{3}} Ausreißer.",
+   "luecken": [
+    [
+     "Q3",
+     "x0,75",
+     "x0.75",
+     "drittes Quartil"
+    ],
+    [
+     "Q1",
+     "x0,25",
+     "x0.25",
+     "erstes Quartil"
+    ],
+    [
+     "mögliche",
+     "possible",
+     "moegliche"
+    ]
+   ],
+   "beispielloesung": "1: $Q_3$, 2: $Q_1$, 3: mögliche (possible).",
+   "erklaerung": "Werte außerhalb des Outer Fence gelten als wahrscheinliche (probable) Ausreißer.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-eda-19",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen zur **Interquartile Method** und zu **Tukey's Method** treffen zu?",
+   "optionen": [
+    "Die Interquartile Method entfernt alle möglichen und wahrscheinlichen Ausreißer",
+    "Tukey's Method entfernt nur wahrscheinliche Ausreißer",
+    "Tukey's Method entfernt in der Regel mehr Werte als die Interquartile Method",
+    "Beide Methoden nutzen Grenzen, die sich aus $Q_1$, $Q_3$ und dem $IQR$ ergeben"
+   ],
+   "richtig": [
+    0,
+    1,
+    3
+   ],
+   "beispielloesung": "Richtig sind die erste, zweite und vierte Aussage.",
+   "erklaerung": "Tukey's Method ist zurückhaltender: Sie entfernt nur Werte außerhalb des Outer Fence und damit höchstens so viele wie die Interquartile Method.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-eda-20",
+   "lernziel": "LZ2",
+   "schwierigkeit": "leicht",
+   "punkte": 1,
+   "typ": "zahl",
+   "text": "Für die Kaltmiete von Wohnungen einer Stadt gilt $Q_1 = 9{,}40$ €/m² und $Q_3 = 12{,}60$ €/m². Berechnen Sie die **untere** Grenze des Inner Fence.",
+   "antwort": 4.6,
+   "toleranz": 0.01,
+   "beispielloesung": "$IQR = 12{,}60 - 9{,}40 = 3{,}20$; $9{,}40 - 1{,}5 \\cdot 3{,}20 = 4{,}60$ €/m².",
+   "erklaerung": "Mieten unter 4,60 €/m² wären mögliche Ausreißer nach unten.",
+   "art": "rechnen",
+   "einheit": "€/m²"
+  },
+  {
+   "id": "dap-eda-21",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Ein Fitnessstudio erfasst Körpergröße und Körpergewicht seiner Mitglieder. Ein Mitglied ist mit 1,58 m und 112 kg erfasst. Beide Werte liegen in ihrem jeweiligen Boxplot innerhalb der Whisker. Welche Aussagen treffen zu?",
+   "optionen": [
+    "Der Datenpunkt kann trotzdem ein Ausreißer sein, weil die Kombination der beiden Werte ungewöhnlich ist",
+    "In einem Scatter Plot aus Größe und Gewicht könnte der Punkt deutlich abseits der Punktwolke liegen",
+    "Wenn beide Boxplots unauffällig sind, ist der Datenpunkt sicher kein Ausreißer",
+    "Boxplots untersuchen jedes Merkmal einzeln (univariat)"
+   ],
+   "richtig": [
+    0,
+    1,
+    3
+   ],
+   "beispielloesung": "Richtig sind die erste, zweite und vierte Aussage.",
+   "erklaerung": "Boxplots sind univariat. Ausreißer in der Kombination mehrerer Merkmale (multivariat) zeigt erst ein Scatter Plot.",
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-eda-22",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "In der Kundendatenbank eines Versandhändlers finden sich beim Alter die Werte 0 und 999. Handelt es sich eher um Noise oder um echte Outlier? Wie gehen Sie damit um?",
+   "beispielloesung": "Es handelt sich um **Noise** (Attribute Noise): Die Werte sind offensichtlich fehlerhaft, vermutlich Platzhalter für „unbekannt“ oder Eingabefehler. Man sollte sie nicht als echte Beobachtung behandeln, sondern als fehlend markieren und dann je nach Analyse ersetzen oder ausschließen. Zusätzlich lohnt sich die Frage, wie sie entstehen (z. B. Pflichtfeld im Formular), damit sie künftig vermieden werden.",
+   "erklaerung": "Nicht jeder extreme Wert ist ein interessanter Ausreißer. Unmögliche Werte sind Fehler in den Daten.",
+   "bewertung": [
+    {
+     "kriterium": "Ordnet die Werte als Fehler bzw. Noise ein",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Nennt einen sinnvollen Umgang (als fehlend markieren, ersetzen, ausschließen, Ursache beheben)",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-eda-24",
+   "lernziel": "LZ2",
+   "schwierigkeit": "schwer",
+   "text": "Ein Fahrradverleih notiert an zehn Tagen die Zahl der Ausleihen:\n\n| Tag | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| Ausleihen | 31 | 34 | 35 | 36 | 38 | 39 | 41 | 44 | 46 | 68 |\n\nBestimmen Sie Quartile als Median der unteren bzw. oberen Hälfte der sortierten Werte.",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie den $IQR$.",
+     "antwort": 9,
+     "toleranz": 0.01,
+     "beispielloesung": "Untere Hälfte $31, 34, 35, 36, 38$ → $Q_1 = 35$. Obere Hälfte $39, 41, 44, 46, 68$ → $Q_3 = 44$. $IQR = 9$.",
+     "erklaerung": "Bei zehn Werten hat jede Hälfte fünf Werte; ihr Median ist der mittlere Wert.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Ab wie vielen Ausleihen (Grenze) gilt ein Tag als **möglicher** Ausreißer nach oben?",
+     "antwort": 57.5,
+     "toleranz": 0.01,
+     "beispielloesung": "$44 + 1{,}5 \\cdot 9 = 57{,}5$.",
+     "erklaerung": "Werte über 57,5 liegen außerhalb des Inner Fence.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Wie ist der Tag mit 68 Ausleihen einzuordnen?",
+     "optionen": [
+      "Kein Ausreißer",
+      "Möglicher Ausreißer",
+      "Wahrscheinlicher Ausreißer"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "Möglicher Ausreißer.",
+     "erklaerung": "Outer Fence oben: $44 + 3 \\cdot 9 = 71$. 68 liegt über dem Inner Fence (57,5), aber unter dem Outer Fence (71).",
+     "punkte": 1,
+     "label": "c"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-eda-25",
+   "lernziel": "LZ3",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "zahl",
+   "text": "Ein Café zählt an fünf Tagen die verkauften Stücke Käsekuchen:\n\n| Tag | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|\n| Stücke | 4 | 7 | 5 | 10 | 9 |\n\nBerechnen Sie die Varianz. Verwenden Sie die Stichprobenformel mit $\\frac{1}{N-1}$.",
+   "antwort": 6.5,
+   "toleranz": 0.01,
+   "beispielloesung": "$\\bar{x} = \\frac{35}{5} = 7$. Abweichungen: $-3, 0, -2, 3, 2$; Quadrate: $9, 0, 4, 9, 4$; Summe $26$. $s^2 = \\frac{26}{4} = 6{,}5$.",
+   "erklaerung": "Die Varianz ist der mittlere quadrierte Abstand zum Mittelwert, mit $N-1$ im Nenner.",
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-eda-26",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "text": "Für vier Filialen einer Drogeriekette sind die Werbeausgaben $X$ (in Tsd. €) und der Umsatz $Y$ (in Tsd. €) gegeben:\n\n| Filiale | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| $X$ | 2 | 4 | 6 | 8 |\n| $Y$ | 3 | 7 | 5 | 9 |\n\nVerwenden Sie die Stichprobenformel mit $\\frac{1}{N-1}$.",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie $\\bar{y}$.",
+     "antwort": 6,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\bar{y} = \\frac{3+7+5+9}{4} = 6$.",
+     "erklaerung": "Der Mittelwert wird für die Abweichungen in der Kovarianz gebraucht.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die Kovarianz $cov(X, Y)$.",
+     "antwort": 5.3333,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\bar{x} = 5$. Abweichungen $x$: $-3, -1, 1, 3$; $y$: $-3, 1, -1, 3$. Produkte: $9, -1, -1, 9$, Summe $16$. $cov = \\frac{16}{3} \\approx 5{,}33$.",
+     "erklaerung": "Für jede Beobachtung multipliziert man die Abweichungen beider Merkmale und mittelt mit $N-1$.",
+     "punkte": 2,
+     "label": "b"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Wie ist das Vorzeichen zu interpretieren?",
+     "optionen": [
+      "Höhere Werbeausgaben gehen tendenziell mit höherem Umsatz einher",
+      "Höhere Werbeausgaben gehen tendenziell mit niedrigerem Umsatz einher",
+      "Es gibt keinen linearen Zusammenhang",
+      "Die Werbung verursacht nachweislich den Umsatz"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "Positive Kovarianz: Beide Merkmale bewegen sich tendenziell in dieselbe Richtung.",
+     "erklaerung": "Kovarianz beschreibt einen gemeinsamen Verlauf, keinen Kausalzusammenhang.",
+     "punkte": 1,
+     "label": "c"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-eda-27",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "text": "Ein Hausverwalter vergleicht die mittlere Außentemperatur $X$ (in °C) eines Monats mit den Heizkosten $Y$ (in €) eines Mehrfamilienhauses:\n\n| Monat | A | B | C | D | E |\n|---|---|---|---|---|---|\n| $X$ | 0 | 5 | 10 | 15 | 20 |\n| $Y$ | 120 | 100 | 90 | 60 | 30 |\n\nVerwenden Sie die Stichprobenformel mit $\\frac{1}{N-1}$.",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die Kovarianz $cov(X, Y)$.",
+     "antwort": -275,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\bar{x} = 10$, $\\bar{y} = 80$. Abweichungen $x$: $-10, -5, 0, 5, 10$; $y$: $40, 20, 10, -20, -50$. Produkte: $-400, -100, 0, -100, -500$; Summe $-1100$. $cov = \\frac{-1100}{4} = -275$.",
+     "erklaerung": "Für jeden Monat werden die Abweichungen beider Merkmale vom Mittelwert multipliziert; die Summe wird durch $N-1 = 4$ geteilt.",
+     "punkte": 2,
+     "label": "a"
+    },
+    {
+     "typ": "freitext",
+     "text": "Interpretieren Sie das Ergebnis.",
+     "beispielloesung": "Die Kovarianz ist negativ: In wärmeren Monaten sind die Heizkosten tendenziell niedriger. Über die **Stärke** des Zusammenhangs sagt der Betrag $275$ wenig, weil er von den Einheiten (°C, €) abhängt.",
+     "erklaerung": "Das Vorzeichen gibt die Richtung des Zusammenhangs an; für die Stärke braucht man eine normierte Größe wie den Korrelationskoeffizienten.",
+     "punkte": 1,
+     "bewertung": [
+      {
+       "kriterium": "Negativer Zusammenhang richtig gedeutet (wärmer → niedrigere Heizkosten)",
+       "punkte": 1
+      }
+     ],
+     "label": "b"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-eda-28",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Ein Datensatz hat $d$ Merkmale. Welche Aussagen über seine **Kovarianzmatrix** treffen zu?",
+   "optionen": [
+    "Sie ist eine quadratische $d \\times d$-Matrix",
+    "Auf der Diagonalen stehen die Varianzen der einzelnen Merkmale",
+    "Sie ist symmetrisch, weil $cov(X, Y) = cov(Y, X)$",
+    "Sie hat so viele Zeilen wie der Datensatz Beobachtungen hat",
+    "Auf der Diagonalen stehen immer Nullen"
+   ],
+   "richtig": [
+    0,
+    1,
+    2
+   ],
+   "beispielloesung": "Richtig sind die ersten drei Aussagen.",
+   "erklaerung": "Die Größe hängt von der Zahl der Merkmale ab, nicht von der Zahl der Beobachtungen. Die Kovarianz eines Merkmals mit sich selbst ist seine Varianz.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-eda-29",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "text": "Für Mietwohnungen wurden die Merkmale Wohnfläche (m²), Zimmerzahl und Entfernung zum Stadtzentrum (Minuten mit dem Rad) erfasst. Die Kovarianzmatrix (Zeilen und Spalten in dieser Reihenfolge) lautet:\n\n$$C = \\begin{pmatrix} 420 & 18 & -95 \\\\ 18 & 0{,}9 & -2{,}1 \\\\ -95 & -2{,}1 & 64 \\end{pmatrix}$$",
+   "teile": [
+    {
+     "typ": "multiple_choice",
+     "text": "Welches Merkmal hat die größte Varianz?",
+     "optionen": [
+      "Wohnfläche",
+      "Zimmerzahl",
+      "Entfernung zum Zentrum"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "Die Wohnfläche (Varianz 420).",
+     "erklaerung": "Die Varianzen stehen auf der Diagonalen: 420, 0,9 und 64.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Wie hängen Wohnfläche und Entfernung zum Zentrum zusammen?",
+     "optionen": [
+      "Positiv: weiter draußen tendenziell größere Wohnungen",
+      "Negativ: weiter draußen tendenziell kleinere Wohnungen",
+      "Gar nicht"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "Negativ: Die Kovarianz an Position (1,3) beträgt $-95$. Weiter vom Zentrum entfernte Wohnungen sind tendenziell kleiner.",
+     "erklaerung": "Ein negatives Vorzeichen bedeutet, dass ein Merkmal tendenziell sinkt, wenn das andere steigt.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "freitext",
+     "text": "Ein Kollege folgert aus der Kovarianz von 18 zwischen Wohnfläche und Zimmerzahl, der Zusammenhang sei schwächer als der zwischen Wohnfläche und Entfernung (Betrag 95). Bewerten Sie diese Aussage.",
+     "beispielloesung": "Die Aussage ist nicht haltbar. Der Betrag der Kovarianz hängt von den Einheiten und der Streuung der Merkmale ab. Die Zimmerzahl streut sehr wenig (Varianz 0,9), deshalb ist auch die Kovarianz klein, obwohl der Zusammenhang stark sein kann. Für einen Vergleich der Stärke müsste man normieren, z. B. mit dem Korrelationskoeffizienten.",
+     "erklaerung": "Kovarianzen sind nur im Vorzeichen direkt vergleichbar.",
+     "punkte": 2,
+     "bewertung": [
+      {
+       "kriterium": "Erkennt, dass der Betrag der Kovarianz von Einheiten/Streuung abhängt",
+       "punkte": 1
+      },
+      {
+       "kriterium": "Folgert, dass die Stärke so nicht verglichen werden kann (Normierung nötig)",
+       "punkte": 1
+      }
+     ],
+     "label": "c"
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-eda-30",
+   "lernziel": "LZ3",
+   "schwierigkeit": "schwer",
+   "text": "Gegeben sind vier Beobachtungen zweier Merkmale:\n\n| | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| $X$ | 1 | 3 | 5 | 7 |\n| $Y$ | 2 | 2 | 6 | 6 |\n\nStellen Sie die Kovarianzmatrix auf. Verwenden Sie die Stichprobenformel mit $\\frac{1}{N-1}$.",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die Varianz $s_X^2$.",
+     "antwort": 6.6667,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\bar{x} = 4$; Abweichungen $-3, -1, 1, 3$; Quadrate $9, 1, 1, 9$; $s_X^2 = \\frac{20}{3} \\approx 6{,}67$.",
+     "erklaerung": "Die Varianz steht in der Kovarianzmatrix auf der Diagonalen.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die Varianz $s_Y^2$.",
+     "antwort": 5.3333,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\bar{y} = 4$; Abweichungen $-2, -2, 2, 2$; Quadrate je $4$; $s_Y^2 = \\frac{16}{3} \\approx 5{,}33$.",
+     "erklaerung": "Die Varianz steht in der Kovarianzmatrix auf der Diagonalen.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die Kovarianz $cov(X, Y)$.",
+     "antwort": 5.3333,
+     "toleranz": 0.01,
+     "beispielloesung": "Produkte der Abweichungen: $6, 2, 2, 6$; Summe $16$; $cov = \\frac{16}{3} \\approx 5{,}33$.\n\n$$C = \\begin{pmatrix} 6{,}67 & 5{,}33 \\\\ 5{,}33 & 5{,}33 \\end{pmatrix}$$",
+     "erklaerung": "Die Kovarianz steht in der Matrix an beiden Nebendiagonal-Positionen.",
+     "punkte": 1,
+     "label": "c"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-eda-31",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "Warum lässt sich die **Stärke** eines Zusammenhangs nicht direkt am Betrag der Kovarianz ablesen? Was verwendet man stattdessen?",
+   "beispielloesung": "Der Betrag der Kovarianz hängt von den Einheiten und der Streuung der beiden Merkmale ab. Misst man z. B. ein Gewicht in Gramm statt in Kilogramm, wird die Kovarianz 1000-mal so groß, obwohl sich am Zusammenhang nichts ändert. Stattdessen verwendet man den Korrelationskoeffizienten nach Bravais-Pearson, der die Kovarianz durch das Produkt der Standardabweichungen teilt und so zwischen −1 und 1 liegt.",
+   "erklaerung": "Die Kovarianz eignet sich gut für die Richtung, die Korrelation für die Stärke des linearen Zusammenhangs.",
+   "bewertung": [
+    {
+     "kriterium": "Begründet mit der Abhängigkeit von Einheiten bzw. Streuung",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Nennt den Korrelationskoeffizienten als normierte Alternative",
+     "punkte": 1
+    }
+   ],
+   "art": "wissen"
+  },
+  {
+   "id": "dap-eda-32",
+   "lernziel": "LZ3",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "lueckentext",
+   "text": "Ein Datensatz enthält 400 Beobachtungen von 5 Merkmalen. Seine Kovarianzmatrix hat {{1}} Zeilen und ebenso viele Spalten. Auf ihrer Diagonalen stehen die {{2}} der Merkmale.",
+   "luecken": [
+    [
+     "5",
+     "fünf"
+    ],
+    [
+     "Varianzen",
+     "Varianz",
+     "variances"
+    ]
+   ],
+   "beispielloesung": "1: 5, 2: Varianzen.",
+   "erklaerung": "Die Kovarianzmatrix ist $d \\times d$, wobei $d$ die Zahl der Merkmale ist.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-eda-33",
+   "lernziel": "LZ3",
+   "schwierigkeit": "leicht",
+   "text": "Die Abbildung zeigt drei Scatter Plots. Schätzen Sie jeweils das Vorzeichen der Kovarianz zwischen $X$ und $Y$.",
+   "teile": [
+    {
+     "typ": "multiple_choice",
+     "text": "Scatter Plot A",
+     "optionen": [
+      "Deutlich positiv",
+      "Deutlich negativ",
+      "Nahe null"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "Deutlich positiv.",
+     "erklaerung": "Große $X$-Werte treten mit großen $Y$-Werten auf.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Scatter Plot B",
+     "optionen": [
+      "Deutlich positiv",
+      "Deutlich negativ",
+      "Nahe null"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "Deutlich negativ.",
+     "erklaerung": "Große $X$-Werte treten mit kleinen $Y$-Werten auf.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Scatter Plot C",
+     "optionen": [
+      "Deutlich positiv",
+      "Deutlich negativ",
+      "Nahe null"
+     ],
+     "richtig": [
+      2
+     ],
+     "beispielloesung": "Nahe null.",
+     "erklaerung": "Es ist keine lineare Richtung erkennbar; positive und negative Produkte der Abweichungen heben sich auf.",
+     "punkte": 1,
+     "label": "c"
+    }
+   ],
+   "art": "anwenden",
+   "abbildung": {
+    "datei": "abbildungen/dap_eda_scatter_vorzeichen.svg",
+    "beschreibung": "Drei Scatter Plots A, B und C mit je 40 Punkten. A: Punktwolke steigt deutlich von links unten nach rechts oben. B: Punktwolke fällt deutlich von links oben nach rechts unten. C: runde Punktwolke ohne erkennbare Richtung."
+   }
+  },
+  {
+   "id": "dap-eda-34",
+   "lernziel": "LZ3",
+   "schwierigkeit": "leicht",
+   "text": "Ein Paketbote zählt an fünf Tagen die Zustellungen pro Stunde:\n\n| Tag | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|\n| Zustellungen | 12 | 15 | 18 | 11 | 14 |\n\nVerwenden Sie die Stichprobenformel mit $\\frac{1}{N-1}$.",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die Varianz.",
+     "antwort": 7.5,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\bar{x} = 14$; Abweichungen $-2, 1, 4, -3, 0$; Quadrate $4, 1, 16, 9, 0$; Summe $30$; $s^2 = \\frac{30}{4} = 7{,}5$.",
+     "erklaerung": "Mit $N-1 = 4$ im Nenner.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die Standardabweichung.",
+     "antwort": 2.7386,
+     "toleranz": 0.01,
+     "beispielloesung": "$s = \\sqrt{7{,}5} \\approx 2{,}74$.",
+     "erklaerung": "Die Standardabweichung hat dieselbe Einheit wie die Daten (Zustellungen pro Stunde).",
+     "punkte": 1,
+     "label": "b"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-eda-35",
+   "lernziel": "LZ4",
+   "schwierigkeit": "mittel",
+   "punkte": 5,
+   "typ": "lueckentext",
+   "text": "Bringen Sie die fünf Schritte der PCA in die richtige Reihenfolge, nachdem die Labels entfernt wurden:\n\n1. Daten {{1}} (vom Mittelwert jeder Spalte abziehen)\n2. {{2}} der zentrierten Daten berechnen\n3. {{3}} und zugehörige Eigenvektoren bestimmen\n4. Eigenvektoren nach absteigendem Eigenwert {{4}} und $k$ davon zur Matrix $W$ zusammenfassen\n5. Die Daten mit $W$ in den neuen Unterraum {{5}}",
+   "luecken": [
+    [
+     "zentrieren",
+     "zentriert",
+     "centern",
+     "center"
+    ],
+    [
+     "Kovarianzmatrix",
+     "covariance matrix",
+     "Kovarianz-Matrix"
+    ],
+    [
+     "Eigenwerte",
+     "eigenvalues",
+     "Eigenwert"
+    ],
+    [
+     "sortieren",
+     "sortiert",
+     "ordnen"
+    ],
+    [
+     "transformieren",
+     "projizieren",
+     "transformiert",
+     "abbilden"
+    ]
+   ],
+   "beispielloesung": "Zentrieren, Kovarianzmatrix, Eigenwerte, sortieren, transformieren.",
+   "erklaerung": "Die Eigenvektoren mit den größten Eigenwerten zeigen in die Richtungen der größten Varianz.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-eda-37",
+   "lernziel": "LZ4",
+   "schwierigkeit": "mittel",
+   "punkte": 1,
+   "typ": "multiple_choice",
+   "text": "Warum wählt man bei der PCA die Eigenvektoren mit den **größten** Eigenwerten aus?",
+   "optionen": [
+    "Sie zeigen in die Richtungen der größten Varianz und erhalten damit die meiste Information",
+    "Sie sind am schnellsten zu berechnen",
+    "Sie entsprechen immer den ursprünglichen Merkmalen",
+    "Sie entfernen Ausreißer aus den Daten"
+   ],
+   "richtig": [
+    0
+   ],
+   "beispielloesung": "Sie zeigen in die Richtungen mit der größten Varianz.",
+   "erklaerung": "Die PCA betrachtet Varianz als Information. Der Eigenwert gibt die Varianz der Daten entlang des Eigenvektors an.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-eda-40",
+   "lernziel": "LZ4",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Ziele verfolgt die **Dimensionality Reduction**?",
+   "optionen": [
+    "Daten in einen Raum niedrigerer Dimension abbilden und dabei möglichst wenig Information verlieren",
+    "Die Zahl der Merkmale für nachfolgendes (Un-)Supervised Learning verringern",
+    "Speicher- und Rechenaufwand senken",
+    "Zusätzliche Labels für die Daten erzeugen"
+   ],
+   "richtig": [
+    0,
+    1,
+    2
+   ],
+   "beispielloesung": "Richtig sind die ersten drei Aussagen.",
+   "erklaerung": "Dimensionsreduktion erzeugt keine Labels; sie ist selbst ein Unsupervised-Verfahren.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-eda-41",
+   "lernziel": "LZ4",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "Die PCA betrachtet Varianz als Information. Erklären Sie diese Idee an einem einfachen Beispiel mit drei Punkten.",
+   "beispielloesung": "Liegen drei Punkte an verschiedenen Stellen einer Achse, unterscheiden sich ihre Koordinaten; die Varianz ist größer als null. Genau diese Unterschiede erlauben es, die Punkte voneinander zu unterscheiden. Liegen alle drei Punkte auf derselben Stelle, ist die Varianz null, und die Koordinate enthält keine Information, um sie zu unterscheiden. Die PCA sucht deshalb die Richtungen mit der größten Varianz.",
+   "erklaerung": "Eine Richtung, in der sich die Daten nicht unterscheiden, kann man weglassen, ohne Information zu verlieren.",
+   "bewertung": [
+    {
+     "kriterium": "Varianz > 0 ermöglicht Unterscheidung der Punkte",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Varianz = 0 bedeutet keine Information; Bezug zur Suche nach Richtungen großer Varianz",
+     "punkte": 1
+    }
+   ],
+   "art": "wissen"
+  },
+  {
+   "id": "dap-eda-42",
+   "lernziel": "LZ4",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen zur PCA treffen zu?",
+   "optionen": [
+    "Die PCA ist ein Verfahren des Unsupervised Learning",
+    "Vor der PCA werden Labels aus dem Datensatz entfernt",
+    "Die PCA ist über 100 Jahre alt",
+    "Die PCA wählt einige der ursprünglichen Merkmale aus und verwirft die übrigen unverändert"
+   ],
+   "richtig": [
+    0,
+    1,
+    2
+   ],
+   "beispielloesung": "Richtig sind die ersten drei Aussagen.",
+   "erklaerung": "Die PCA geht auf Pearson (1901) zurück. Sie wählt keine Merkmale aus, sondern bildet neue Merkmale (Hauptkomponenten) als Linearkombinationen aller ursprünglichen Merkmale.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-eda-45",
+   "lernziel": "LZ4",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Ein Marktforschungsinstitut hat zu jeder befragten Person 40 Antworten auf einer Skala erfasst. Wofür kann eine PCA dabei sinnvoll eingesetzt werden?",
+   "optionen": [
+    "Die Antworten auf zwei Dimensionen verdichten, um die Befragten in einem Scatter Plot darzustellen",
+    "Die Zahl der Merkmale vor einem anschließenden Clustering verringern",
+    "Für jede Person vorhersagen, welches Produkt sie kaufen wird",
+    "Stark miteinander zusammenhängende Fragen erkennen, die ähnliche Information liefern"
+   ],
+   "richtig": [
+    0,
+    1,
+    3
+   ],
+   "beispielloesung": "Richtig sind die erste, zweite und vierte Aussage.",
+   "erklaerung": "Eine Vorhersage einer Zielgröße ist Supervised Learning. Die PCA verdichtet und visualisiert Daten ohne Labels.",
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-eda-46",
+   "lernziel": "LZ5",
+   "schwierigkeit": "mittel",
+   "text": "Eine Bank führt eine PCA auf sechs Kennzahlen ihrer Firmenkunden durch. Die Abbildung zeigt die kumulierte erklärte Varianz.",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Wie viel Prozent der Varianz erklärt die **zweite** Hauptkomponente allein?",
+     "antwort": 23,
+     "toleranz": 0.01,
+     "beispielloesung": "$78\\,\\% - 55\\,\\% = 23\\,\\%$.",
+     "erklaerung": "Einzelne Anteile ergeben sich als Differenz benachbarter kumulierter Werte.",
+     "punkte": 1,
+     "einheit": "%",
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Wie viele Hauptkomponenten braucht man mindestens, um 90 % der Varianz zu erklären?",
+     "antwort": 4,
+     "toleranz": 0,
+     "beispielloesung": "Mit drei Komponenten sind es 89 %, mit vier 95 %. Also 4.",
+     "erklaerung": "Man liest den ersten kumulierten Wert ab, der die 90-%-Marke erreicht.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Welche Aussage trifft zu?",
+     "optionen": [
+      "Eine Darstellung mit PC1 und PC2 zeigt 78 % der Varianz",
+      "Die sechste Komponente erklärt allein 100 % der Varianz",
+      "Mit einer Komponente gehen 55 % der Varianz verloren"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "Mit PC1 und PC2 sind 78 % der Varianz erfasst.",
+     "erklaerung": "PC6 erklärt allein nur $100 - 98 = 2\\,\\%$. Mit einer Komponente bleiben 55 % erhalten, verloren gehen 45 %.",
+     "punkte": 1,
+     "label": "c"
+    }
+   ],
+   "art": "anwenden",
+   "abbildung": {
+    "datei": "abbildungen/dap_eda_kumuliert_bank.svg",
+    "beschreibung": "Liniendiagramm der kumulierten erklärten Varianz über die Anzahl der Hauptkomponenten 1 bis 6: 55 %, 78 %, 89 %, 95 %, 98 %, 100 %."
+   }
+  },
+  {
+   "id": "dap-eda-48",
+   "lernziel": "LZ5",
+   "schwierigkeit": "mittel",
+   "text": "Ein Versanddienstleister erfasst für jedes Paket Länge, Breite und Höhe. Zwischen allen drei Maßen besteht eine starke positive Korrelation: Große Pakete sind meist in allen Richtungen groß.",
+   "teile": [
+    {
+     "typ": "freitext",
+     "text": "Wie ist die erste Hauptkomponente einer PCA auf diesen drei Merkmalen ungefähr ausgerichtet? Was beschreibt sie inhaltlich?",
+     "beispielloesung": "Die erste Hauptkomponente zeigt in die Richtung, in der alle drei Maße gemeinsam wachsen; alle drei Merkmale gehen mit gleichem Vorzeichen und ähnlichem Gewicht ein. Inhaltlich beschreibt sie die **Gesamtgröße** des Pakets.",
+     "erklaerung": "Bei stark positiv korrelierten Merkmalen liegt die Punktwolke entlang der „Diagonalen“; dort ist die Varianz am größten.",
+     "punkte": 2,
+     "bewertung": [
+      {
+       "kriterium": "Richtung: alle Merkmale mit gleichem Vorzeichen bzw. entlang der Diagonalen",
+       "punkte": 1
+      },
+      {
+       "kriterium": "Inhaltliche Deutung als Gesamtgröße",
+       "punkte": 1
+      }
+     ],
+     "label": "a"
+    },
+    {
+     "typ": "freitext",
+     "text": "Warum kann es sinnvoll sein, die drei Maße auf diese eine Hauptkomponente zu reduzieren?",
+     "beispielloesung": "Weil die drei Maße stark korreliert sind, liefern sie weitgehend dieselbe Information. Die erste Hauptkomponente erklärt dann einen sehr großen Teil der Varianz; mit einer statt drei Variablen geht kaum Information verloren, und Modelle werden einfacher und robuster.",
+     "erklaerung": "Redundante Merkmale lassen sich mit der PCA verdichten.",
+     "punkte": 2,
+     "bewertung": [
+      {
+       "kriterium": "Begründet mit Redundanz bzw. hohem Varianzanteil der ersten Komponente",
+       "punkte": 1
+      },
+      {
+       "kriterium": "Nennt einen Nutzen (weniger Merkmale, einfacher, kaum Informationsverlust)",
+       "punkte": 1
+      }
+     ],
+     "label": "b"
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-eda-49",
+   "lernziel": "LZ5",
+   "schwierigkeit": "mittel",
+   "text": "Die Abbildung zeigt die Punktwolke zweier Merkmale.",
+   "teile": [
+    {
+     "typ": "multiple_choice",
+     "text": "In welche Richtung zeigt die erste Hauptkomponente ungefähr?",
+     "optionen": [
+      "Waagerecht",
+      "Senkrecht",
+      "Von links unten nach rechts oben",
+      "Von links oben nach rechts unten"
+     ],
+     "richtig": [
+      2
+     ],
+     "beispielloesung": "Von links unten nach rechts oben.",
+     "erklaerung": "Sie zeigt entlang der längsten Ausdehnung der Punktwolke, also in Richtung der größten Varianz.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "In welche Richtung zeigt die zweite Hauptkomponente?",
+     "optionen": [
+      "Ebenfalls von links unten nach rechts oben",
+      "Senkrecht zur ersten, also von links oben nach rechts unten",
+      "Waagerecht"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "Senkrecht zur ersten Hauptkomponente.",
+     "erklaerung": "Die Hauptkomponenten sind orthogonal zueinander.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Welcher Eigenwert ist größer?",
+     "optionen": [
+      "Der von PC1",
+      "Der von PC2",
+      "Beide sind gleich"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "Der Eigenwert von PC1.",
+     "erklaerung": "Entlang PC1 streuen die Punkte deutlich stärker als quer dazu.",
+     "punkte": 1,
+     "label": "c"
+    }
+   ],
+   "art": "anwenden",
+   "abbildung": {
+    "datei": "abbildungen/dap_eda_scatter_pc.svg",
+    "beschreibung": "Scatter Plot mit 60 Punkten zweier Merkmale. Die Punktwolke ist länglich und verläuft von links unten nach rechts oben, quer dazu ist sie schmal."
+   }
+  },
+  {
+   "id": "dap-eda-50",
+   "lernziel": "LZ5",
+   "schwierigkeit": "mittel",
+   "punkte": 1,
+   "typ": "multiple_choice",
+   "text": "Ein Eigenvektor einer PCA auf die Merkmale $X$, $Y$, $Z$ lautet $v = (0{,}05;\\ -0{,}12;\\ 0{,}99)^T$. Welches ursprüngliche Merkmal bestimmt diese Hauptkomponente hauptsächlich?",
+   "optionen": [
+    "$X$",
+    "$Y$",
+    "$Z$",
+    "Alle gleichermaßen"
+   ],
+   "richtig": [
+    2
+   ],
+   "beispielloesung": "$Z$, weil dessen Gewicht betragsmäßig mit Abstand am größten ist.",
+   "erklaerung": "Die Einträge des Eigenvektors geben an, wie stark jedes ursprüngliche Merkmal in die Hauptkomponente eingeht.",
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-eda-52",
+   "lernziel": "LZ5",
+   "schwierigkeit": "schwer",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Eine PCA auf drei Messgrößen einer Produktionsanlage liefert die Eigenwerte $\\lambda_1 = 41{,}2$, $\\lambda_2 = 9{,}7$ und $\\lambda_3 = 0{,}03$. Welche Aussagen treffen zu?",
+   "optionen": [
+    "Die Messpunkte liegen nahezu in einer Ebene",
+    "Eine Reduktion auf zwei Hauptkomponenten verliert kaum Information",
+    "Die dritte Hauptkomponente ist die wichtigste",
+    "Eine der drei Messgrößen ist vermutlich fast vollständig durch die beiden anderen bestimmt"
+   ],
+   "richtig": [
+    0,
+    1,
+    3
+   ],
+   "beispielloesung": "Richtig sind die erste, zweite und vierte Aussage.",
+   "erklaerung": "Ein Eigenwert nahe null bedeutet: In dieser Richtung gibt es fast keine Varianz. Die Daten liegen praktisch in dem von PC1 und PC2 aufgespannten Unterraum.",
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-eda-53",
+   "lernziel": "LZ5",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "Nach einer PCA auf zehn Merkmalen erklären die ersten beiden Hauptkomponenten zusammen 62 % der Varianz. Ein Kollege will aus dem Scatter Plot von PC1 gegen PC2 weitreichende Schlüsse über alle Daten ziehen. Bewerten Sie das.",
+   "beispielloesung": "Vorsicht ist angebracht: Der Plot zeigt nur 62 % der Varianz, 38 % der Information fehlen. Strukturen, die in den übrigen Komponenten liegen (z. B. Gruppen, die sich nur in PC3 unterscheiden), sind nicht sichtbar, und Punkte, die nah beieinander liegen, können sich in den fehlenden Dimensionen deutlich unterscheiden. Der Plot eignet sich für einen ersten Überblick, nicht für weitreichende Schlüsse.",
+   "erklaerung": "Die kumulierte erklärte Varianz zeigt, wie repräsentativ eine niedrigdimensionale Darstellung ist.",
+   "bewertung": [
+    {
+     "kriterium": "Erkennt, dass 38 % der Varianz fehlen",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Folgert, dass Strukturen/Abstände verfälscht sein können und der Plot nur einen Überblick gibt",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-eda-55",
+   "lernziel": "LZ5",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen über **Hauptkomponenten** treffen zu?",
+   "optionen": [
+    "Sie stehen senkrecht (orthogonal) aufeinander",
+    "Sie sind nach der erklärten Varianz absteigend sortiert",
+    "Jede Hauptkomponente ist eine Linearkombination der ursprünglichen Merkmale",
+    "Jede Hauptkomponente entspricht genau einem ursprünglichen Merkmal"
+   ],
+   "richtig": [
+    0,
+    1,
+    2
+   ],
+   "beispielloesung": "Richtig sind die ersten drei Aussagen.",
+   "erklaerung": "Hauptkomponenten sind neue Achsen, die aus allen ursprünglichen Merkmalen gebildet werden.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-eda-56",
+   "lernziel": "LZ3",
+   "schwierigkeit": "schwer",
+   "art": "rechnen",
+   "text": "Ein Fitnessstudio erfasst für vier Mitglieder die Trainingseinheiten pro Monat ($x$) und die gemessene Ausdauerleistung in Punkten ($y$):\n\n| Mitglied | A | B | C | D |\n|---|---|---|---|---|\n| $x$ | 2 | 4 | 6 | 8 |\n| $y$ | 3 | 7 | 5 | 9 |\n\nVerwenden Sie für Varianz und Kovarianz den Nenner $N-1$.",
+   "teile": [
+    {
+     "label": "a",
+     "typ": "zahl",
+     "punkte": 2,
+     "text": "Zentrieren Sie die Daten und berechnen Sie die Varianz von $x$.",
+     "antwort": 6.6667,
+     "toleranz": 0.02,
+     "beispielloesung": "Mittelwerte: $\\bar{x} = 5$, $\\bar{y} = 6$. Zentriert: $x$: $-3, -1, 1, 3$; $y$: $-3, 1, -1, 3$. $s_x^2 = \\frac{9 + 1 + 1 + 9}{3} = \\frac{20}{3} \\approx 6{,}67$.",
+     "erklaerung": "Zentrieren ist der erste Schritt der PCA; die Varianz ist die Summe der quadrierten zentrierten Werte geteilt durch $N-1$. Die Varianz von $y$ ist hier ebenfalls $\\frac{20}{3}$."
+    },
+    {
+     "label": "b",
+     "typ": "zahl",
+     "punkte": 2,
+     "text": "Berechnen Sie die Kovarianz von $x$ und $y$.",
+     "antwort": 5.3333,
+     "toleranz": 0.02,
+     "beispielloesung": "$s_{xy} = \\frac{(-3)(-3) + (-1)(1) + (1)(-1) + (3)(3)}{3} = \\frac{16}{3} \\approx 5{,}33$. Kovarianzmatrix: $\\begin{pmatrix} 6{,}67 & 5{,}33 \\\\ 5{,}33 & 6{,}67 \\end{pmatrix}$.",
+     "erklaerung": "Die Kovarianzmatrix ist der zweite Schritt der PCA. Die positive Kovarianz zeigt, dass $x$ und $y$ gemeinsam steigen."
+    }
+   ]
+  }
+ ]
+}

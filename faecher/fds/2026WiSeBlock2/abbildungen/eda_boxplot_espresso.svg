@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 170" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">
+<rect width="560" height="170" fill="#fff"/>
+<text x="280.0" y="24" text-anchor="middle" fill="#222" font-weight="600">Espressopreis in 200 Cafés</text>
+<line x1="40.0" y1="40" x2="40.0" y2="132" stroke="#d9dde3"/>
+<text x="40.0" y="150" text-anchor="middle" fill="#222" font-size="12">0,8</text>
+<line x1="89.0" y1="40" x2="89.0" y2="132" stroke="#d9dde3"/>
+<text x="89.0" y="150" text-anchor="middle" fill="#222" font-size="12">1,2</text>
+<line x1="138.0" y1="40" x2="138.0" y2="132" stroke="#d9dde3"/>
+<text x="138.0" y="150" text-anchor="middle" fill="#222" font-size="12">1,6</text>
+<line x1="187.0" y1="40" x2="187.0" y2="132" stroke="#d9dde3"/>
+<text x="187.0" y="150" text-anchor="middle" fill="#222" font-size="12">2,0</text>
+<line x1="236.0" y1="40" x2="236.0" y2="132" stroke="#d9dde3"/>
+<text x="236.0" y="150" text-anchor="middle" fill="#222" font-size="12">2,4</text>
+<line x1="285.0" y1="40" x2="285.0" y2="132" stroke="#d9dde3"/>
+<text x="285.0" y="150" text-anchor="middle" fill="#222" font-size="12">2,8</text>
+<line x1="334.0" y1="40" x2="334.0" y2="132" stroke="#d9dde3"/>
+<text x="334.0" y="150" text-anchor="middle" fill="#222" font-size="12">3,2</text>
+<line x1="383.0" y1="40" x2="383.0" y2="132" stroke="#d9dde3"/>
+<text x="383.0" y="150" text-anchor="middle" fill="#222" font-size="12">3,6</text>
+<line x1="432.0" y1="40" x2="432.0" y2="132" stroke="#d9dde3"/>
+<text x="432.0" y="150" text-anchor="middle" fill="#222" font-size="12">4,0</text>
+<line x1="481.0" y1="40" x2="481.0" y2="132" stroke="#d9dde3"/>
+<text x="481.0" y="150" text-anchor="middle" fill="#222" font-size="12">4,4</text>
+<line x1="530.0" y1="40" x2="530.0" y2="132" stroke="#d9dde3"/>
+<text x="530.0" y="150" text-anchor="middle" fill="#222" font-size="12">4,8</text>
+<line x1="40" y1="132" x2="530" y2="132" stroke="#222"/>
+<text x="280.0" y="166" text-anchor="middle" fill="#222" font-size="12">Preis in €</text>
+<line x1="52.2" y1="92.0" x2="89.0" y2="92.0" stroke="#2f5fa8" stroke-width="2"/>
+<line x1="187.0" y1="92.0" x2="285.0" y2="92.0" stroke="#2f5fa8" stroke-width="2"/>
+<line x1="52.2" y1="80" x2="52.2" y2="104" stroke="#2f5fa8" stroke-width="2"/>
+<line x1="285.0" y1="80" x2="285.0" y2="104" stroke="#2f5fa8" stroke-width="2"/>
+<rect x="89.0" y="70" width="98.0" height="44" fill="#2f5fa8" fill-opacity=".15" stroke="#2f5fa8" stroke-width="2"/>
+<line x1="138.0" y1="70" x2="138.0" y2="114" stroke="#2f5fa8" stroke-width="3"/>
+<circle cx="407.5" cy="92.0" r="4.5" fill="none" stroke="#c0392b" stroke-width="2"/>
+</svg>

@@ -1,0 +1,37 @@
+{
+  "titel": "Datenanalyse und Prognoseverfahren",
+  "jahrgang": "2026WiSeBlock2",
+  "zeitraum": "WiSe 2026, Block 2",
+  "beschreibung": "Übungsaufgaben zu den Lernzielen der einzelnen Themen. Mit jedem neuen Thema kommen Aufgaben dazu.",
+  "probeklausur": "probeklausur.json",
+  "themen": [
+    {
+      "datei": "dap_intro.json",
+      "titel": "1 · Einführung",
+      "freigeschaltet": true,
+      "bild": "logos/dap_intro_bild.svg",
+      "hinzugefuegt": "2026-12-04"
+    },
+    {
+      "datei": "dap_eda.json",
+      "titel": "2 · Explorative Datenanalyse",
+      "freigeschaltet": true,
+      "bild": "logos/dap_eda_bild.svg",
+      "hinzugefuegt": "2026-12-04"
+    },
+    {
+      "datei": "dap_clustering.json",
+      "titel": "3 · Clustering",
+      "freigeschaltet": true,
+      "bild": "logos/dap_clustering_bild.svg",
+      "hinzugefuegt": "2026-12-04"
+    },
+    {
+      "datei": "dap_classify.json",
+      "titel": "4 · Klassifikation",
+      "freigeschaltet": true,
+      "bild": "logos/dap_classify_bild.svg",
+      "hinzugefuegt": "2026-12-07"
+    }
+  ]
+}

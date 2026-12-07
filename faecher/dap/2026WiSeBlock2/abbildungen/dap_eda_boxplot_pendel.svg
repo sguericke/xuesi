@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 170" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">
+<rect width="560" height="170" fill="#fff"/>
+<text x="280.0" y="24" text-anchor="middle" fill="#222" font-weight="600">Arbeitsweg der Beschäftigten (1200 Antworten)</text>
+<line x1="40.0" y1="40" x2="40.0" y2="132" stroke="#d9dde3"/>
+<text x="40.0" y="150" text-anchor="middle" fill="#222" font-size="12">0</text>
+<line x1="89.0" y1="40" x2="89.0" y2="132" stroke="#d9dde3"/>
+<text x="89.0" y="150" text-anchor="middle" fill="#222" font-size="12">10</text>
+<line x1="138.0" y1="40" x2="138.0" y2="132" stroke="#d9dde3"/>
+<text x="138.0" y="150" text-anchor="middle" fill="#222" font-size="12">20</text>
+<line x1="187.0" y1="40" x2="187.0" y2="132" stroke="#d9dde3"/>
+<text x="187.0" y="150" text-anchor="middle" fill="#222" font-size="12">30</text>
+<line x1="236.0" y1="40" x2="236.0" y2="132" stroke="#d9dde3"/>
+<text x="236.0" y="150" text-anchor="middle" fill="#222" font-size="12">40</text>
+<line x1="285.0" y1="40" x2="285.0" y2="132" stroke="#d9dde3"/>
+<text x="285.0" y="150" text-anchor="middle" fill="#222" font-size="12">50</text>
+<line x1="334.0" y1="40" x2="334.0" y2="132" stroke="#d9dde3"/>
+<text x="334.0" y="150" text-anchor="middle" fill="#222" font-size="12">60</text>
+<line x1="383.0" y1="40" x2="383.0" y2="132" stroke="#d9dde3"/>
+<text x="383.0" y="150" text-anchor="middle" fill="#222" font-size="12">70</text>
+<line x1="432.0" y1="40" x2="432.0" y2="132" stroke="#d9dde3"/>
+<text x="432.0" y="150" text-anchor="middle" fill="#222" font-size="12">80</text>
+<line x1="481.0" y1="40" x2="481.0" y2="132" stroke="#d9dde3"/>
+<text x="481.0" y="150" text-anchor="middle" fill="#222" font-size="12">90</text>
+<line x1="530.0" y1="40" x2="530.0" y2="132" stroke="#d9dde3"/>
+<text x="530.0" y="150" text-anchor="middle" fill="#222" font-size="12">100</text>
+<line x1="40" y1="132" x2="530" y2="132" stroke="#222"/>
+<text x="280.0" y="166" text-anchor="middle" fill="#222" font-size="12">Fahrzeit in Minuten</text>
+<line x1="98.8" y1="92.0" x2="162.5" y2="92.0" stroke="#2f5fa8" stroke-width="2"/>
+<line x1="236.0" y1="92.0" x2="343.8" y2="92.0" stroke="#2f5fa8" stroke-width="2"/>
+<line x1="98.8" y1="80" x2="98.8" y2="104" stroke="#2f5fa8" stroke-width="2"/>
+<line x1="343.8" y1="80" x2="343.8" y2="104" stroke="#2f5fa8" stroke-width="2"/>
+<rect x="162.5" y="70" width="73.5" height="44" fill="#2f5fa8" fill-opacity=".15" stroke="#2f5fa8" stroke-width="2"/>
+<line x1="196.8" y1="70" x2="196.8" y2="114" stroke="#2f5fa8" stroke-width="3"/>
+<circle cx="383.0" cy="92.0" r="4.5" fill="none" stroke="#c0392b" stroke-width="2"/>
+<circle cx="505.5" cy="92.0" r="4.5" fill="none" stroke="#c0392b" stroke-width="2"/>
+</svg>

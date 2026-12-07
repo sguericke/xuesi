@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">
+<rect width="560" height="320" fill="#fff"/>
+<rect x="80" y="30" width="450" height="240" fill="none" stroke="#222"/>
+<text x="305.0" y="22" text-anchor="middle" fill="#222" font-weight="600">Wohnungen: Fläche und Kaltmiete</text>
+<text x="305.0" y="288" text-anchor="middle" fill="#222" font-size="12">Wohnfläche (25 bis 130 m²)</text>
+<text x="70" y="150.0" text-anchor="middle" fill="#222" font-size="12" transform="rotate(-90 70 150.0)">Kaltmiete (bis 1.700 €)</text>
+<circle cx="232.6" cy="181.5" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="129.3" cy="222.8" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="319.7" cy="160.2" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="308.1" cy="157.2" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="115.0" cy="255.4" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="136.8" cy="236.9" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="274.0" cy="173.0" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="191.3" cy="222.5" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="357.4" cy="118.0" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="262.5" cy="189.5" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="500.7" cy="41.7" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="218.6" cy="192.6" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="158.8" cy="218.7" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="434.9" cy="94.0" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="173.8" cy="243.8" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="252.6" cy="198.8" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="324.6" cy="148.5" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="184.2" cy="215.6" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="379.1" cy="142.5" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="340.2" cy="140.5" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="285.8" cy="181.0" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="386.8" cy="96.9" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="199.9" cy="229.4" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="459.1" cy="102.2" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="399.3" cy="131.3" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="148.1" cy="188.0" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="271.4" cy="177.8" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="300.5" cy="174.8" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="115.7" cy="257.6" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="335.0" cy="174.5" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="459.3" cy="103.0" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="343.8" cy="121.1" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="337.8" cy="179.4" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="487.7" cy="71.0" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="294.4" cy="170.9" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="387.8" cy="130.5" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="365.5" cy="103.8" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="216.5" cy="204.6" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="258.1" cy="186.1" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="289.3" cy="173.3" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="168.6" cy="220.6" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="415.2" cy="108.8" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="152.7" cy="232.0" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="457.6" cy="76.6" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="132.7" cy="257.6" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="462.5" cy="84.5" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="436.2" cy="94.2" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="270.2" cy="189.2" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="247.0" cy="157.4" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="161.6" cy="256.7" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="172.0" cy="222.1" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="298.8" cy="153.4" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="341.6" cy="146.4" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="271.7" cy="176.6" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="251.3" cy="225.9" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="383.3" cy="144.4" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="311.4" cy="179.0" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="121.7" cy="257.6" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="469.2" cy="81.8" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="427.4" cy="141.4" r="3.2" fill="#2f5fa8" fill-opacity=".75"/>
+<circle cx="127.0" cy="76.5" r="6" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<text x="137.0" y="80.5" fill="#c0392b" font-weight="700">W</text>
+</svg>

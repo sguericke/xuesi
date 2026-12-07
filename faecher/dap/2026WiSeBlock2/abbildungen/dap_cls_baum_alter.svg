@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 324 168" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">
+<rect width="324" height="168" fill="#fff"/>
+<line x1="162.0" y1="60" x2="70.0" y2="108" stroke="#8a93a3" stroke-width="1.5"/>
+<rect x="97.0" y="75.0" width="38" height="18" rx="4" fill="#fff"/><text x="116.0" y="88.0" text-anchor="middle" fill="#222">links</text>
+<line x1="162.0" y1="60" x2="254.0" y2="108" stroke="#8a93a3" stroke-width="1.5"/>
+<rect x="189.0" y="75.0" width="38" height="18" rx="4" fill="#fff"/><text x="208.0" y="88.0" text-anchor="middle" fill="#222">rechts</text>
+<rect x="8.0" y="108" width="124" height="31" rx="16" fill="#fdf3e7" stroke="#d9822b" stroke-width="1.5"/>
+<text x="70.0" y="128" text-anchor="middle" fill="#222">3 ja, 3 nein</text>
+<rect x="192.0" y="108" width="124" height="31" rx="16" fill="#fdf3e7" stroke="#d9822b" stroke-width="1.5"/>
+<text x="254.0" y="128" text-anchor="middle" fill="#222">2 ja, 2 nein</text>
+<rect x="100.0" y="12" width="124" height="48" rx="8" fill="#eef3fb" stroke="#2f5fa8" stroke-width="1.5"/>
+<text x="162.0" y="32" text-anchor="middle" fill="#222">Altersgruppe</text>
+<text x="162.0" y="49" text-anchor="middle" fill="#222">5 ja, 5 nein</text>
+</svg>

@@ -1,0 +1,7 @@
+# Vertrauliches und Lokales: nie committen
+*.pdf
+*.doc
+*.docx
+.lokal.json
+CLAUDE.md
+.DS_Store

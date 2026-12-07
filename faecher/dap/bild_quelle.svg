@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f2a2e"/><stop offset=".55" stop-color="#14514f"/><stop offset="1" stop-color="#1f7a6a"/></linearGradient>
+    <radialGradient id="glow" cx=".78" cy=".3" r=".6"><stop offset="0" stop-color="#9ff0d4" stop-opacity=".45"/><stop offset="1" stop-color="#9ff0d4" stop-opacity="0"/></radialGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".18"/><stop offset="1" stop-color="#ffffff" stop-opacity=".05"/></linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f7c86b" stop-opacity=".15"/><stop offset="1" stop-color="#f7c86b" stop-opacity=".45"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ff0d4"/><stop offset="1" stop-color="#3fb59a"/></linearGradient>
+    <filter id="schatten" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#051416" flood-opacity=".55"/></filter>
+    <filter id="leucht"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#glow)"/>
+  <g stroke="#ffffff" stroke-opacity=".06">
+    <path d="M0 60H640M0 120H640M0 180H640M0 240H640M0 300H640M80 0V360M160 0V360M240 0V360M320 0V360M400 0V360M480 0V360M560 0V360"/>
+  </g>
+
+  <!-- Hauptpanel: Zeitreihe mit Prognose -->
+  <g filter="url(#schatten)">
+    <rect x="40" y="46" width="400" height="268" rx="18" fill="url(#panel)" stroke="#ffffff" stroke-opacity=".25"/>
+  </g>
+  <g stroke="#ffffff" stroke-opacity=".35" stroke-width="1.5">
+    <path d="M72 280H418M72 280V78"/>
+  </g>
+  <g stroke="#ffffff" stroke-opacity=".12">
+    <path d="M72 230H418M72 180H418M72 130H418"/>
+  </g>
+  <!-- Trennlinie Gegenwart -->
+  <path d="M290 74V284" stroke="#ffffff" stroke-opacity=".45" stroke-dasharray="5 6"/>
+  <text x="296" y="90" fill="#ffffff" fill-opacity=".7" font-size="12" letter-spacing="1">heute</text>
+  <!-- Prognoseband -->
+  <path d="M290 170 L418 112 L418 176 L290 184 Z" fill="url(#band)"/>
+  <!-- Historie -->
+  <polyline points="80,252 98,238 116,246 134,222 152,230 170,206 188,214 206,196 224,204 242,186 260,192 278,178 290,177" fill="none" stroke="#9ff0d4" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" filter="url(#leucht)"/>
+  <g fill="#ffffff">
+    <circle cx="98" cy="238" r="3.5"/><circle cx="134" cy="222" r="3.5"/><circle cx="170" cy="206" r="3.5"/><circle cx="206" cy="196" r="3.5"/><circle cx="242" cy="186" r="3.5"/><circle cx="278" cy="178" r="3.5"/>
+  </g>
+  <!-- Prognose -->
+  <polyline points="290,177 322,166 354,158 386,150 418,144" fill="none" stroke="#f7c86b" stroke-width="3.5" stroke-dasharray="9 7" stroke-linecap="round" filter="url(#leucht)"/>
+  <circle cx="418" cy="144" r="7" fill="#f7c86b" stroke="#ffffff" stroke-width="2"/>
+  <!-- Regressionsgerade -->
+  <path d="M80 256 L418 134" stroke="#ffffff" stroke-opacity=".35" stroke-width="2"/>
+
+  <!-- Nebenpanel oben: Cluster -->
+  <g filter="url(#schatten)">
+    <rect x="462" y="46" width="140" height="124" rx="16" fill="url(#panel)" stroke="#ffffff" stroke-opacity=".25"/>
+  </g>
+  <circle cx="505" cy="92" r="26" fill="#9ff0d4" fill-opacity=".12" stroke="#9ff0d4" stroke-opacity=".5" stroke-dasharray="4 4"/>
+  <circle cx="560" cy="130" r="24" fill="#f7c86b" fill-opacity=".12" stroke="#f7c86b" stroke-opacity=".55" stroke-dasharray="4 4"/>
+  <g fill="#9ff0d4"><circle cx="496" cy="84" r="4"/><circle cx="512" cy="96" r="4"/><circle cx="500" cy="104" r="4"/><circle cx="518" cy="80" r="4"/></g>
+  <g fill="#f7c86b"><circle cx="552" cy="124" r="4"/><circle cx="568" cy="136" r="4"/><circle cx="560" cy="144" r="4"/><circle cx="572" cy="120" r="4"/></g>
+
+  <!-- Nebenpanel unten: Entscheidungsbaum + Balken -->
+  <g filter="url(#schatten)">
+    <rect x="462" y="190" width="140" height="124" rx="16" fill="url(#panel)" stroke="#ffffff" stroke-opacity=".25"/>
+  </g>
+  <g stroke="#ffffff" stroke-opacity=".6" stroke-width="2" fill="none">
+    <path d="M532 220 L502 252 M532 220 L562 252 M562 252 L546 284 M562 252 L580 284"/>
+  </g>
+  <g>
+    <circle cx="532" cy="220" r="9" fill="#ffffff"/>
+    <rect x="492" y="244" width="20" height="16" rx="4" fill="#9ff0d4"/>
+    <circle cx="562" cy="252" r="8" fill="#ffffff" fill-opacity=".85"/>
+    <rect x="537" y="278" width="18" height="14" rx="4" fill="#f7c86b"/>
+    <rect x="571" y="278" width="18" height="14" rx="4" fill="#9ff0d4"/>
+  </g>
+
+  <text x="40" y="344" fill="#ffffff" fill-opacity=".55" font-size="13" letter-spacing="3">DATENANALYSE · PROGNOSE</text>
+</svg>

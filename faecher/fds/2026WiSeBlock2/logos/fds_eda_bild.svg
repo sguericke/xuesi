@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" font-family="system-ui, sans-serif">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14524f"/><stop offset="1" stop-color="#2f5fa8"/></linearGradient>
+    <marker id="pf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f2d28a"/></marker>
+    <marker id="pf2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#cfe9e6"/></marker>
+  </defs>
+  <rect width="320" height="180" fill="url(#g)"/>
+  <!-- Punktwolke mit Hauptkomponenten -->
+  <g fill="#eaf6f4" fill-opacity=".85">
+    <circle cx="58" cy="136" r="3.2"/><circle cx="70" cy="122" r="3.2"/><circle cx="76" cy="132" r="3.2"/><circle cx="86" cy="112" r="3.2"/>
+    <circle cx="92" cy="121" r="3.2"/><circle cx="100" cy="104" r="3.2"/><circle cx="106" cy="96" r="3.2"/><circle cx="112" cy="108" r="3.2"/>
+    <circle cx="118" cy="88" r="3.2"/><circle cx="126" cy="94" r="3.2"/><circle cx="132" cy="78" r="3.2"/><circle cx="140" cy="70" r="3.2"/>
+    <circle cx="146" cy="80" r="3.2"/><circle cx="154" cy="62" r="3.2"/><circle cx="162" cy="56" r="3.2"/><circle cx="96" cy="94" r="3.2"/>
+    <circle cx="124" cy="104" r="3.2"/><circle cx="80" cy="118" r="3.2"/><circle cx="138" cy="86" r="3.2"/><circle cx="64" cy="126" r="3.2"/>
+  </g>
+  <line x1="48" y1="146" x2="174" y2="46" stroke="#f2d28a" stroke-width="3" marker-end="url(#pf)"/>
+  <line x1="110" y1="96" x2="136" y2="128" stroke="#cfe9e6" stroke-width="2.5" marker-end="url(#pf2)"/>
+  <text x="168" y="40" fill="#f2d28a" font-size="13" font-weight="700">PC1</text>
+  <text x="138" y="142" fill="#cfe9e6" font-size="11" font-weight="600">PC2</text>
+  <!-- Boxplot mit Ausreißer -->
+  <g transform="translate(250 0)" stroke="#eaf6f4" stroke-width="2" fill="none">
+    <line x1="0" y1="140" x2="0" y2="118"/>
+    <line x1="-10" y1="140" x2="10" y2="140"/>
+    <rect x="-18" y="78" width="36" height="40" rx="3" fill="#eaf6f4" fill-opacity=".18"/>
+    <line x1="-18" y1="100" x2="18" y2="100" stroke="#f2d28a" stroke-width="3"/>
+    <line x1="0" y1="78" x2="0" y2="58"/>
+    <line x1="-10" y1="58" x2="10" y2="58"/>
+  </g>
+  <circle cx="250" cy="28" r="5" fill="#ff8a7a"/>
+  <text x="262" y="32" fill="#ffb3a8" font-size="11" font-weight="600">Ausreißer</text>
+</svg>

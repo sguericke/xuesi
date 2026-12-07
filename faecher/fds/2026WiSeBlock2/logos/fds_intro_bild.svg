@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" font-family="system-ui, sans-serif">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3c3489"/><stop offset="1" stop-color="#2f5fa8"/></linearGradient></defs>
+  <rect width="320" height="180" fill="url(#g)"/>
+  <!-- KI ⊃ ML -->
+  <circle cx="82" cy="92" r="62" fill="#eeedfe" fill-opacity=".14" stroke="#cecbf6"/>
+  <circle cx="98" cy="108" r="36" fill="#eeedfe" fill-opacity=".22" stroke="#cecbf6"/>
+  <text x="54" y="58" fill="#eeedfe" font-size="15" font-weight="600">AI</text>
+  <text x="85" y="113" fill="#fff" font-size="13" font-weight="600">ML</text>
+  <!-- CRISP-DM-Zyklus -->
+  <g transform="translate(236 90)">
+    <circle r="54" fill="none" stroke="#cecbf6" stroke-width="2" stroke-dasharray="6 5"/>
+    <g fill="#f2d28a">
+      <circle cx="0" cy="-54" r="7"/><circle cx="46.8" cy="-27" r="7"/><circle cx="46.8" cy="27" r="7"/>
+      <circle cx="0" cy="54" r="7"/><circle cx="-46.8" cy="27" r="7"/><circle cx="-46.8" cy="-27" r="7"/>
+    </g>
+    <circle r="20" fill="#eeedfe"/>
+    <text y="4" text-anchor="middle" font-size="9" font-weight="700" fill="#3c3489">CRISP</text>
+  </g>
+</svg>

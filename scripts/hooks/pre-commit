@@ -1,0 +1,8 @@
+#!/bin/sh
+# Verhindert Commits mit kaputten oder leeren Aufgaben und mit Klausurdateien.
+# Aktivieren (einmal pro Klon): git config core.hooksPath scripts/hooks
+python3 "$(git rev-parse --show-toplevel)/scripts/pruefe.py" || {
+  echo ""
+  echo "Commit abgebrochen: bitte die Fehler oben beheben."
+  exit 1
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 356 168" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">
+<rect width="356" height="168" fill="#fff"/>
+<line x1="178.0" y1="60" x2="78.0" y2="108" stroke="#8a93a3" stroke-width="1.5"/>
+<rect x="109.0" y="75.0" width="38" height="18" rx="4" fill="#fff"/><text x="128.0" y="88.0" text-anchor="middle" fill="#222">ja</text>
+<line x1="178.0" y1="60" x2="278.0" y2="108" stroke="#8a93a3" stroke-width="1.5"/>
+<rect x="209.0" y="75.0" width="38" height="18" rx="4" fill="#fff"/><text x="228.0" y="88.0" text-anchor="middle" fill="#222">nein</text>
+<rect x="8.0" y="108" width="140" height="31" rx="16" fill="#fdf3e7" stroke="#d9822b" stroke-width="1.5"/>
+<text x="78.0" y="128" text-anchor="middle" fill="#222">genehmigt</text>
+<rect x="208.0" y="108" width="140" height="31" rx="16" fill="#fdf3e7" stroke="#d9822b" stroke-width="1.5"/>
+<text x="278.0" y="128" text-anchor="middle" fill="#222">abgelehnt</text>
+<rect x="108.0" y="12" width="140" height="48" rx="8" fill="#eef3fb" stroke="#2f5fa8" stroke-width="1.5"/>
+<text x="178.0" y="32" text-anchor="middle" fill="#222">Unbefristeter</text>
+<text x="178.0" y="49" text-anchor="middle" fill="#222">Arbeitsvertrag?</text>
+</svg>

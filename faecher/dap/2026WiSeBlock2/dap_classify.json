@@ -1,0 +1,2052 @@
+{
+ "titel": "Klassifikation: Entscheidungsbäume, Random Forests und Gütemaße",
+ "vorlesung": "fds_classify.pdf",
+ "lernziele": [
+  {
+   "id": "LZ1",
+   "kurz": "Entscheidungsbäume",
+   "text": "Beschreiben, wie ein Entscheidungsbaum klassifiziert und wie er aufgebaut wird (Splits, Impurity)"
+  },
+  {
+   "id": "LZ2",
+   "kurz": "Besten Split bestimmen",
+   "text": "Maße wie Gini-Index und Entropie anwenden, um den besten Split zu bestimmen"
+  },
+  {
+   "id": "LZ3",
+   "kurz": "Random Forests",
+   "text": "Den Unterschied zwischen Entscheidungsbäumen und Random Forests beschreiben"
+  },
+  {
+   "id": "LZ4",
+   "kurz": "Datensätze und Overfitting",
+   "text": "Beschreiben, warum Daten in Training, Validation und Test Set aufgeteilt werden, was Overfitting und Data Leakage sind und warum Pruning nötig ist"
+  },
+  {
+   "id": "LZ5",
+   "kurz": "Gütemaße berechnen",
+   "text": "Gütemaße (Confusion Matrix, Accuracy, Precision, Recall, Specificity) auf ein Klassifikationsergebnis anwenden"
+  },
+  {
+   "id": "LZ6",
+   "kurz": "Gütemaße beurteilen",
+   "text": "Stärken und Schwächen der Gütemaße analysieren und für eine Problemstellung ein passendes Maß wählen"
+  }
+ ],
+ "aufgaben": [
+  {
+   "id": "dap-cls-01",
+   "lernziel": "LZ1",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen zur **Klassifikation** treffen zu?",
+   "optionen": [
+    "Objekte werden vorgegebenen Klassen zugeordnet",
+    "Man benötigt Daten mit bekannten Labels",
+    "Klassifikation ist ein Verfahren des Unsupervised Learning",
+    "Ein trainiertes Modell sagt die Klasse neuer Objekte vorher"
+   ],
+   "richtig": [
+    0,
+    1,
+    3
+   ],
+   "beispielloesung": "Richtig sind die erste, zweite und vierte Aussage.",
+   "erklaerung": "Weil bekannte Labels nötig sind, gehört Klassifikation zum Supervised Learning.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-cls-02",
+   "lernziel": "LZ1",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen zu **CART** (Classification and Regression Trees) treffen zu?",
+   "optionen": [
+    "CART erlaubt nur binäre Splits",
+    "CART kann ausschließlich kategoriale Merkmale verarbeiten",
+    "CART kann für Klassifikations- und Regressionsprobleme verwendet werden",
+    "CART teilt jeden Knoten in so viele Äste, wie das Merkmal Ausprägungen hat"
+   ],
+   "richtig": [
+    0,
+    2
+   ],
+   "beispielloesung": "Richtig sind: CART erlaubt nur binäre Splits und kann für Klassifikations- und Regressionsprobleme verwendet werden.",
+   "erklaerung": "Bei CART hat jeder innere Knoten genau zwei Kinder. Ein Merkmal mit drei Ausprägungen wird daher z. B. in „A“ gegen „B oder C“ geteilt. Metrische Merkmale werden über einen Schwellenwert geteilt.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-cls-03",
+   "lernziel": "LZ1",
+   "schwierigkeit": "leicht",
+   "punkte": 3,
+   "typ": "lueckentext",
+   "text": "Ein Entscheidungsbaum wird top-down aufgebaut: Zu Beginn sind alle Objekte einem einzigen {{1}} zugeordnet. Dann sucht man den besten {{2}} für einen noch nicht untersuchten Knoten, teilt die Objekte danach auf und wiederholt das rekursiv. Zum Schluss wird der Baum durch {{3}} beschnitten.",
+   "luecken": [
+    [
+     "Knoten",
+     "Wurzelknoten",
+     "Node"
+    ],
+    [
+     "Split",
+     "Splitt",
+     "Aufteilung"
+    ],
+    [
+     "Pruning",
+     "Prunen",
+     "Beschneiden"
+    ]
+   ],
+   "beispielloesung": "1: Knoten, 2: Split, 3: Pruning.",
+   "erklaerung": "Pruning verhindert, dass der Baum die Trainingsdaten zu genau nachbildet.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-cls-04",
+   "lernziel": "LZ1",
+   "schwierigkeit": "leicht",
+   "text": "Ein Fitnessstudio nutzt den abgebildeten Entscheidungsbaum, um Kündigungen vorherzusagen (Laufzeit = Vertragslaufzeit, Beschwerden im letzten Jahr).\n\nKlassifizieren Sie die Mitglieder.",
+   "teile": [
+    {
+     "typ": "multiple_choice",
+     "text": "Laufzeit 6 Monate, 4 Beschwerden",
+     "optionen": [
+      "kündigt",
+      "bleibt"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "kündigt.",
+     "erklaerung": "Laufzeit ≤ 12 → ja; mehr als 2 Beschwerden → ja → kündigt.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Laufzeit 24 Monate, 5 Beschwerden",
+     "optionen": [
+      "kündigt",
+      "bleibt"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "bleibt.",
+     "erklaerung": "Laufzeit ≤ 12 → nein → bleibt; die Beschwerden werden in diesem Ast nicht geprüft.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Laufzeit 12 Monate, 1 Beschwerde",
+     "optionen": [
+      "kündigt",
+      "bleibt"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "bleibt.",
+     "erklaerung": "12 ≤ 12 → ja; nicht mehr als 2 Beschwerden → bleibt.",
+     "punkte": 1,
+     "label": "c"
+    }
+   ],
+   "art": "anwenden",
+   "abbildung": {
+    "datei": "abbildungen/dap_cls_baum_fitness.svg",
+    "beschreibung": "Entscheidungsbaum. Wurzel: Vertragslaufzeit ≤ 12 Monate? Bei nein: Klasse bleibt. Bei ja: Mehr als 2 Beschwerden im letzten Jahr? Bei ja: Klasse kündigt, bei nein: Klasse bleibt."
+   }
+  },
+  {
+   "id": "dap-cls-05",
+   "lernziel": "LZ1",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen zu **Gini-Index** und **Entropie** bei zwei Klassen treffen zu?",
+   "optionen": [
+    "Ein Gini-Index von 0 bedeutet, dass alle Objekte im Knoten zur selben Klasse gehören",
+    "Der Gini-Index liegt bei zwei Klassen zwischen 0 und 0,5",
+    "Die Entropie liegt bei zwei Klassen zwischen 0 und 1",
+    "Ein guter Split soll die Heterogenität in den Kindknoten maximieren"
+   ],
+   "richtig": [
+    0,
+    1,
+    2
+   ],
+   "beispielloesung": "Richtig sind die ersten drei Aussagen.",
+   "erklaerung": "Ein guter Split minimiert die (gewichtete) Heterogenität in den Kindknoten.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-cls-06",
+   "lernziel": "LZ1",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "Warum sind Entscheidungsbäume in der Praxis so beliebt? Nennen Sie zwei Gründe.",
+   "beispielloesung": "1. Sie sind einfach zu verstehen, und die Ergebnisse lassen sich auch Fachfremden gut erklären: Jede Vorhersage ist eine Folge nachvollziehbarer Wenn-dann-Regeln.\n2. Sie werden von fast allen Machine-Learning-Bibliotheken unterstützt und eignen sich für Klassifikation und Regression.",
+   "erklaerung": "Die Erklärbarkeit ist ein wichtiger Vorteil gegenüber Verfahren wie Random Forests oder neuronalen Netzen.",
+   "bewertung": [
+    {
+     "kriterium": "Grund Verständlichkeit/Erklärbarkeit",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Weiterer passender Grund (Verbreitung, Klassifikation und Regression, einfache Anwendung)",
+     "punkte": 1
+    }
+   ],
+   "art": "wissen"
+  },
+  {
+   "id": "dap-cls-07",
+   "lernziel": "LZ1",
+   "schwierigkeit": "leicht",
+   "punkte": 1,
+   "typ": "multiple_choice",
+   "text": "Ein Blattknoten enthält 7 Trainingsobjekte der Klasse „Zahlung pünktlich“ und 2 der Klasse „Zahlung verspätet“. Welche Klasse sagt der Baum für neue Objekte in diesem Blatt vorher?",
+   "optionen": [
+    "Zahlung pünktlich",
+    "Zahlung verspätet",
+    "Keine, weil das Blatt nicht rein ist"
+   ],
+   "richtig": [
+    0
+   ],
+   "beispielloesung": "Zahlung pünktlich.",
+   "erklaerung": "Die Klasse eines Knotens ergibt sich per Mehrheitsentscheid (Majority Vote).",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-cls-09",
+   "lernziel": "LZ1",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "Beschreiben Sie, wie an einem Knoten eines Entscheidungsbaums der beste Split bestimmt wird.",
+   "beispielloesung": "Man prüft **alle Merkmale und alle möglichen Splitwerte**. Für jeden Kandidaten berechnet man die Heterogenität der entstehenden Kindknoten (Gini-Index oder Entropie) und gewichtet sie mit dem Anteil der Objekte, die in den jeweiligen Kindknoten fallen. Gewählt wird der Split mit der **kleinsten gewichteten Heterogenität**.",
+   "erklaerung": "So entstehen möglichst reine Kindknoten.",
+   "bewertung": [
+    {
+     "kriterium": "Alle Merkmale und Splitwerte werden geprüft",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Gewählt wird der Split mit der kleinsten gewichteten Heterogenität (Gini/Entropie)",
+     "punkte": 1
+    }
+   ],
+   "art": "wissen"
+  },
+  {
+   "id": "dap-cls-10",
+   "lernziel": "LZ1",
+   "schwierigkeit": "mittel",
+   "text": "Ein Knoten eines Entscheidungsbaums enthält 4 Objekte der Klasse „genehmigt“ und 1 Objekt der Klasse „abgelehnt“.",
+   "teile": [
+    {
+     "typ": "multiple_choice",
+     "text": "Welche Klasse hat der Knoten?",
+     "optionen": [
+      "genehmigt",
+      "abgelehnt"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "genehmigt.",
+     "erklaerung": "Mehrheitsentscheid: 4 gegen 1.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie den Gini-Index des Knotens.",
+     "antwort": 0.32,
+     "toleranz": 0.01,
+     "beispielloesung": "$G = 1 - \\left(\\frac{4}{5}\\right)^2 - \\left(\\frac{1}{5}\\right)^2 = 0{,}32$.",
+     "erklaerung": "$G(n) = 1 - \\sum p_k^2$.",
+     "punkte": 1,
+     "label": "b"
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-cls-69",
+   "lernziel": "LZ1",
+   "schwierigkeit": "leicht",
+   "art": "anwenden",
+   "text": "Ein IT-Helpdesk legt mit dem abgebildeten Entscheidungsbaum fest, wie schnell ein Ticket bearbeitet wird.\n\nWelche Klasse sagt der Baum jeweils vorher?",
+   "teile": [
+    {
+     "label": "a",
+     "typ": "multiple_choice",
+     "punkte": 1,
+     "text": "Der Drucker einer einzelnen Person ist defekt; es steht kein Kundentermin an.",
+     "optionen": [
+      "sofort",
+      "am selben Tag",
+      "innerhalb einer Woche"
+     ],
+     "richtig": [
+      2
+     ],
+     "beispielloesung": "innerhalb einer Woche.",
+     "erklaerung": "Wurzel: nein, zweiter Knoten: nein, also das Blatt „innerhalb einer Woche“."
+    },
+    {
+     "label": "b",
+     "typ": "multiple_choice",
+     "punkte": 1,
+     "text": "Der Server der Buchhaltung ist ausgefallen, das ganze Team kann nicht arbeiten; es steht kein Kundentermin an.",
+     "optionen": [
+      "sofort",
+      "am selben Tag",
+      "innerhalb einer Woche"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "sofort.",
+     "erklaerung": "Schon der Wurzelknoten führt in ein Blatt; das zweite Merkmal wird nicht mehr geprüft."
+    },
+    {
+     "label": "c",
+     "typ": "multiple_choice",
+     "punkte": 1,
+     "text": "Das Notebook einer Vertriebsperson startet nicht; die Kundenpräsentation ist morgen früh in 18 Stunden.",
+     "optionen": [
+      "sofort",
+      "am selben Tag",
+      "innerhalb einer Woche"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "am selben Tag.",
+     "erklaerung": "Wurzel: nein, zweiter Knoten: ja, also „am selben Tag“."
+    }
+   ],
+   "abbildung": {
+    "datei": "abbildungen/dap_cls_baum_helpdesk.svg",
+    "beschreibung": "Entscheidungsbaum. Wurzel: Ist ein ganzes Team arbeitsunfähig? Bei ja: Klasse sofort. Bei nein: Ist ein Kundentermin in den nächsten 24 Stunden betroffen? Bei ja: Klasse am selben Tag, bei nein: Klasse innerhalb einer Woche."
+   }
+  },
+  {
+   "id": "dap-cls-11",
+   "lernziel": "LZ2",
+   "schwierigkeit": "leicht",
+   "punkte": 1,
+   "typ": "zahl",
+   "text": "Ein Knoten enthält 3 Objekte der Klasse A und 1 Objekt der Klasse B. Berechnen Sie den Gini-Index.",
+   "antwort": 0.375,
+   "toleranz": 0.01,
+   "beispielloesung": "$G = 1 - \\left(\\frac{3}{4}\\right)^2 - \\left(\\frac{1}{4}\\right)^2 = 0{,}375$.",
+   "erklaerung": "Die Anteile sind $p_A = 0{,}75$ und $p_B = 0{,}25$.",
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-cls-12",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "zahl",
+   "text": "Ein Knoten enthält 3 Objekte der Klasse A und 1 Objekt der Klasse B. Berechnen Sie die Entropie.",
+   "antwort": 0.8113,
+   "toleranz": 0.01,
+   "beispielloesung": "$E = -(0{,}75 \\log_2 0{,}75 + 0{,}25 \\log_2 0{,}25) = -(0{,}75 \\cdot (-0{,}415) + 0{,}25 \\cdot (-2)) \\approx 0{,}811$.",
+   "erklaerung": "$\\log_2 0{,}25 = -2$, $\\log_2 0{,}75 \\approx -0{,}415$.",
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-cls-13",
+   "lernziel": "LZ2",
+   "schwierigkeit": "schwer",
+   "text": "Ein Onlineshop möchte vorhersagen, ob Kunden erneut kaufen (Spalte Wiederkauf):\n\n| Kunde | Newsletter | Bestellwert (€) | Wiederkauf |\n|---|---|---|---|\n| 1 | ja | 120 | ja |\n| 2 | ja | 80 | ja |\n| 3 | nein | 30 | nein |\n| 4 | ja | 40 | nein |\n| 5 | nein | 150 | ja |\n| 6 | nein | 20 | nein |\n| 7 | ja | 90 | ja |\n| 8 | nein | 60 | nein |\n\nBerechnen Sie nach der CART-Methode Gini-Indizes für den ersten Split.",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Gini-Index des Kindknotens **Newsletter = ja**",
+     "antwort": 0.375,
+     "toleranz": 0.01,
+     "beispielloesung": "Newsletter = ja: Kunden 1, 2, 4, 7 → 3 × ja, 1 × nein. $G = 1 - \\left(\\frac{3}{4}\\right)^2 - \\left(\\frac{1}{4}\\right)^2 = 0{,}375$.",
+     "erklaerung": "Erst die Objekte je Kindknoten und Klasse zählen.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Gini-Index des Kindknotens **Newsletter = nein**",
+     "antwort": 0.375,
+     "toleranz": 0.01,
+     "beispielloesung": "Kunden 3, 5, 6, 8 → 1 × ja, 3 × nein. $G = 1 - \\left(\\frac{1}{4}\\right)^2 - \\left(\\frac{3}{4}\\right)^2 = 0{,}375$.",
+     "erklaerung": "Symmetrische Verteilung, daher derselbe Wert.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "zahl",
+     "text": "Gewichteter Gini-Index des Splits nach **Newsletter**",
+     "antwort": 0.375,
+     "toleranz": 0.01,
+     "beispielloesung": "$G(S) = \\frac{4}{8} \\cdot 0{,}375 + \\frac{4}{8} \\cdot 0{,}375 = 0{,}375$.",
+     "erklaerung": "Gewichtet wird mit dem Anteil der Objekte je Kindknoten.",
+     "punkte": 1,
+     "label": "c"
+    },
+    {
+     "typ": "zahl",
+     "text": "Splitten Sie nun nach **Bestellwert** mit dem Mittelwert des Merkmals als Schwellenwert ($\\le$ und $>$). Berechnen Sie den gewichteten Gini-Index.",
+     "antwort": 0.0,
+     "toleranz": 0.01,
+     "beispielloesung": "Mittelwert $= \\frac{120 + 80 + 30 + 40 + 150 + 20 + 90 + 60}{8} = 73{,}75$. $\\le 73{,}75$: Kunden 3, 4, 6, 8 → 0 × ja, 4 × nein, $G = 0$. $> 73{,}75$: Kunden 1, 2, 5, 7 → 4 × ja, $G = 0$. Gewichtet: $0$.",
+     "erklaerung": "Beide Kindknoten sind rein.",
+     "punkte": 2,
+     "label": "d"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Welcher Split ist besser?",
+     "optionen": [
+      "Newsletter",
+      "Bestellwert",
+      "Beide gleich gut"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "Der Split nach Bestellwert ($G = 0$ gegenüber $0{,}375$).",
+     "erklaerung": "Gewählt wird der Split mit der kleinsten gewichteten Heterogenität.",
+     "punkte": 1,
+     "label": "e"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-cls-15",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "text": "Eine Werkstattkette prüft zwei mögliche erste Splits für die Vorhersage „Reparatur nötig ja/nein“ an 30 Fahrzeugen (siehe Abbildung). Die Entropien $E$ der Kindknoten sind bereits berechnet.",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Gewichtete Entropie des Splits nach Fahrzeugalter",
+     "antwort": 0.44,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{12}{30} \\cdot 0{,}65 + \\frac{18}{30} \\cdot 0{,}30 = 0{,}26 + 0{,}18 = 0{,}44$.",
+     "erklaerung": "Gewicht = Anteil der Objekte im Kindknoten.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Gewichtete Entropie des Splits nach Kilometerstand",
+     "antwort": 0.4,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{24}{30} \\cdot 0{,}50 + \\frac{6}{30} \\cdot 0 = 0{,}4$.",
+     "erklaerung": "Ein reiner Kindknoten trägt 0 bei.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Welcher Split wird gewählt?",
+     "optionen": [
+      "Fahrzeugalter",
+      "Kilometerstand"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "Kilometerstand (0,40 < 0,44).",
+     "erklaerung": "Gewählt wird der Split mit der kleineren gewichteten Entropie, weil seine Kindknoten insgesamt reiner sind.",
+     "punkte": 1,
+     "label": "c"
+    }
+   ],
+   "art": "rechnen",
+   "abbildung": {
+    "datei": "abbildungen/dap_cls_baum_werkstatt.svg",
+    "beschreibung": "Zwei alternative erste Splits für 30 Fahrzeuge. Split Fahrzeugalter: linker Kindknoten 12 Fahrzeuge mit Entropie 0,65, rechter 18 Fahrzeuge mit Entropie 0,30. Split Kilometerstand: linker Kindknoten 24 Fahrzeuge mit Entropie 0,50, rechter 6 Fahrzeuge mit Entropie 0,00."
+   }
+  },
+  {
+   "id": "dap-cls-16",
+   "lernziel": "LZ2",
+   "schwierigkeit": "leicht",
+   "punkte": 1,
+   "typ": "zahl",
+   "text": "Ein Split erzeugt zwei Kindknoten: einen mit 5 Objekten und Gini-Index $0{,}32$ und einen mit 3 Objekten und Gini-Index $0{,}5$. Berechnen Sie den gewichteten Gini-Index des Splits.",
+   "antwort": 0.3875,
+   "toleranz": 0.01,
+   "beispielloesung": "$\\frac{5}{8} \\cdot 0{,}32 + \\frac{3}{8} \\cdot 0{,}5 = 0{,}2 + 0{,}1875 = 0{,}3875$.",
+   "erklaerung": "$G(S, n) = \\sum w_{n'} G(n')$.",
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-cls-17",
+   "lernziel": "LZ2",
+   "schwierigkeit": "leicht",
+   "text": "Berechnen Sie die Entropie der folgenden Knoten (zwei Klassen).",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Knoten mit 6 Objekten der Klasse A und 6 der Klasse B",
+     "antwort": 1,
+     "toleranz": 0.01,
+     "beispielloesung": "$-(0{,}5 \\log_2 0{,}5 + 0{,}5 \\log_2 0{,}5) = 1$.",
+     "erklaerung": "Gleichverteilung: maximale Unsicherheit.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Knoten mit 5 Objekten der Klasse A und 0 der Klasse B",
+     "antwort": 0,
+     "toleranz": 0.01,
+     "beispielloesung": "Nur eine Klasse: $E = -(1 \\cdot \\log_2 1) = 0$.",
+     "erklaerung": "Reiner Knoten: keine Unsicherheit.",
+     "punkte": 1,
+     "label": "b"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-cls-18",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "text": "Nach dem ersten Split eines Baums (Merkmal *Festanstellung*) enthält der Kindknoten **Festanstellung = ja** fünf Kunden. Sie sollen nun nach *Altersgruppe* weiter geteilt werden:\n\n| Kunde | Altersgruppe | Klasse |\n|---|---|---|\n| 1 | jung | A |\n| 2 | jung | A |\n| 3 | alt | A |\n| 4 | alt | B |\n| 5 | jung | A |",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Gini-Index des Knotens **Festanstellung = ja** vor dem Split",
+     "antwort": 0.32,
+     "toleranz": 0.01,
+     "beispielloesung": "4 × A, 1 × B: $G = 1 - \\left(\\frac{4}{5}\\right)^2 - \\left(\\frac{1}{5}\\right)^2 = 0{,}32$.",
+     "erklaerung": "Ausgangspunkt für den Vergleich.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Gewichteter Gini-Index nach dem Split nach Altersgruppe",
+     "antwort": 0.2,
+     "toleranz": 0.01,
+     "beispielloesung": "jung: 3 × A → $G = 0$. alt: 1 × A, 1 × B → $G = 0{,}5$. Gewichtet: $\\frac{3}{5} \\cdot 0 + \\frac{2}{5} \\cdot 0{,}5 = 0{,}2$.",
+     "erklaerung": "Der zweite Split senkt die Heterogenität von 0,32 auf 0,2.",
+     "punkte": 2,
+     "label": "b"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-cls-19",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "punkte": 1,
+   "typ": "multiple_choice",
+   "text": "Betrachten Sie den abgebildeten Split nach dem Merkmal *Altersgruppe*. Was folgt daraus?",
+   "optionen": [
+    "Der Split verringert die Heterogenität nicht",
+    "Der Split ist optimal, weil beide Kindknoten gleich verteilt sind",
+    "Der gewichtete Gini-Index sinkt auf 0",
+    "Beide Kindknoten sind rein"
+   ],
+   "richtig": [
+    0
+   ],
+   "beispielloesung": "Der Split verringert die Heterogenität nicht: beide Kindknoten haben dieselbe Verteilung wie der Elternknoten.",
+   "erklaerung": "Gini bleibt bei 0,5, Entropie bei 1. Ein solcher Split hilft nicht bei der Klassifikation.",
+   "art": "anwenden",
+   "abbildung": {
+    "datei": "abbildungen/dap_cls_baum_alter.svg",
+    "beschreibung": "Split nach Altersgruppe: Elternknoten 5 ja und 5 nein, Kindknoten 3 ja und 3 nein sowie 2 ja und 2 nein."
+   }
+  },
+  {
+   "id": "dap-cls-20",
+   "lernziel": "LZ2",
+   "schwierigkeit": "schwer",
+   "text": "Eine Bausparkasse betrachtet das metrische Merkmal Jahreseinkommen (in Tsd. €) von fünf Kunden und die Klasse „Vertrag abgeschlossen“:\n\n| Einkommen | 22 | 35 | 41 | 58 | 64 |\n|---|---|---|---|---|---|\n| Abschluss | nein | nein | ja | ja | ja |\n\nSplitten Sie mit dem **Mittelwert des Einkommens** als Schwellenwert ($\\le$ und $>$).",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Wie lautet der Schwellenwert?",
+     "antwort": 44.0,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{22 + 35 + 41 + 58 + 64}{5} = 44$.",
+     "erklaerung": "Bei metrischen Merkmalen braucht man einen Schwellenwert, um zwei Kindknoten zu bilden.",
+     "punkte": 1,
+     "einheit": "Tsd. €",
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die gewichtete Entropie des Splits.",
+     "antwort": 0.551,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\le 44$: 22, 35, 41 → 1 × ja, 2 × nein, $E = -(\\frac{1}{3} \\log_2 \\frac{1}{3} + \\frac{2}{3} \\log_2 \\frac{2}{3}) \\approx 0{,}918$. $> 44$: 58, 64 → 2 × ja, $E = 0$. Gewichtet: $\\frac{3}{5} \\cdot 0{,}918 \\approx 0{,}551$.",
+     "erklaerung": "$\\log_2 \\frac{1}{3} \\approx -1{,}585$, $\\log_2 \\frac{2}{3} \\approx -0{,}585$.",
+     "punkte": 2,
+     "label": "b"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-cls-21",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "text": "Eine Kfz-Versicherung vergleicht zwei Splits für 20 Verträge (siehe Abbildung). In den Knoten steht jeweils [Anzahl „Schaden“, Anzahl „kein Schaden“].",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Gewichteter Gini-Index für Wohnort",
+     "antwort": 0.4,
+     "toleranz": 0.01,
+     "beispielloesung": "$G_1 = 1 - \\left(\\frac{6}{10}\\right)^2 - \\left(\\frac{4}{10}\\right)^2 = 0{,}48$, $G_2 = 1 - \\left(\\frac{2}{10}\\right)^2 - \\left(\\frac{8}{10}\\right)^2 = 0{,}32$. Gewichtet: $0{,}5 \\cdot 0{,}48 + 0{,}5 \\cdot 0{,}32 = 0{,}4$.",
+     "erklaerung": "Beide Kindknoten haben je 10 Verträge.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Gewichteter Gini-Index für Fahrpraxis",
+     "antwort": 0.1792,
+     "toleranz": 0.01,
+     "beispielloesung": "$G_1 = 1 - \\left(\\frac{7}{8}\\right)^2 - \\left(\\frac{1}{8}\\right)^2 = 0{,}219$, $G_2 = 1 - \\left(\\frac{1}{12}\\right)^2 - \\left(\\frac{11}{12}\\right)^2 = 0{,}153$. Gewichtet: $\\frac{8}{20} \\cdot 0{,}219 + \\frac{12}{20} \\cdot 0{,}153 \\approx 0{,}179$.",
+     "erklaerung": "Die Kindknoten sind unterschiedlich groß.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Welcher Split ist besser?",
+     "optionen": [
+      "Wohnort",
+      "Fahrpraxis"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "Fahrpraxis, weil der gewichtete Gini-Index kleiner ist.",
+     "erklaerung": "Die Kindknoten nach Fahrpraxis sind deutlich reiner.",
+     "punkte": 1,
+     "label": "c"
+    }
+   ],
+   "art": "rechnen",
+   "abbildung": {
+    "datei": "abbildungen/dap_cls_baum_kfz.svg",
+    "beschreibung": "Zwei alternative Splits für 20 Verträge, Angaben jeweils [Schaden, kein Schaden], Elternknoten [8, 12]. Split Wohnort: Kindknoten [6, 4] und [2, 8]. Split Fahrpraxis: Kindknoten [7, 1] und [1, 11]."
+   }
+  },
+  {
+   "id": "dap-cls-22",
+   "lernziel": "LZ2",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "lueckentext",
+   "text": "Der Gini-Index eines Knotens berechnet sich als $G(n) = 1 - \\sum p_k^2$. Für einen Split werden die Gini-Indizes der Kindknoten mit dem {{1}} der Objekte gewichtet, die in den Knoten fallen. Gewählt wird der Split mit der {{2}} gewichteten Heterogenität.",
+   "luecken": [
+    [
+     "Anteil",
+     "Anteilen",
+     "relativen Anteil"
+    ],
+    [
+     "kleinsten",
+     "geringsten",
+     "niedrigsten",
+     "minimalen",
+     "kleinste"
+    ]
+   ],
+   "beispielloesung": "1: Anteil, 2: kleinsten.",
+   "erklaerung": "Je kleiner die gewichtete Heterogenität, desto reiner sind die Kindknoten.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-cls-23",
+   "lernziel": "LZ2",
+   "schwierigkeit": "schwer",
+   "text": "Eine Bank sagt vorher, ob Kunden ein Zusatzprodukt abschließen. Das Merkmal *Kontaktkanal* hat drei Ausprägungen (Anzahl Abschluss ja / nein):\n\n| Kanal | ja | nein |\n|---|---|---|\n| Filiale | 4 | 1 |\n| Online | 1 | 3 |\n| Telefon | 2 | 2 |\n\nCART erlaubt nur binäre Splits; es gibt daher drei Möglichkeiten, eine Ausprägung von den beiden anderen zu trennen.",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Gewichteter Gini-Index für den Split **Filiale** gegen **Online oder Telefon**",
+     "antwort": 0.4115,
+     "toleranz": 0.01,
+     "beispielloesung": "Filiale $[4, 1]$: $G = 0{,}32$. Online/Telefon $[3, 5]$: $G = 1 - \\left(\\frac{3}{8}\\right)^2 - \\left(\\frac{5}{8}\\right)^2 = 0{,}469$. Gewichtet: $\\frac{5}{13} \\cdot 0{,}32 + \\frac{8}{13} \\cdot 0{,}469 \\approx 0{,}412$.",
+     "erklaerung": "Die beiden zusammengefassten Ausprägungen werden zu einem Kindknoten addiert.",
+     "punkte": 2,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Gewichteter Gini-Index für den Split **Online** gegen **Filiale oder Telefon**",
+     "antwort": 0.4231,
+     "toleranz": 0.01,
+     "beispielloesung": "Online $[1, 3]$: $G = 0{,}375$. Filiale/Telefon $[6, 3]$: $G = 0{,}444$. Gewichtet: $\\frac{4}{13} \\cdot 0{,}375 + \\frac{9}{13} \\cdot 0{,}444 \\approx 0{,}423$.",
+     "erklaerung": "Gleiches Vorgehen für die zweite Variante.",
+     "punkte": 2,
+     "label": "b"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Der dritte Split (Telefon gegen Rest) hat einen gewichteten Gini-Index von etwa 0,496. Welcher Split wird gewählt?",
+     "optionen": [
+      "Filiale gegen Online/Telefon",
+      "Online gegen Filiale/Telefon",
+      "Telefon gegen Filiale/Online"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "Filiale gegen Online/Telefon (kleinster gewichteter Gini-Index).",
+     "erklaerung": "Bei CART werden für ein kategoriales Merkmal alle binären Aufteilungen verglichen.",
+     "punkte": 1,
+     "label": "c"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-cls-24",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "zahl",
+   "text": "Berechnen Sie die gewichtete Entropie des abgebildeten Splits.",
+   "antwort": 0.8113,
+   "toleranz": 0.01,
+   "beispielloesung": "Beide Kindknoten: $E = -(0{,}75 \\log_2 0{,}75 + 0{,}25 \\log_2 0{,}25) \\approx 0{,}811$. Gewichtet: $0{,}5 \\cdot 0{,}811 + 0{,}5 \\cdot 0{,}811 \\approx 0{,}811$.",
+   "erklaerung": "Gleiche Anteile ergeben dieselbe Entropie, unabhängig davon, welche Klasse überwiegt.",
+   "art": "rechnen",
+   "abbildung": {
+    "datei": "abbildungen/dap_cls_baum_16.svg",
+    "beschreibung": "Split von 16 Objekten: linker Kindknoten 6 A und 2 B, rechter Kindknoten 2 A und 6 B."
+   }
+  },
+  {
+   "id": "dap-cls-25",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "text": "Ein Energieversorger prüft, ob die Zahl der Jahre als Kunde (Merkmal Kundendauer) vorhersagt, ob ein Ökostromtarif gebucht wird:\n\n| Kundendauer (Jahre) | 2 | 5 | 6 | 9 | 11 | 15 |\n|---|---|---|---|---|---|---|\n| Ökostrom | nein | nein | ja | nein | ja | ja |\n\nSplitten Sie mit dem **Mittelwert** als Schwellenwert ($\\le$ und $>$).",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Schwellenwert",
+     "antwort": 8.0,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{2 + 5 + 6 + 9 + 11 + 15}{6} = 8$.",
+     "erklaerung": "Mittelwert des Merkmals.",
+     "punkte": 1,
+     "einheit": "Jahre",
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Gewichteter Gini-Index des Splits",
+     "antwort": 0.4444,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\le 8$: 2, 5, 6 → 1 × ja, 2 × nein, $G = 0{,}444$. $> 8$: 9, 11, 15 → 2 × ja, 1 × nein, $G = 0{,}444$. Gewichtet: $0{,}444$.",
+     "erklaerung": "Beide Kindknoten haben drei Objekte und sind gleich unrein.",
+     "punkte": 2,
+     "label": "b"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-cls-26",
+   "lernziel": "LZ3",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen zu **Random Forests** treffen zu?",
+   "optionen": [
+    "Ein Random Forest ist eine Sammlung von Entscheidungsbäumen",
+    "Er ist ein Bagging-Ensemble",
+    "Die Klassifikation erfolgt per Mehrheitsentscheid der Bäume",
+    "Er besteht aus einem einzigen, besonders tiefen Baum"
+   ],
+   "richtig": [
+    0,
+    1,
+    2
+   ],
+   "beispielloesung": "Richtig sind die ersten drei Aussagen.",
+   "erklaerung": "Bei Regression wird statt des Mehrheitsentscheids der Durchschnitt der Bäume gebildet.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-cls-27",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "text": "Ordnen Sie die Beschreibungen den Ensemble-Ansätzen zu.",
+   "teile": [
+    {
+     "typ": "multiple_choice",
+     "text": "Mehrere Modelle werden **parallel** trainiert, jedes auf einer Stichprobe der Daten.",
+     "optionen": [
+      "Bagging",
+      "Boosting"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "Bagging.",
+     "erklaerung": "Random Forests nutzen Bagging.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Mehrere Modelle werden **nacheinander** trainiert, jedes lernt aus den Fehlern des vorherigen.",
+     "optionen": [
+      "Bagging",
+      "Boosting"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "Boosting.",
+     "erklaerung": "Die Modelle bauen aufeinander auf.",
+     "punkte": 1,
+     "label": "b"
+    }
+   ],
+   "art": "wissen"
+  },
+  {
+   "id": "dap-cls-28",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "punkte": 3,
+   "typ": "freitext",
+   "text": "Welche Probleme einzelner Entscheidungsbäume sollen Random Forests beheben? Nennen Sie drei.",
+   "beispielloesung": "1. Einzelne Bäume neigen zu **Overfitting**.\n2. Es wird nur **ein einzelner Baum** konstruiert; das Ergebnis hängt stark von genau diesen Daten ab.\n3. Bäume werden **greedy** aufgebaut: Jeder Split ist nur lokal der beste, die Gesamtstruktur ist nicht unbedingt optimal.",
+   "erklaerung": "Durch viele Bäume auf unterschiedlichen Stichproben und den Mehrheitsentscheid gleichen sich Fehler einzelner Bäume aus.",
+   "bewertung": [
+    {
+     "kriterium": "Overfitting",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Nur ein einzelner Baum",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Greedy-Konstruktion",
+     "punkte": 1
+    }
+   ],
+   "art": "wissen"
+  },
+  {
+   "id": "dap-cls-29",
+   "lernziel": "LZ3",
+   "schwierigkeit": "leicht",
+   "text": "Ein Random Forest besteht aus mehreren Bäumen.",
+   "teile": [
+    {
+     "typ": "multiple_choice",
+     "text": "Für einen Kreditantrag stimmen 4 von 7 Bäumen für „genehmigen“ und 3 für „ablehnen“. Was ist das Ergebnis?",
+     "optionen": [
+      "genehmigen",
+      "ablehnen",
+      "unentschieden"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "genehmigen (Mehrheit 4 : 3).",
+     "erklaerung": "Klassifikation per Mehrheitsentscheid.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Ein Random Forest zur Regression mit 5 Bäumen sagt für eine Wohnung Mieten von 210, 190, 205, 220 und 200 € voraus. Welche Miete wird ausgegeben?",
+     "antwort": 205,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{210 + 190 + 205 + 220 + 200}{5} = 205$ €.",
+     "erklaerung": "Bei Regression wird der Durchschnitt gebildet.",
+     "punkte": 1,
+     "einheit": "€",
+     "label": "b"
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-cls-30",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Was spricht in der Praxis **eher für einen einzelnen Entscheidungsbaum** als für einen Random Forest?",
+   "optionen": [
+    "Die Entscheidung muss Kunden Schritt für Schritt erklärt werden können",
+    "Es soll möglichst wenig Overfitting auftreten",
+    "Das Modell soll mit sehr wenig Rechenaufwand trainiert und angewandt werden",
+    "Die Vorhersagegenauigkeit soll maximal sein"
+   ],
+   "richtig": [
+    0,
+    2
+   ],
+   "beispielloesung": "Für einen einzelnen Baum sprechen Erklärbarkeit und geringer Rechenaufwand.",
+   "erklaerung": "Ein Random Forest besteht aus vielen Bäumen; eine einzelne Regelkette lässt sich nicht mehr angeben. Gegen Overfitting und für Genauigkeit ist meist der Random Forest im Vorteil.",
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-cls-31",
+   "lernziel": "LZ3",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "lueckentext",
+   "text": "Beim {{1}} werden mehrere Modelle parallel auf Stichproben der Daten trainiert. Ein Random Forest kombiniert die Ergebnisse seiner Bäume bei Klassifikation per {{2}}.",
+   "luecken": [
+    [
+     "Bagging"
+    ],
+    [
+     "Mehrheitsentscheid",
+     "Majority Vote",
+     "Mehrheitsabstimmung",
+     "Mehrheit"
+    ]
+   ],
+   "beispielloesung": "1: Bagging, 2: Mehrheitsentscheid.",
+   "erklaerung": "Beim Boosting werden die Modelle dagegen nacheinander trainiert.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-cls-32",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen über die Bäume eines Random Forests treffen zu?",
+   "optionen": [
+    "Jeder Baum lernt aus einer anderen Stichprobe der Trainingsdaten",
+    "Die Bäume können unterschiedliche Merkmale für ihre Splits verwenden",
+    "Alle Bäume sind identisch",
+    "Ein einzelner Baum kann für sich allein falsch liegen, ohne dass der Forest falsch liegt"
+   ],
+   "richtig": [
+    0,
+    1,
+    3
+   ],
+   "beispielloesung": "Richtig sind die erste, zweite und vierte Aussage.",
+   "erklaerung": "Gerade die Unterschiede zwischen den Bäumen machen das Ensemble robust.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-cls-33",
+   "lernziel": "LZ3",
+   "schwierigkeit": "schwer",
+   "punkte": 3,
+   "typ": "freitext",
+   "text": "Eine Krankenkasse testet zwei Modelle zur Vorhersage, ob ein Antrag auf Reha genehmigt werden sollte: einen einzelnen Entscheidungsbaum (Accuracy 84 %) und einen Random Forest (Accuracy 88 %). Die Aufsicht verlangt, dass jede Ablehnung gegenüber Versicherten begründet werden kann. Welches Modell empfehlen Sie? Wägen Sie ab.",
+   "beispielloesung": "Abwägung: Der Random Forest ist genauer, aber seine Entscheidung ergibt sich aus dem Mehrheitsentscheid vieler Bäume und lässt sich kaum als nachvollziehbare Regelkette begründen. Der einzelne Baum ist etwas ungenauer, liefert aber für jede Ablehnung eine klare Begründung („weil Merkmal X ≤ … und Y = …“). Da Begründbarkeit verlangt ist und Fehlentscheidungen Menschen direkt betreffen, spricht viel für den **einzelnen Baum** oder dafür, den Random Forest nur als Unterstützung mit menschlicher Prüfung einzusetzen.",
+   "erklaerung": "Bei Entscheidungen über Menschen sind Erklärbarkeit und Nachvollziehbarkeit oft wichtiger als wenige Prozentpunkte Genauigkeit.",
+   "bewertung": [
+    {
+     "kriterium": "Benennt den Genauigkeitsvorteil des Random Forests",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Benennt den Erklärbarkeitsvorteil des einzelnen Baums",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Begründete Empfehlung mit Bezug zur Anforderung",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-cls-34",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "punkte": 1,
+   "typ": "multiple_choice",
+   "text": "Was bedeutet es, dass Entscheidungsbäume **greedy** aufgebaut werden?",
+   "optionen": [
+    "An jedem Knoten wird der lokal beste Split gewählt, ohne spätere Splits zu berücksichtigen",
+    "Der Baum wird so lange erweitert, bis der Speicher voll ist",
+    "Es werden immer alle möglichen Bäume durchprobiert",
+    "Der Baum wird von den Blättern zur Wurzel aufgebaut"
+   ],
+   "richtig": [
+    0
+   ],
+   "beispielloesung": "An jedem Knoten wird der lokal beste Split gewählt.",
+   "erklaerung": "Deshalb ist der entstehende Baum nicht unbedingt der insgesamt beste.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-cls-35",
+   "lernziel": "LZ3",
+   "schwierigkeit": "leicht",
+   "text": "Ein Random Forest mit fünf Bäumen bewertet drei Anträge (ja = genehmigen):\n\n| | Baum 1 | Baum 2 | Baum 3 | Baum 4 | Baum 5 |\n|---|---|---|---|---|---|\n| Antrag 1 | ja | ja | nein | ja | nein |\n| Antrag 2 | nein | nein | ja | nein | nein |\n| Antrag 3 | ja | nein | ja | nein | ja |",
+   "teile": [
+    {
+     "typ": "multiple_choice",
+     "text": "Ergebnis für Antrag 1",
+     "optionen": [
+      "ja",
+      "nein"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "ja (3 : 2).",
+     "erklaerung": "Mehrheitsentscheid der fünf Bäume.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Ergebnis für Antrag 2",
+     "optionen": [
+      "ja",
+      "nein"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "nein (1 : 4).",
+     "erklaerung": "Mehrheitsentscheid der fünf Bäume.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Ergebnis für Antrag 3",
+     "optionen": [
+      "ja",
+      "nein"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "ja (3 : 2).",
+     "erklaerung": "Mehrheitsentscheid der fünf Bäume.",
+     "punkte": 1,
+     "label": "c"
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-cls-36",
+   "lernziel": "LZ4",
+   "schwierigkeit": "leicht",
+   "text": "Ordnen Sie den Zweck dem passenden Datensatz zu.",
+   "teile": [
+    {
+     "typ": "multiple_choice",
+     "text": "Die Parameter des Modells (z. B. die Splits eines Baums) werden angepasst.",
+     "optionen": [
+      "Training Set",
+      "Validation Set",
+      "Test Set"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "Training Set.",
+     "erklaerung": "Daraus lernt das Modell.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Hyperparameter wie die Tiefe des Baums werden eingestellt.",
+     "optionen": [
+      "Training Set",
+      "Validation Set",
+      "Test Set"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "Validation Set.",
+     "erklaerung": "Unabhängig von den Trainingsdaten, aber gleich verteilt.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Die Vorhersagegüte des fertigen Modells auf ungesehenen Daten wird bewertet.",
+     "optionen": [
+      "Training Set",
+      "Validation Set",
+      "Test Set"
+     ],
+     "richtig": [
+      2
+     ],
+     "beispielloesung": "Test Set.",
+     "erklaerung": "Nur für die abschließende Bewertung der Generalisierung.",
+     "punkte": 1,
+     "label": "c"
+    }
+   ],
+   "art": "wissen"
+  },
+  {
+   "id": "dap-cls-37",
+   "lernziel": "LZ4",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen zum **Test Set** treffen zu?",
+   "optionen": [
+    "Es wird nur zur Bewertung der Generalisierung verwendet",
+    "Es sollte dieselbe Verteilung haben wie Training und Validation Set",
+    "Man wählt damit die beste Baumtiefe aus",
+    "Wird es zur Modellauswahl benutzt, ist die gemessene Güte zu optimistisch"
+   ],
+   "richtig": [
+    0,
+    1,
+    3
+   ],
+   "beispielloesung": "Richtig sind die erste, zweite und vierte Aussage.",
+   "erklaerung": "Für die Modellauswahl ist das Validation Set da.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-cls-38",
+   "lernziel": "LZ4",
+   "schwierigkeit": "schwer",
+   "punkte": 4,
+   "typ": "freitext",
+   "text": "Eine Analystin baut ein Modell, das Zahlungsausfälle bei Ratenkäufen vorhersagt. Sie geht so vor:\n\n1. Sie normalisiert alle Merkmale mit Mittelwert und Standardabweichung des **gesamten** Datensatzes.\n2. Dann teilt sie zufällig in 80 % Training und 20 % Test.\n3. Sie trainiert Bäume mit 15 verschiedenen Tiefen und wählt die Tiefe, die auf dem **Test Set** am besten abschneidet.\n4. Diese Test-Accuracy berichtet sie als erwartete Güte im Betrieb.\n\nNennen Sie zwei Probleme und beschreiben Sie ein korrektes Vorgehen.",
+   "beispielloesung": "**Probleme**\n- Schritt 1: Die Normalisierung nutzt Informationen aus den späteren Testdaten (Data Leakage).\n- Schritt 3/4: Die Baumtiefe wird auf dem Test Set ausgewählt. Das Test Set beeinflusst damit die Modellwahl, und die berichtete Güte ist zu optimistisch.\n\n**Korrekt**: Erst in Training, Validation und Test aufteilen. Normalisierungsparameter nur auf dem Training Set bestimmen und auf die anderen Sets anwenden. Die Tiefe mit dem Validation Set wählen. Das Test Set erst ganz am Ende einmal verwenden und diesen Wert berichten.",
+   "erklaerung": "Jede Entscheidung, die das Test Set beeinflusst, macht seine Bewertung wertlos.",
+   "bewertung": [
+    {
+     "kriterium": "Problem Normalisierung auf allen Daten (Data Leakage)",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Problem Modellauswahl auf dem Test Set",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Korrektes Vorgehen: Split zuerst, Normalisierung nur aus Training",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Korrektes Vorgehen: Validation Set zur Auswahl, Test Set nur am Ende",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-cls-39",
+   "lernziel": "LZ4",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Vorgehensweisen führen zu **Data Leakage**?",
+   "optionen": [
+    "Feature Selection oder Dimensionsreduktion auf dem gesamten Datensatz vor dem Split",
+    "Mehrere Besuche desselben Patienten landen teils im Training Set, teils im Test Set",
+    "Die Güte wird auf dem Validation Set berichtet, mit dem auch der Trainingsabbruch gesteuert wurde",
+    "Normalisierungsparameter werden nur auf dem Training Set bestimmt"
+   ],
+   "richtig": [
+    0,
+    1,
+    2
+   ],
+   "beispielloesung": "Data Leakage entsteht bei den ersten drei Vorgehensweisen.",
+   "erklaerung": "Die vierte ist das korrekte Vorgehen.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-cls-40",
+   "lernziel": "LZ4",
+   "schwierigkeit": "mittel",
+   "text": "Für Entscheidungsbäume unterschiedlicher Tiefe wurden die Fehlerraten auf Training und Validation Set gemessen (siehe Abbildung).",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Welche Baumtiefe würden Sie wählen?",
+     "antwort": 5,
+     "toleranz": 0,
+     "beispielloesung": "Tiefe 5: Dort ist der Validierungsfehler mit 16 % am kleinsten.",
+     "erklaerung": "Ausgewählt wird nach dem Validation Set, nicht nach dem Training Set.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Was passiert ab Tiefe 6?",
+     "optionen": [
+      "Overfitting: Der Trainingsfehler sinkt weiter, der Validierungsfehler steigt",
+      "Underfitting: Beide Fehler steigen",
+      "Das Modell generalisiert immer besser"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "Overfitting.",
+     "erklaerung": "Das Modell passt sich den Trainingsdaten immer genauer an und generalisiert schlechter.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "freitext",
+     "text": "Warum ist der Trainingsfehler von 2 % bei Tiefe 10 kein Grund zur Freude?",
+     "beispielloesung": "Ein so kleiner Trainingsfehler zeigt nur, dass der Baum die Trainingsdaten fast auswendig gelernt hat. Auf neuen Daten (Validation) liegt der Fehler bei 29 %, also schlechter als bei kleineren Bäumen. Entscheidend ist die Güte auf ungesehenen Daten.",
+     "erklaerung": "Niedriger In-Sample-Fehler führt bei zu hoher Komplexität zu hohem Out-of-Sample-Fehler.",
+     "punkte": 2,
+     "bewertung": [
+      {
+       "kriterium": "Erkennt Auswendiglernen bzw. Overfitting",
+       "punkte": 1
+      },
+      {
+       "kriterium": "Verweist auf den hohen Validierungsfehler bzw. schlechte Generalisierung",
+       "punkte": 1
+      }
+     ],
+     "label": "c"
+    }
+   ],
+   "art": "anwenden",
+   "abbildung": {
+    "datei": "abbildungen/dap_cls_overfitting.svg",
+    "beschreibung": "Liniendiagramm der Fehlerrate über die Baumtiefe 1 bis 10. Training: 30, 22, 16, 12, 9, 7, 5, 4, 3, 2 %. Validation: 32, 25, 20, 17, 16, 17, 19, 22, 25, 29 %."
+   }
+  },
+  {
+   "id": "dap-cls-41",
+   "lernziel": "LZ4",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen zu **Overfitting** treffen zu?",
+   "optionen": [
+    "Das Modell passt sich den Trainingsdaten stärker an, als es gerechtfertigt ist",
+    "Eine Folge ist schlechte Generalisierung auf neue Daten",
+    "Mit sinkendem Fehler auf den Trainingsdaten kann der Fehler auf neuen Daten steigen",
+    "Overfitting erkennt man an einem hohen Fehler auf den Trainingsdaten"
+   ],
+   "richtig": [
+    0,
+    1,
+    2
+   ],
+   "beispielloesung": "Richtig sind die ersten drei Aussagen.",
+   "erklaerung": "Bei Overfitting ist der Trainingsfehler gerade sehr niedrig.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-cls-42",
+   "lernziel": "LZ4",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "Warum wird ein Entscheidungsbaum nach dem Aufbau **beschnitten** (Pruning)?",
+   "beispielloesung": "Ein Baum, der so lange geteilt wird, bis alle Blätter rein sind, bildet die Trainingsdaten sehr genau nach, einschließlich zufälliger Besonderheiten und Rauschen (Overfitting). Pruning entfernt Äste, die kaum zur Vorhersagegüte beitragen. Der Baum wird kleiner, besser verallgemeinerbar und leichter verständlich.",
+   "erklaerung": "Pruning ist der letzte Schritt des Baumaufbaus.",
+   "bewertung": [
+    {
+     "kriterium": "Begründung mit Overfitting bzw. Auswendiglernen der Trainingsdaten",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Wirkung: kleinerer Baum, bessere Generalisierung",
+     "punkte": 1
+    }
+   ],
+   "art": "wissen"
+  },
+  {
+   "id": "dap-cls-43",
+   "lernziel": "LZ4",
+   "schwierigkeit": "mittel",
+   "punkte": 1,
+   "typ": "multiple_choice",
+   "text": "Zwei Bäume wurden trainiert. Baum A (Tiefe 3): Training-Accuracy 81 %, Test-Accuracy 79 %. Baum B (Tiefe 18): Training-Accuracy 100 %, Test-Accuracy 70 %. Welche Aussage trifft zu?",
+   "optionen": [
+    "Baum B ist overfittet; Baum A generalisiert besser",
+    "Baum B ist besser, weil er alle Trainingsdaten richtig klassifiziert",
+    "Beide sind gleich gut",
+    "Baum A ist overfittet"
+   ],
+   "richtig": [
+    0
+   ],
+   "beispielloesung": "Baum B ist overfittet.",
+   "erklaerung": "Die große Lücke zwischen Training- und Test-Accuracy ist ein typisches Zeichen für Overfitting.",
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-cls-44",
+   "lernziel": "LZ4",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "Nennen Sie einen Nachteil der Aufteilung in Training, Validation und Test Set und eine Alternative aus der Vorlesung.",
+   "beispielloesung": "**Nachteil**: Für das Training stehen weniger Daten zur Verfügung, weil ein Teil für Validierung und Test zurückgehalten wird.\n\n**Alternative**: Cross-Validation. Die Daten werden in mehrere Teile geteilt; jeder Teil dient abwechselnd zur Validierung, sodass alle Daten zum Training beitragen.",
+   "erklaerung": "Gerade bei kleinen Datensätzen ist das relevant.",
+   "bewertung": [
+    {
+     "kriterium": "Nachteil: weniger Trainingsdaten",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Alternative: Cross-Validation",
+     "punkte": 1
+    }
+   ],
+   "art": "wissen"
+  },
+  {
+   "id": "dap-cls-45",
+   "lernziel": "LZ4",
+   "schwierigkeit": "mittel",
+   "punkte": 1,
+   "typ": "multiple_choice",
+   "text": "Ein Datensatz enthält für jeden Kunden mehrere Bestellungen. Ein Modell soll für **neue Kunden** vorhersagen, ob sie eine Bestellung zurückschicken. Wie sollte man die Daten aufteilen?",
+   "optionen": [
+    "Nach Kunden: Alle Bestellungen eines Kunden landen im selben Set",
+    "Zufällig nach Bestellungen, ohne auf den Kunden zu achten",
+    "Alle Bestellungen ins Training Set, getestet wird später im Betrieb",
+    "Die neuesten Bestellungen jedes Kunden ins Test Set"
+   ],
+   "richtig": [
+    0
+   ],
+   "beispielloesung": "Nach Kunden aufteilen.",
+   "erklaerung": "Sonst kennt das Modell im Test bereits andere Bestellungen derselben Kunden, und die Güte wird zu optimistisch geschätzt (Data Leakage).",
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-cls-46",
+   "lernziel": "LZ4",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "lueckentext",
+   "text": "Mit dem Validation Set stellt man die {{1}} eines Modells ein, etwa die Tiefe eines Baums. Das Test Set dient nur dazu, die {{2}} des fertigen Modells auf ungesehenen Daten zu bewerten.",
+   "luecken": [
+    [
+     "Hyperparameter",
+     "Hyper-Parameter"
+    ],
+    [
+     "Generalisierung",
+     "Vorhersagegüte",
+     "Güte",
+     "Prognosegüte",
+     "Generalisierungsfähigkeit"
+    ]
+   ],
+   "beispielloesung": "1: Hyperparameter, 2: Generalisierung (Vorhersagegüte).",
+   "erklaerung": "Die eigentlichen Parameter (z. B. Splits) lernt das Modell auf dem Training Set.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-cls-47",
+   "lernziel": "LZ4",
+   "schwierigkeit": "leicht",
+   "punkte": 1,
+   "typ": "zahl",
+   "text": "Ein Datensatz mit 2400 Einträgen wird im Verhältnis 70 : 15 : 15 in Training, Validation und Test Set aufgeteilt. Wie viele Einträge enthält das Validation Set?",
+   "antwort": 360,
+   "toleranz": 0,
+   "beispielloesung": "$0{,}15 \\cdot 2400 = 360$.",
+   "erklaerung": "Training: 1680, Validation: 360, Test: 360.",
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-cls-48",
+   "lernziel": "LZ5",
+   "schwierigkeit": "mittel",
+   "text": "Ein Modell sagt vorher, ob eine Maschine in der nächsten Woche gewartet werden muss (P = ja, N = nein). Für zehn Maschinen gilt:\n\n| Maschine | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| tatsächlich | P | P | N | N | P | N | N | P | N | N |\n| vorhergesagt | P | N | N | P | P | N | N | P | N | P |",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Anzahl True Positives (TP)",
+     "antwort": 3,
+     "toleranz": 0,
+     "beispielloesung": "Maschinen 1, 5, 8: TP = 3.",
+     "erklaerung": "Tatsächlich P und vorhergesagt P.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Anzahl False Negatives (FN)",
+     "antwort": 1,
+     "toleranz": 0,
+     "beispielloesung": "Maschine 2: FN = 1.",
+     "erklaerung": "Tatsächlich P, aber vorhergesagt N.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "zahl",
+     "text": "Anzahl False Positives (FP)",
+     "antwort": 2,
+     "toleranz": 0,
+     "beispielloesung": "Maschinen 4 und 10: FP = 2.",
+     "erklaerung": "Tatsächlich N, aber vorhergesagt P.",
+     "punkte": 1,
+     "label": "c"
+    },
+    {
+     "typ": "zahl",
+     "text": "Berechnen Sie die Accuracy.",
+     "antwort": 0.7,
+     "toleranz": 0.01,
+     "beispielloesung": "TN = 4. $ACC = \\frac{3 + 4}{10} = 0{,}7$.",
+     "erklaerung": "Anteil korrekter Vorhersagen.",
+     "punkte": 1,
+     "label": "d"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-cls-49",
+   "lernziel": "LZ5",
+   "schwierigkeit": "mittel",
+   "text": "Ein Spamfilter wurde auf 200 E-Mails getestet (positiv = Spam):\n\n| | vorhergesagt: Spam | vorhergesagt: kein Spam |\n|---|---|---|\n| tatsächlich: Spam | 45 | 5 |\n| tatsächlich: kein Spam | 10 | 140 |",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Accuracy",
+     "antwort": 0.925,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{45 + 140}{200} = 0{,}925$.",
+     "erklaerung": "$ACC = \\frac{TP + TN}{TP + TN + FP + FN}$.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Precision",
+     "antwort": 0.8182,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{45}{45 + 10} \\approx 0{,}818$.",
+     "erklaerung": "Anteil der als Spam markierten Mails, die wirklich Spam sind.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "zahl",
+     "text": "Recall",
+     "antwort": 0.9,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{45}{45 + 5} = 0{,}9$.",
+     "erklaerung": "Anteil der Spam-Mails, die erkannt wurden.",
+     "punkte": 1,
+     "label": "c"
+    },
+    {
+     "typ": "zahl",
+     "text": "Specificity",
+     "antwort": 0.9333,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{140}{140 + 10} \\approx 0{,}933$.",
+     "erklaerung": "Anteil der normalen Mails, die korrekt durchgelassen wurden.",
+     "punkte": 1,
+     "label": "d"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-cls-50",
+   "lernziel": "LZ5",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "zahl",
+   "text": "Für den Spamfilter gelten Precision $P = \\frac{45}{55}$ und Recall $R = 0{,}9$. Berechnen Sie den F1 Score $F_1 = \\frac{2 \\cdot P \\cdot R}{P + R}$.",
+   "antwort": 0.8571,
+   "toleranz": 0.01,
+   "beispielloesung": "$P \\approx 0{,}818$. $F_1 = \\frac{2 \\cdot 0{,}818 \\cdot 0{,}9}{0{,}818 + 0{,}9} \\approx 0{,}857$.",
+   "erklaerung": "Der F1 Score fasst Precision und Recall zu einer Kennzahl zusammen (harmonisches Mittel).",
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-cls-51",
+   "lernziel": "LZ5",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "lueckentext",
+   "text": "Ein False Negative wird auch als Fehler {{1}}. Art bezeichnet, ein False Positive als Fehler {{2}}. Art.",
+   "luecken": [
+    [
+     "2",
+     "zweiter",
+     "II"
+    ],
+    [
+     "1",
+     "erster",
+     "I"
+    ]
+   ],
+   "beispielloesung": "1: 2. Art (Type 2 error), 2: 1. Art (Type 1 error).",
+   "erklaerung": "FN: tatsächlich positiv, vorhergesagt negativ. FP: tatsächlich negativ, vorhergesagt positiv.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-cls-52",
+   "lernziel": "LZ5",
+   "schwierigkeit": "schwer",
+   "text": "Ein Schnelltest auf eine seltene Erkrankung wird an 1000 Personen geprüft (positiv = erkrankt):\n\n| | vorhergesagt: erkrankt | vorhergesagt: gesund |\n|---|---|---|\n| tatsächlich: erkrankt | 18 | 2 |\n| tatsächlich: gesund | 60 | 920 |",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Accuracy",
+     "antwort": 0.938,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{18 + 920}{1000} = 0{,}938$.",
+     "erklaerung": "Anteil korrekter Testergebnisse.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Precision",
+     "antwort": 0.2308,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{18}{18 + 60} \\approx 0{,}231$.",
+     "erklaerung": "Nur etwa jeder vierte positive Test ist tatsächlich krank.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "zahl",
+     "text": "Recall",
+     "antwort": 0.9,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{18}{18 + 2} = 0{,}9$.",
+     "erklaerung": "90 % der Erkrankten werden erkannt.",
+     "punkte": 1,
+     "label": "c"
+    },
+    {
+     "typ": "zahl",
+     "text": "Specificity",
+     "antwort": 0.9388,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{920}{920 + 60} \\approx 0{,}939$.",
+     "erklaerung": "Anteil der Gesunden mit negativem Test.",
+     "punkte": 1,
+     "label": "d"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-cls-53",
+   "lernziel": "LZ5",
+   "schwierigkeit": "mittel",
+   "punkte": 1,
+   "typ": "zahl",
+   "text": "Ein Modell erkennt Kreditkartenbetrug mit einem Recall von $0{,}8$. Im Testzeitraum gab es 40 tatsächliche Betrugsfälle. Wie viele davon hat das Modell erkannt (TP)?",
+   "antwort": 32,
+   "toleranz": 0,
+   "beispielloesung": "$R = \\frac{TP}{TP + FN} = \\frac{TP}{40} = 0{,}8 \\Rightarrow TP = 32$.",
+   "erklaerung": "$TP + FN$ ist die Zahl der tatsächlich positiven Fälle.",
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-cls-54",
+   "lernziel": "LZ5",
+   "schwierigkeit": "mittel",
+   "text": "Ein Entscheidungsbaum für Mietanträge hat nur einen Split (siehe Abbildung). Testdaten (positiv = genehmigt):\n\n| Antrag | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |\n|---|---|---|---|---|---|---|---|---|\n| unbefristet | ja | ja | nein | ja | nein | nein | ja | nein |\n| tatsächlich | genehmigt | genehmigt | abgelehnt | abgelehnt | genehmigt | abgelehnt | genehmigt | abgelehnt |",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Anzahl TP",
+     "antwort": 3,
+     "toleranz": 0,
+     "beispielloesung": "Anträge 1, 2, 7: unbefristet → genehmigt vorhergesagt und tatsächlich genehmigt.",
+     "erklaerung": "Zuerst für jeden Antrag die Vorhersage des Baums bestimmen.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Anzahl FP",
+     "antwort": 1,
+     "toleranz": 0,
+     "beispielloesung": "Antrag 4: vorhergesagt genehmigt, tatsächlich abgelehnt.",
+     "erklaerung": "Falsch positiv.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "zahl",
+     "text": "Precision",
+     "antwort": 0.75,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{3}{3 + 1} = 0{,}75$.",
+     "erklaerung": "Von vier vorhergesagten Genehmigungen sind drei richtig.",
+     "punkte": 1,
+     "label": "c"
+    },
+    {
+     "typ": "zahl",
+     "text": "Recall",
+     "antwort": 0.75,
+     "toleranz": 0.01,
+     "beispielloesung": "FN = 1 (Antrag 5). $\\frac{3}{3 + 1} = 0{,}75$.",
+     "erklaerung": "Von vier tatsächlichen Genehmigungen werden drei erkannt.",
+     "punkte": 1,
+     "label": "d"
+    }
+   ],
+   "art": "rechnen",
+   "abbildung": {
+    "datei": "abbildungen/dap_cls_baum_miete.svg",
+    "beschreibung": "Entscheidungsbaum mit einem Split: Unbefristeter Arbeitsvertrag? Bei ja: genehmigt, bei nein: abgelehnt."
+   }
+  },
+  {
+   "id": "dap-cls-55",
+   "lernziel": "LZ5",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Ordnen Sie zu: Welche Aussagen sind korrekt?",
+   "optionen": [
+    "Precision: Anteil der positiven Vorhersagen, die tatsächlich positiv sind",
+    "Recall: Anteil der tatsächlich Positiven, die erkannt wurden",
+    "Specificity: Anteil der tatsächlich Negativen, die korrekt als negativ erkannt wurden",
+    "Accuracy: Anteil der positiven Vorhersagen an allen Vorhersagen"
+   ],
+   "richtig": [
+    0,
+    1,
+    2
+   ],
+   "beispielloesung": "Richtig sind die ersten drei Aussagen.",
+   "erklaerung": "Accuracy ist der Anteil **korrekter** Vorhersagen an allen Vorhersagen.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-cls-56",
+   "lernziel": "LZ5",
+   "schwierigkeit": "mittel",
+   "text": "In einer Produktion sind 20 von 1000 Bauteilen fehlerhaft. Ein „Modell“ erklärt einfach **jedes** Bauteil für fehlerfrei (positiv = fehlerhaft).",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Welche Accuracy erreicht es?",
+     "antwort": 0.98,
+     "toleranz": 0.01,
+     "beispielloesung": "TN = 980, FN = 20: $ACC = \\frac{980}{1000} = 0{,}98$.",
+     "erklaerung": "Die Mehrheitsklasse allein liefert hier schon 98 %.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Welchen Recall erreicht es?",
+     "antwort": 0,
+     "toleranz": 0.01,
+     "beispielloesung": "TP = 0: $R = \\frac{0}{0 + 20} = 0$.",
+     "erklaerung": "Kein einziges fehlerhaftes Bauteil wird erkannt.",
+     "punkte": 1,
+     "label": "b"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-cls-57",
+   "lernziel": "LZ5",
+   "schwierigkeit": "schwer",
+   "text": "Zwei Modelle sollen in einer Vorsorgeuntersuchung Verdachtsfälle markieren. Auf 200 Testfällen (40 tatsächlich positiv) ergeben sich:\n\n| | TP | FN | FP | TN |\n|---|---|---|---|---|\n| Modell A | 30 | 10 | 20 | 140 |\n| Modell B | 36 | 4 | 40 | 120 |",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Recall von Modell A",
+     "antwort": 0.75,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{30}{40} = 0{,}75$.",
+     "erklaerung": "$R = \\frac{TP}{TP + FN}$.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Recall von Modell B",
+     "antwort": 0.9,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{36}{40} = 0{,}9$.",
+     "erklaerung": "Modell B erkennt mehr tatsächliche Fälle.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "zahl",
+     "text": "Precision von Modell B",
+     "antwort": 0.4737,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{36}{36 + 40} \\approx 0{,}474$.",
+     "erklaerung": "Dafür sind mehr Markierungen falscher Alarm.",
+     "punkte": 1,
+     "label": "c"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Welches Modell ist für eine Vorsorgeuntersuchung besser geeignet, bei der jeder Verdachtsfall ohnehin genauer nachuntersucht wird?",
+     "optionen": [
+      "Modell A",
+      "Modell B"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "Modell B.",
+     "erklaerung": "Übersehene Fälle (FN) sind hier teurer als zusätzliche Nachuntersuchungen (FP); deshalb zählt der Recall.",
+     "punkte": 1,
+     "label": "d"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-cls-58",
+   "lernziel": "LZ5",
+   "schwierigkeit": "mittel",
+   "text": "Ein Modell sagt vorher, ob Studierende ein Modul im ersten Versuch bestehen (positiv = besteht). Auf 200 Fällen ergibt sich:\n\n| | vorhergesagt: besteht | vorhergesagt: besteht nicht |\n|---|---|---|\n| tatsächlich: besteht | 64 | 16 |\n| tatsächlich: besteht nicht | 24 | 96 |",
+   "teile": [
+    {
+     "typ": "zahl",
+     "text": "Accuracy",
+     "antwort": 0.8,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{64 + 96}{200} = 0{,}8$.",
+     "erklaerung": "Anteil korrekter Vorhersagen.",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "zahl",
+     "text": "Precision",
+     "antwort": 0.7273,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{64}{64 + 24} \\approx 0{,}727$.",
+     "erklaerung": "Anteil korrekter Vorhersagen unter den „besteht“-Vorhersagen.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "zahl",
+     "text": "Recall",
+     "antwort": 0.8,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{64}{64 + 16} = 0{,}8$.",
+     "erklaerung": "Anteil der tatsächlich Bestehenden, die erkannt werden.",
+     "punkte": 1,
+     "label": "c"
+    },
+    {
+     "typ": "zahl",
+     "text": "Specificity",
+     "antwort": 0.8,
+     "toleranz": 0.01,
+     "beispielloesung": "$\\frac{96}{96 + 24} = 0{,}8$.",
+     "erklaerung": "Anteil der tatsächlich nicht Bestehenden, die erkannt werden.",
+     "punkte": 1,
+     "label": "d"
+    }
+   ],
+   "art": "rechnen"
+  },
+  {
+   "id": "dap-cls-59",
+   "lernziel": "LZ6",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Ein Datensatz enthält 2 % positive Fälle. Welche Aussagen zur **Accuracy** treffen zu?",
+   "optionen": [
+    "Ein Modell, das immer „negativ“ vorhersagt, erreicht 98 % Accuracy",
+    "Eine hohe Accuracy zeigt hier nicht, ob die positiven Fälle erkannt werden",
+    "Bei so unausgewogenen Klassen sollte man zusätzlich Recall und Precision betrachten",
+    "Eine Accuracy von 98 % beweist, dass das Modell gut ist"
+   ],
+   "richtig": [
+    0,
+    1,
+    2
+   ],
+   "beispielloesung": "Richtig sind die ersten drei Aussagen.",
+   "erklaerung": "Bei unausgewogenen Klassen ist die Accuracy allein irreführend.",
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-cls-60",
+   "lernziel": "LZ6",
+   "schwierigkeit": "mittel",
+   "text": "Welche Kennzahl ist jeweils besonders wichtig?",
+   "teile": [
+    {
+     "typ": "multiple_choice",
+     "text": "Ein Spamfilter verschiebt Mails ungeprüft in den Papierkorb. Wichtige Mails dürfen auf keinen Fall als Spam markiert werden.",
+     "optionen": [
+      "Precision",
+      "Recall",
+      "Specificity",
+      "Accuracy"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "Precision.",
+     "erklaerung": "Wenn etwas als Spam markiert wird, muss es sehr sicher Spam sein (wenige FP).",
+     "punkte": 1,
+     "label": "a"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Ein Screening soll möglichst keinen Krebsfall übersehen; Verdachtsfälle werden nachuntersucht.",
+     "optionen": [
+      "Precision",
+      "Recall",
+      "Specificity",
+      "Accuracy"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "Recall.",
+     "erklaerung": "Wenige FN: möglichst alle tatsächlichen Fälle finden.",
+     "punkte": 1,
+     "label": "b"
+    },
+    {
+     "typ": "multiple_choice",
+     "text": "Ein Rauchmelder in einem Rechenzentrum löst eine teure Löschanlage aus. Fehlalarme ohne Brand sollen extrem selten sein; gemessen wird der Anteil der brandfreien Situationen, die korrekt als brandfrei erkannt werden.",
+     "optionen": [
+      "Precision",
+      "Recall",
+      "Specificity",
+      "Accuracy"
+     ],
+     "richtig": [
+      2
+     ],
+     "beispielloesung": "Specificity.",
+     "erklaerung": "Anteil der tatsächlich negativen Fälle, die korrekt als negativ erkannt werden.",
+     "punkte": 1,
+     "label": "c"
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-cls-61",
+   "lernziel": "LZ6",
+   "schwierigkeit": "mittel",
+   "punkte": 4,
+   "typ": "freitext",
+   "text": "Ein Logistikunternehmen sagt vorher, ob eine Lieferung verspätet ankommt (positiv = verspätet). Auf 400 Testlieferungen ergibt sich:\n\n| | vorhergesagt: verspätet | vorhergesagt: pünktlich |\n|---|---|---|\n| tatsächlich: verspätet | 12 | 28 |\n| tatsächlich: pünktlich | 9 | 351 |\n\nBeurteilen Sie die Vorhersagequalität anhand von zwei geeigneten Kennzahlen.",
+   "beispielloesung": "**Accuracy** $= \\frac{12 + 351}{400} \\approx 0{,}91$ wirkt gut, ist aber wenig aussagekräftig, weil nur 40 von 400 Lieferungen verspätet sind.\n\n**Recall** $= \\frac{12}{12 + 28} = 0{,}3$: Nur 30 % der Verspätungen werden erkannt; 70 % bleiben unentdeckt.\n\n**Precision** $= \\frac{12}{12 + 9} \\approx 0{,}57$: Von den Warnungen ist gut die Hälfte berechtigt.\n\nFazit: Das Modell ist für das eigentliche Ziel, Verspätungen frühzeitig zu erkennen, schwach, obwohl die Accuracy hoch ist.",
+   "erklaerung": "Bei unausgewogenen Klassen gehören Recall und Precision zur Beurteilung dazu.",
+   "bewertung": [
+    {
+     "kriterium": "Erste Kennzahl korrekt berechnet",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Zweite Kennzahl korrekt berechnet",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Interpretiert die Kennzahlen im Kontext (z. B. viele Verspätungen unentdeckt)",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Erkennt, dass die hohe Accuracy wegen unausgewogener Klassen täuscht",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-cls-62",
+   "lernziel": "LZ6",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "Ein Zahlungsdienstleister meldet stolz, sein Betrugserkennungsmodell habe eine Accuracy von 99,5 %. Betrug macht 0,4 % aller Transaktionen aus. Warum ist diese Aussage allein wenig aussagekräftig?",
+   "beispielloesung": "Ein Modell, das **jede** Transaktion als unverdächtig einstuft, erreicht bereits 99,6 % Accuracy, ohne einen einzigen Betrug zu erkennen. 99,5 % sagen daher nichts darüber, ob Betrugsfälle gefunden werden. Man braucht Recall (Anteil erkannter Betrugsfälle) und Precision (Anteil berechtigter Alarme).",
+   "erklaerung": "Die Accuracy ist bei stark unausgewogenen Klassen kaum besser als ein triviales Modell.",
+   "bewertung": [
+    {
+     "kriterium": "Vergleich mit einem trivialen Modell (alles unverdächtig ≈ 99,6 %)",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Nennt Recall/Precision als nötige Kennzahlen",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-cls-63",
+   "lernziel": "LZ6",
+   "schwierigkeit": "mittel",
+   "punkte": 1,
+   "typ": "multiple_choice",
+   "text": "Ein Gepäckscanner am Flughafen soll gefährliche Gegenstände erkennen (positiv = gefährlich). Welcher Fehler wiegt am schwersten, und welche Kennzahl sollte daher besonders hoch sein?",
+   "optionen": [
+    "False Negative, also Recall",
+    "False Positive, also Precision",
+    "True Negative, also Specificity",
+    "Alle Fehler gleich, also Accuracy"
+   ],
+   "richtig": [
+    0
+   ],
+   "beispielloesung": "False Negatives; der Recall sollte hoch sein.",
+   "erklaerung": "Ein übersehener gefährlicher Gegenstand ist viel schlimmer als eine zusätzliche manuelle Kontrolle.",
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-cls-64",
+   "lernziel": "LZ6",
+   "schwierigkeit": "schwer",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "Ein Konzern nutzt ein Modell, das Bewerbungen vorsortiert (positiv = „zum Gespräch einladen“). Abgelehnte Bewerbungen sieht niemand mehr an, eingeladene werden von Menschen geprüft. Welche Kennzahl sollte das Unternehmen vorrangig betrachten? Begründen Sie mit den Kosten der Fehlerarten.",
+   "beispielloesung": "**Recall** (der geeigneten Bewerbungen). Ein False Negative bedeutet: Eine geeignete Person wird aussortiert und von niemandem mehr gesehen; das Unternehmen verliert einen Kandidaten, und die Person wird unfair behandelt. Ein False Positive kostet nur etwas Prüfaufwand, weil eingeladene Bewerbungen ohnehin von Menschen angesehen werden. FN sind also teurer als FP.",
+   "erklaerung": "Welche Kennzahl wichtig ist, hängt davon ab, welcher Fehler im Anwendungsfall teurer ist.",
+   "bewertung": [
+    {
+     "kriterium": "Wählt Recall",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Begründet mit den hohen Kosten von False Negatives gegenüber False Positives",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-cls-65",
+   "lernziel": "LZ6",
+   "schwierigkeit": "leicht",
+   "punkte": 1,
+   "typ": "multiple_choice",
+   "text": "Wann ist die **Accuracy** als alleinige Kennzahl am ehesten geeignet?",
+   "optionen": [
+    "Wenn die Klassen etwa gleich häufig sind und beide Fehlerarten ähnlich teuer sind",
+    "Wenn die positive Klasse sehr selten ist",
+    "Wenn übersehene positive Fälle besonders teuer sind",
+    "Nie"
+   ],
+   "richtig": [
+    0
+   ],
+   "beispielloesung": "Bei ausgewogenen Klassen und ähnlichen Fehlerkosten.",
+   "erklaerung": "Dann beschreibt der Anteil korrekter Vorhersagen die Güte gut.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-cls-66",
+   "lernziel": "LZ6",
+   "schwierigkeit": "schwer",
+   "punkte": 3,
+   "typ": "freitext",
+   "text": "Ein Modell zur Erkennung von defekten Solarmodulen auf Drohnenbildern erreicht: Accuracy 0,85, Precision 0,40, Recall 0,80, Specificity 0,86. Etwa 10 % der Module sind defekt. Bewerten Sie das Modell ganzheitlich.",
+   "beispielloesung": "- **Recall 0,80**: 80 % der defekten Module werden gefunden; jedes fünfte bleibt unentdeckt.\n- **Precision 0,40**: Nur 40 % der Meldungen sind wirklich defekt; 60 % sind Fehlalarme, die Techniker umsonst prüfen.\n- **Specificity 0,86**: 14 % der intakten Module werden fälschlich gemeldet; weil intakte Module die große Mehrheit sind, entstehen daraus viele Fehlalarme.\n- **Accuracy 0,85** liegt sogar unter dem trivialen Wert von 0,90 („alles intakt“).\n\nFazit: Das Modell eignet sich zur Vorauswahl, wenn eine Kontrolle vor Ort günstig ist; für eine automatische Entscheidung ist es zu ungenau.",
+   "erklaerung": "Eine ganzheitliche Bewertung betrachtet alle Kennzahlen im Zusammenhang mit der Klassenverteilung und den Kosten der Fehler.",
+   "bewertung": [
+    {
+     "kriterium": "Interpretiert Recall korrekt",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Interpretiert Precision bzw. Fehlalarme korrekt",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Ordnet die Accuracy im Vergleich zum trivialen Modell (90 %) ein und zieht ein begründetes Fazit",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-cls-67",
+   "lernziel": "LZ6",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen zu **Precision** und **Recall** treffen zu?",
+   "optionen": [
+    "Ein Modell, das fast alles als positiv markiert, hat meist einen hohen Recall, aber eine niedrige Precision",
+    "Ein Modell, das nur bei sehr sicheren Fällen positiv meldet, hat meist eine hohe Precision, aber einen niedrigeren Recall",
+    "Precision und Recall hängen nicht von den False Positives und False Negatives ab",
+    "Der F1 Score fasst Precision und Recall in einer Kennzahl zusammen"
+   ],
+   "richtig": [
+    0,
+    1,
+    3
+   ],
+   "beispielloesung": "Richtig sind die erste, zweite und vierte Aussage.",
+   "erklaerung": "Precision hängt von FP ab, Recall von FN.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-cls-68",
+   "lernziel": "LZ6",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "Eine Stadtbibliothek will vorhersagen, welche ausgeliehenen Medien zu spät zurückgegeben werden, um eine freundliche Erinnerungs-E-Mail zu schicken (positiv = verspätet). Eine unnötige E-Mail kostet fast nichts, eine vergessene Rückgabe ärgert andere Nutzer. Welche Kennzahl ist wichtiger, und welche dürfen Sie eher vernachlässigen?",
+   "beispielloesung": "Wichtiger ist der **Recall**: Möglichst alle tatsächlich verspäteten Rückgaben sollen eine Erinnerung bekommen (wenige FN). Die **Precision** ist weniger wichtig, weil eine unnötige E-Mail (FP) kaum Kosten verursacht.",
+   "erklaerung": "Bei billigen Fehlalarmen und teuren Übersehenen optimiert man auf Recall.",
+   "bewertung": [
+    {
+     "kriterium": "Wählt Recall als wichtiger",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Begründet, dass FP billig, FN teurer sind",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  }
+ ]
+}

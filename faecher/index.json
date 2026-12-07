@@ -1,0 +1,4 @@
+[
+  {"fach": "fds", "name": "Grundlagen Data Science", "jahrgaenge": [{"id": "2026WiSeBlock2", "titel": "WiSe 2026, Block 2"}], "bild": "faecher/fds/bild.jpg"},
+  {"fach": "dap", "name": "Datenanalyse und Prognoseverfahren", "jahrgaenge": [{"id": "2026WiSeBlock2", "titel": "WiSe 2026, Block 2"}], "bild": "faecher/dap/bild.jpg"}
+]

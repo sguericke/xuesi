@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 494 168" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">
+<rect width="494" height="168" fill="#fff"/>
+<line x1="125.0" y1="60" x2="64.0" y2="108" stroke="#8a93a3" stroke-width="1.5"/>
+<rect x="75.5" y="75.0" width="38" height="18" rx="4" fill="#fff"/><text x="94.5" y="88.0" text-anchor="middle" fill="#222">links</text>
+<line x1="125.0" y1="60" x2="186.0" y2="108" stroke="#8a93a3" stroke-width="1.5"/>
+<rect x="136.5" y="75.0" width="38" height="18" rx="4" fill="#fff"/><text x="155.5" y="88.0" text-anchor="middle" fill="#222">rechts</text>
+<line x1="369.0" y1="60" x2="308.0" y2="108" stroke="#8a93a3" stroke-width="1.5"/>
+<rect x="319.5" y="75.0" width="38" height="18" rx="4" fill="#fff"/><text x="338.5" y="88.0" text-anchor="middle" fill="#222">links</text>
+<line x1="369.0" y1="60" x2="430.0" y2="108" stroke="#8a93a3" stroke-width="1.5"/>
+<rect x="380.5" y="75.0" width="38" height="18" rx="4" fill="#fff"/><text x="399.5" y="88.0" text-anchor="middle" fill="#222">rechts</text>
+<rect x="8.0" y="108" width="112" height="48" rx="16" fill="#fdf3e7" stroke="#d9822b" stroke-width="1.5"/>
+<text x="64.0" y="128" text-anchor="middle" fill="#222">12 Fahrzeuge</text>
+<text x="64.0" y="145" text-anchor="middle" fill="#222">E = 0,65</text>
+<rect x="130.0" y="108" width="112" height="48" rx="16" fill="#fdf3e7" stroke="#d9822b" stroke-width="1.5"/>
+<text x="186.0" y="128" text-anchor="middle" fill="#222">18 Fahrzeuge</text>
+<text x="186.0" y="145" text-anchor="middle" fill="#222">E = 0,30</text>
+<rect x="69.0" y="12" width="112" height="48" rx="8" fill="#eef3fb" stroke="#2f5fa8" stroke-width="1.5"/>
+<text x="125.0" y="32" text-anchor="middle" fill="#222">Fahrzeugalter</text>
+<text x="125.0" y="49" text-anchor="middle" fill="#222">30 Fahrzeuge</text>
+<rect x="252.0" y="108" width="112" height="48" rx="16" fill="#fdf3e7" stroke="#d9822b" stroke-width="1.5"/>
+<text x="308.0" y="128" text-anchor="middle" fill="#222">24 Fahrzeuge</text>
+<text x="308.0" y="145" text-anchor="middle" fill="#222">E = 0,50</text>
+<rect x="374.0" y="108" width="112" height="48" rx="16" fill="#fdf3e7" stroke="#d9822b" stroke-width="1.5"/>
+<text x="430.0" y="128" text-anchor="middle" fill="#222">6 Fahrzeuge</text>
+<text x="430.0" y="145" text-anchor="middle" fill="#222">E = 0,00</text>
+<rect x="313.0" y="12" width="112" height="48" rx="8" fill="#eef3fb" stroke="#2f5fa8" stroke-width="1.5"/>
+<text x="369.0" y="32" text-anchor="middle" fill="#222">Kilometerstand</text>
+<text x="369.0" y="49" text-anchor="middle" fill="#222">30 Fahrzeuge</text>
+</svg>

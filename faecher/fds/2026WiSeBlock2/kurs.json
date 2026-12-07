@@ -1,0 +1,29 @@
+{
+  "titel": "Grundlagen Data Science",
+  "jahrgang": "2026WiSeBlock2",
+  "zeitraum": "WiSe 2026, Block 2",
+  "beschreibung": "Übungsaufgaben zu den Lernzielen der einzelnen Themen. Mit jedem neuen Thema kommen Aufgaben dazu.",
+  "themen": [
+    {
+      "datei": "fds_intro.json",
+      "titel": "1 · Einführung",
+      "freigeschaltet": true,
+      "bild": "logos/fds_intro_bild.svg",
+      "hinzugefuegt": "2026-12-03"
+    },
+    {
+      "datei": "fds_eda.json",
+      "titel": "2 · Explorative Datenanalyse",
+      "freigeschaltet": true,
+      "bild": "logos/fds_eda_bild.svg",
+      "hinzugefuegt": "2026-12-03"
+    },
+    {
+      "datei": "fds_clustering.json",
+      "titel": "3 · Clustering",
+      "freigeschaltet": true,
+      "bild": "logos/fds_clustering_bild.svg",
+      "hinzugefuegt": "2026-12-03"
+    }
+  ]
+}

@@ -1,0 +1,2270 @@
+{
+  "titel": "Clustering",
+  "vorlesung": "fds_clustering.tex",
+  "lernziele": [
+    {
+      "id": "LZ1",
+      "kurz": "Ansätze, Stärken und Schwächen",
+      "text": "Die Idee von Partitional, Hierarchical und Density-based Clustering beschreiben sowie Stärken und Schwächen von K-Means, agglomerativem Clustering und DBScan analysieren (Clusterform, Ausreißer, Parameter)"
+    },
+    {
+      "id": "LZ2",
+      "kurz": "Distanz- und Ähnlichkeitsmaße",
+      "text": "Gängige Distanz- und Ähnlichkeitsmaße (euklidische und Manhattan-Distanz, Cosine Distance, Simple Matching und Jaccard's Coefficient) beschreiben und passend zu Datentyp und Skala anwenden"
+    },
+    {
+      "id": "LZ3",
+      "kurz": "Data Preparation",
+      "text": "Begründen, warum Daten vor dem Clustering vorbereitet werden müssen, und Normalisierung (Min-Max, z-Normalisierung) sowie One-Hot Encoding anwenden"
+    },
+    {
+      "id": "LZ4",
+      "kurz": "K-Means und Elbow",
+      "text": "K-Means durchführen und die Clusteranzahl K mit dem Elbow-Kriterium wählen"
+    },
+    {
+      "id": "LZ5",
+      "kurz": "Agglomeratives Clustering",
+      "text": "Agglomeratives Clustering mit verschiedenen Linkage-Verfahren durchführen und das Dendrogramm zeichnen und interpretieren"
+    },
+    {
+      "id": "LZ6",
+      "kurz": "DBScan",
+      "text": "Idee von DBScan, die Begriffe Core Point, Border Point und Noise sowie die Wahl von minPts und ε (k-distance graph) beschreiben"
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "fds-clu-01",
+      "lernziel": "LZ1",
+      "schwierigkeit": "leicht",
+      "typ": "multiple_choice",
+      "text": "Ein Musikstreaming-Dienst möchte seine Hörerinnen und Hörer anhand ihres Hörverhaltens in Gruppen einteilen. Vorgegebene Gruppen oder Labels gibt es nicht.\n\nWelche Aussagen zum Clustering treffen zu? (mehrere Antworten möglich)",
+      "optionen": [
+        "Clustering ist ein Verfahren des Unsupervised Learning.",
+        "Clustering benötigt eine Zielvariable, die für jeden Datensatz bekannt ist.",
+        "Ziel ist es, natürliche Gruppen ähnlicher Datenpunkte zu finden.",
+        "Die gefundenen Cluster können als Prototypen die Daten zusammenfassen, z. B. „Wenighörer“ und „Vielhörer“.",
+        "Clustering sagt für neue Hörer einen numerischen Wert wie die Hördauer im nächsten Monat voraus."
+      ],
+      "richtig": [
+        0,
+        2,
+        3
+      ],
+      "beispielloesung": "Richtig: Unsupervised Learning, natürliche Gruppen finden, Zusammenfassen durch Cluster-Prototypen.",
+      "erklaerung": "Clustering arbeitet ohne Labels. Eine Zielvariable braucht Supervised Learning; die Vorhersage eines numerischen Werts ist Regression.",
+      "punkte": 2,
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-clu-02",
+      "lernziel": "LZ1",
+      "schwierigkeit": "leicht",
+      "typ": "lueckentext",
+      "text": "Ordnen Sie die Verfahren der passenden Kategorie zu (englischer Fachbegriff oder deutsche Entsprechung).\n\nK-Means gehört zum {{1}} Clustering.\n\nAgglomeratives Clustering gehört zum {{2}} Clustering.\n\nDBScan gehört zum {{3}} Clustering.",
+      "luecken": [
+        [
+          "partitional",
+          "partitionierend",
+          "partitionierenden",
+          "partitionalen",
+          "centroid-based",
+          "zentroidbasierten"
+        ],
+        [
+          "hierarchical",
+          "hierarchischen",
+          "hierarchisch"
+        ],
+        [
+          "density-based",
+          "density based",
+          "dichtebasierten",
+          "dichtebasiert"
+        ]
+      ],
+      "beispielloesung": "1: Partitional (partitionierendes)  \n2: Hierarchical (hierarchisches)  \n3: Density-based (dichtebasiertes) Clustering",
+      "erklaerung": "K-Means teilt die Daten um Centroids in K Partitionen. Agglomeratives Clustering baut bottom-up eine Hierarchie. DBScan sucht dichte Regionen, die durch weniger dichte Regionen getrennt sind.",
+      "punkte": 3,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-clu-03",
+      "lernziel": "LZ1",
+      "schwierigkeit": "leicht",
+      "typ": "freitext",
+      "text": "Ein Kollege aus dem Controlling kennt nur K-Means. Beschreiben Sie ihm drei grundlegend verschiedene Ansätze des Clusterings: jeweils die Grundidee in einem Satz und ein Beispielverfahren.",
+      "beispielloesung": "- **Partitional Clustering:** Die Daten werden in eine vorgegebene Zahl von Gruppen aufgeteilt; jeder Cluster hat einen Mittelpunkt (Centroid), Zuordnung und Centroids werden iterativ verbessert. Beispiel: K-Means.\n- **Hierarchical Clustering:** Cluster werden schrittweise zusammengeführt (agglomerativ, bottom-up) oder aufgeteilt (divisiv, top-down); es entsteht eine Hierarchie, darstellbar als Dendrogramm. Beispiel: agglomeratives Clustering mit Single-Linkage.\n- **Density-based Clustering:** Cluster sind dichte Regionen, getrennt durch dünn besetzte Bereiche; Punkte in dünnen Bereichen werden als Noise markiert. Beispiel: DBScan.",
+      "erklaerung": "Als vierter Ansatz wäre auch Model-based Clustering möglich (z. B. EM, Gaussian Mixture Model).",
+      "bewertung": [
+        {
+          "kriterium": "Ansatz 1 mit zutreffender Grundidee und Beispielverfahren",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Ansatz 2 mit zutreffender Grundidee und Beispielverfahren",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Ansatz 3 mit zutreffender Grundidee und Beispielverfahren",
+          "punkte": 1
+        }
+      ],
+      "punkte": 3,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-clu-04",
+      "lernziel": "LZ1",
+      "schwierigkeit": "mittel",
+      "typ": "multiple_choice",
+      "text": "Ein Mobilfunkanbieter will Funkzellen anhand ihrer Auslastungsmuster gruppieren. Welche Aussagen beschreiben **Vorteile von DBScan gegenüber K-Means**? (mehrere Antworten möglich)",
+      "optionen": [
+        "DBScan kann Cluster beliebiger Form finden, nicht nur konvexe.",
+        "DBScan markiert Ausreißer ausdrücklich als Noise, statt sie einem Cluster zuzuordnen.",
+        "Die Anzahl der Cluster muss bei DBScan nicht vorgegeben werden.",
+        "DBScan kommt gut mit Clustern sehr unterschiedlicher Dichte zurecht.",
+        "DBScan ist immer deterministisch, auch bei Randpunkten zwischen zwei Clustern."
+      ],
+      "richtig": [
+        0,
+        1,
+        2
+      ],
+      "beispielloesung": "Richtig: beliebige Clusterformen, Noise wird markiert, keine Vorgabe der Clusteranzahl.",
+      "erklaerung": "Unterschiedliche Dichten sind gerade eine Schwäche von DBScan, weil $\\epsilon$ und $minPts$ für alle Regionen gleich sind. Border Points, die von mehreren Clustern aus erreichbar sind, hängen von der Reihenfolge bzw. Implementierung ab.",
+      "punkte": 2.5,
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-clu-05",
+      "lernziel": "LZ1",
+      "schwierigkeit": "mittel",
+      "typ": "freitext",
+      "text": "Eine Stadtbibliothek möchte ihre Medien anhand von Ausleihmerkmalen gruppieren. Nennen Sie je **zwei Vorteile und zwei Nachteile** von agglomerativem Clustering gegenüber K-Means.",
+      "beispielloesung": "**Vorteile:**\n1. Die Anzahl der Cluster muss nicht vorab festgelegt werden; sie kann nachträglich im Dendrogramm gewählt werden.\n2. Das Ergebnis ist deterministisch (keine zufällige Initialisierung der Centroids) und das Dendrogramm zeigt die Struktur auf mehreren Ebenen.\n\n**Nachteile:**\n1. Rechen- und Speicheraufwand ist hoch, da die Distanzmatrix aller Paare immer wieder berechnet wird – für große Datenmengen ungeeignet.\n2. Einmal getroffene Merges werden nicht mehr rückgängig gemacht; je nach Linkage gibt es Probleme (Single-Linkage: Chaining, Complete/Ward: Bias zu kugelförmigen Clustern).",
+      "erklaerung": "Weitere gültige Punkte: Linkage-Wahl beeinflusst das Ergebnis stark; K-Means ist effizienter implementiert.",
+      "bewertung": [
+        {
+          "kriterium": "Erster zutreffender Vorteil",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Zweiter zutreffender Vorteil",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Erster zutreffender Nachteil",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Zweiter zutreffender Nachteil",
+          "punkte": 1
+        }
+      ],
+      "punkte": 4,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-clu-06",
+      "lernziel": "LZ1",
+      "schwierigkeit": "mittel",
+      "text": "Die Abbildung zeigt drei Datensätze A, B und C mit jeweils zweidimensionalen Datenpunkten.",
+      "teile": [
+        {
+          "typ": "multiple_choice",
+          "text": "Bei welchen Datensätzen findet **K-Means** mit passend gewähltem $K$ die mit bloßem Auge erkennbaren Gruppen?",
+          "optionen": [
+            "Datensatz A",
+            "Datensatz B",
+            "Datensatz C"
+          ],
+          "richtig": [
+            0
+          ],
+          "beispielloesung": "Nur Datensatz A.",
+          "erklaerung": "K-Means ordnet jeden Punkt dem nächsten Centroid zu und erzeugt dadurch konvexe Cluster. Die Halbmonde in B und der Ring um die Kerngruppe in C sind nicht konvex; K-Means würde sie zerschneiden.",
+          "punkte": 1.5,
+          "label": "a"
+        },
+        {
+          "typ": "multiple_choice",
+          "text": "Bei welchen Datensätzen kann **DBScan** mit passend gewählten Parametern die erkennbaren Gruppen finden?",
+          "optionen": [
+            "Datensatz A",
+            "Datensatz B",
+            "Datensatz C"
+          ],
+          "richtig": [
+            0,
+            1,
+            2
+          ],
+          "beispielloesung": "Bei allen drei Datensätzen.",
+          "erklaerung": "DBScan verbindet dicht beieinanderliegende Punkte und findet daher auch nicht-konvexe Formen wie Halbmonde und Ringe, solange die Dichte innerhalb der Gruppen ähnlich und zwischen ihnen geringer ist.",
+          "punkte": 1.5,
+          "label": "b"
+        }
+      ],
+      "abbildung": {
+        "datei": "abbildungen/clu_formen.svg",
+        "beschreibung": "Drei Scatter Plots. Datensatz A: drei kompakte, runde, klar getrennte Punktgruppen. Datensatz B: zwei ineinandergreifende Halbmonde (nicht konvex). Datensatz C: ein Ring aus Punkten, in dessen Mitte eine kleine kompakte Gruppe liegt."
+      },
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-clu-07",
+      "lernziel": "LZ1",
+      "schwierigkeit": "mittel",
+      "typ": "freitext",
+      "text": "Ein Logistikunternehmen hat seine Lieferadressen einmal mit K-Means ($K = 4$) und einmal mit agglomerativem Clustering gruppiert. Eine Kollegin möchte für beide Ergebnisse ein Dendrogramm zeichnen. Ist das jeweils sinnvoll? Begründen Sie kurz.",
+      "beispielloesung": "Für das **agglomerative Clustering** ja: Es führt Cluster schrittweise zusammen, und das Dendrogramm zeigt genau diese Merges mit ihren Distanzen. Für **K-Means** nein: K-Means liefert nur eine flache Einteilung in $K$ Cluster mit Centroids, aber keine Reihenfolge von Merges oder Hierarchie, die man darstellen könnte.",
+      "erklaerung": "Ein Dendrogramm visualisiert eine Hierarchie. Partitionierende Verfahren erzeugen keine.",
+      "bewertung": [
+        {
+          "kriterium": "Agglomerativ: sinnvoll, weil es die Merge-Hierarchie mit Distanzen zeigt",
+          "punkte": 1
+        },
+        {
+          "kriterium": "K-Means: nicht sinnvoll, da nur eine flache Partition ohne Hierarchie entsteht",
+          "punkte": 1
+        }
+      ],
+      "punkte": 2,
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-clu-08",
+      "lernziel": "LZ1",
+      "schwierigkeit": "leicht",
+      "typ": "multiple_choice",
+      "text": "Ein Onlinehändler hat noch keine Vorstellung, wie viele Kundengruppen es gibt. Bei welchen Verfahren muss die **Anzahl der Cluster vor dem Lauf** festgelegt werden?",
+      "optionen": [
+        "K-Means",
+        "Agglomeratives Clustering (die Anzahl wird nachträglich im Dendrogramm gewählt)",
+        "DBScan"
+      ],
+      "richtig": [
+        0
+      ],
+      "beispielloesung": "Nur bei K-Means.",
+      "erklaerung": "Bei K-Means ist $K$ ein Hyperparameter. Agglomeratives Clustering kann bis zu einem großen Cluster laufen; die Clusterzahl wählt man danach. DBScan ermittelt die Clusterzahl aus $\\epsilon$ und $minPts$.",
+      "punkte": 1,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-clu-09",
+      "lernziel": "LZ1",
+      "schwierigkeit": "schwer",
+      "typ": "freitext",
+      "text": "Ein Taxiunternehmen clustert Abholorte (GPS-Koordinaten) mit DBScan. In der Innenstadt liegen die Abholorte sehr dicht, in den Vororten deutlich lockerer, bilden dort aber ebenfalls erkennbare Schwerpunkte. Erklären Sie, warum DBScan hier Probleme bekommt, und beschreiben Sie, was mit einem kleinen bzw. einem großen $\\epsilon$ passiert.",
+      "beispielloesung": "DBScan verwendet **ein** globales $\\epsilon$ und **ein** $minPts$ für den ganzen Datensatz. Bei unterschiedlich dichten Regionen passt keine Einstellung für alle:\n\n- **Kleines $\\epsilon$** (passend zur Innenstadt): In den Vororten haben die Punkte zu wenige Nachbarn, werden keine Core Points und landen als Noise – die Schwerpunkte in den Vororten gehen verloren.\n- **Großes $\\epsilon$** (passend zu den Vororten): In der Innenstadt verschmelzen eigentlich getrennte Schwerpunkte zu einem großen Cluster.\n\nAbhilfe könnte sein, die Regionen getrennt zu clustern oder ein Verfahren für variable Dichten (z. B. HDBScan/OPTICS) zu verwenden.",
+      "erklaerung": "Das ist der klassische Nachteil „multiple densities“ von DBScan.",
+      "bewertung": [
+        {
+          "kriterium": "Ursache: ein globales ε/minPts für Regionen unterschiedlicher Dichte",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Kleines ε: lockere Regionen werden (teilweise) zu Noise",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Großes ε: dichte Cluster verschmelzen",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Sinnvolle Abhilfe genannt (getrennt clustern, HDBScan/OPTICS o. Ä.)",
+          "punkte": 1
+        }
+      ],
+      "punkte": 4,
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-clu-10",
+      "lernziel": "LZ1",
+      "schwierigkeit": "mittel",
+      "typ": "multiple_choice",
+      "text": "Ein Energieversorger clustert Verbrauchsprofile von Haushalten. Im Datensatz stecken einige wenige extreme Werte (z. B. Messfehler). Welche Aussagen zum Umgang der Verfahren mit **Ausreißern** treffen zu?",
+      "optionen": [
+        "Bei K-Means ziehen Ausreißer den Centroid ihres Clusters zu sich, weil der Centroid ein Mittelwert ist.",
+        "DBScan ordnet Ausreißer keinem Cluster zu, sondern markiert sie als Noise.",
+        "Complete-Linkage gilt als weniger anfällig für Noise und Ausreißer als Single-Linkage.",
+        "K-Means erkennt Ausreißer automatisch und lässt sie bei der Centroid-Berechnung weg."
+      ],
+      "richtig": [
+        0,
+        1,
+        2
+      ],
+      "beispielloesung": "Richtig sind die ersten drei Aussagen.",
+      "erklaerung": "K-Means ordnet jeden Punkt einem Cluster zu, auch Ausreißer. Single-Linkage neigt durch Chaining dazu, über einzelne Punkte Cluster zu verbinden.",
+      "punkte": 2,
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-clu-11",
+      "lernziel": "LZ1",
+      "schwierigkeit": "leicht",
+      "typ": "lueckentext",
+      "text": "Ergänzen Sie die Lücken (englischer Fachbegriff oder deutsche Entsprechung).\n\nClustering gehört zum {{1}}, da keine Labels benötigt werden.\n\nBei K-Means heißt der Mittelpunkt eines Clusters {{2}}.\n\nEin Wert wie $K$, den der Anwender vor dem Lauf festlegt und der nicht aus den Daten gelernt wird, heißt {{3}}.",
+      "luecken": [
+        [
+          "unsupervised learning",
+          "unüberwachtes lernen",
+          "unsupervised"
+        ],
+        [
+          "centroid",
+          "zentroid",
+          "centroide",
+          "zentrum",
+          "clusterzentrum"
+        ],
+        [
+          "hyperparameter",
+          "hyperparameters"
+        ]
+      ],
+      "beispielloesung": "1: Unsupervised Learning  \n2: Centroid  \n3: Hyperparameter",
+      "erklaerung": "Der Centroid ist der Mittelwert aller Punkte eines Clusters. Hyperparameter steuern das Verfahren und werden nicht gelernt.",
+      "punkte": 1.5,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-clu-12",
+      "lernziel": "LZ1",
+      "schwierigkeit": "schwer",
+      "typ": "freitext",
+      "text": "Eine Versicherung möchte in Schadensmeldungen (Schadenshöhe, Zeit bis zur Meldung, Anzahl früherer Schäden; alle normalisiert) auffällige Fälle finden. Wie viele typische Gruppen es gibt, ist unbekannt; die Gruppen sind vermutlich nicht kugelförmig. Bewerten Sie **K-Means** und **DBScan** für diese Aufgabe anhand der Kriterien Clusterform, Umgang mit Ausreißern und Parameterwahl.",
+      "beispielloesung": "| Kriterium | K-Means | DBScan |\n|---|---|---|\n| Clusterform | nur konvexe, eher kugelförmige Cluster | beliebige Formen |\n| Ausreißer | werden einem Cluster zugeordnet und verschieben den Centroid | werden als Noise markiert – genau die auffälligen Fälle |\n| Parameter | $K$ muss vorgegeben werden (z. B. Elbow), Ergebnis hängt von der Initialisierung ab | $\\epsilon$ und $minPts$ nötig (k-distance graph, $minPts \\geq$ Dimensionen + 1), Einstellung nicht trivial |\n\n**Fazit:** DBScan passt besser, weil Ausreißer direkt als Noise ausgegeben werden und keine Clusteranzahl nötig ist. Risiko: Haben die Gruppen sehr unterschiedliche Dichte, funktioniert ein globales $\\epsilon$ schlecht.",
+      "erklaerung": "Eine gute Antwort vergleicht beide Verfahren je Kriterium und zieht ein begründetes Fazit.",
+      "bewertung": [
+        {
+          "kriterium": "Clusterform: K-Means konvex, DBScan beliebig",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Ausreißer: K-Means ordnet zu/verzerrt, DBScan markiert Noise",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Parameter: K bei K-Means; ε/minPts bei DBScan mit Hinweis auf Wahl",
+          "punkte": 2
+        },
+        {
+          "kriterium": "Begründetes Fazit inkl. einer Einschränkung",
+          "punkte": 2
+        }
+      ],
+      "punkte": 6,
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-clu-13",
+      "lernziel": "LZ2",
+      "schwierigkeit": "leicht",
+      "typ": "zahl",
+      "text": "Eine Fitness-App beschreibt zwei Tage durch (Schritte in Tausend, Schlaf in Stunden): Tag A $= (8, 7)$, Tag B $= (5, 3)$. Berechnen Sie die **euklidische Distanz** zwischen A und B.",
+      "antwort": 5.0,
+      "toleranz": 0.01,
+      "beispielloesung": "$d^{Eucl} = \\sqrt{(8-5)^2 + (7-3)^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5$",
+      "erklaerung": "Die euklidische Distanz ist die direkte (diagonale) Verbindung zwischen den Punkten.",
+      "punkte": 1,
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-clu-14",
+      "lernziel": "LZ2",
+      "schwierigkeit": "leicht",
+      "typ": "zahl",
+      "text": "Zwei Weine werden in einer Verkostung auf einer Skala von 0 bis 10 bewertet (Säure, Süße, Tannin): Wein 1 $= (6, 2, 5)$, Wein 2 $= (3, 4, 1)$. Berechnen Sie die **Manhattan-Distanz**.",
+      "antwort": 9,
+      "toleranz": 0.01,
+      "beispielloesung": "$d^{Man} = |6-3| + |2-4| + |5-1| = 3 + 2 + 4 = 9$",
+      "erklaerung": "Die Manhattan-Distanz summiert die absoluten Differenzen je Merkmal (Weg entlang der Achsen).",
+      "punkte": 1,
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-clu-15",
+      "lernziel": "LZ2",
+      "schwierigkeit": "mittel",
+      "text": "Zwei Smartwatches werden durch Akkulaufzeit (h) und Gewicht (g) beschrieben: Uhr 1 $= (40, 30)$, Uhr 2 $= (25, 38)$.",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie die Manhattan-Distanz.",
+          "antwort": 23,
+          "toleranz": 0.01,
+          "beispielloesung": "$|40-25| + |30-38| = 15 + 8 = 23$",
+          "erklaerung": "Summe der absoluten Differenzen.",
+          "punkte": 1,
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie die euklidische Distanz.",
+          "antwort": 17.0,
+          "toleranz": 0.01,
+          "beispielloesung": "$\\sqrt{15^2 + 8^2} = \\sqrt{225 + 64} = \\sqrt{289} = 17$",
+          "erklaerung": "Wurzel der Summe der quadrierten Differenzen.",
+          "punkte": 1,
+          "label": "b"
+        },
+        {
+          "typ": "multiple_choice",
+          "text": "Welche Aussage gilt allgemein für zwei beliebige Punkte?",
+          "optionen": [
+            "Die Manhattan-Distanz ist nie kleiner als die euklidische Distanz.",
+            "Die euklidische Distanz ist immer größer als die Manhattan-Distanz.",
+            "Beide Distanzen sind immer gleich, wenn nur zwei Merkmale verwendet werden."
+          ],
+          "richtig": [
+            0
+          ],
+          "beispielloesung": "Manhattan ≥ Euklid.",
+          "erklaerung": "Der Weg entlang der Achsen ist mindestens so lang wie die direkte Verbindung (Dreiecksungleichung); gleich sind beide nur, wenn sich die Punkte in höchstens einem Merkmal unterscheiden.",
+          "punkte": 1,
+          "label": "c"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-clu-16",
+      "lernziel": "LZ2",
+      "schwierigkeit": "mittel",
+      "typ": "zahl",
+      "text": "Zwei Kundenrezensionen werden als Vektoren der Worthäufigkeiten für die Wörter (schnell, teuer, defekt, gut) dargestellt: Rezension $i = (2, 0, 1, 2)$, Rezension $k = (1, 1, 0, 2)$. Berechnen Sie die **Cosine Distance** $d^{CS}_{i,k} = 1 - coss(i,k)$ (auf zwei Nachkommastellen).",
+      "antwort": 0.18,
+      "toleranz": 0.011,
+      "beispielloesung": "$i \\cdot k = 2\\cdot1 + 0\\cdot1 + 1\\cdot0 + 2\\cdot2 = 6$  \n$\\|i\\| = \\sqrt{4+0+1+4} = 3$, $\\|k\\| = \\sqrt{1+1+0+4} = \\sqrt{6} \\approx 2,45$  \n$coss = \\frac{6}{3 \\cdot 2,45} \\approx 0,816$  \n$d^{CS} = 1 - 0,816 \\approx 0,18$",
+      "erklaerung": "Die Cosine Similarity misst den Winkel zwischen den Vektoren, nicht ihre Länge. Sie eignet sich daher für Texte unterschiedlicher Länge.",
+      "punkte": 2,
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-clu-17",
+      "lernziel": "LZ2",
+      "schwierigkeit": "mittel",
+      "typ": "multiple_choice",
+      "text": "Welche Aussagen zur **Cosine Similarity** bzw. **Cosine Distance** treffen zu?",
+      "optionen": [
+        "Die Cosine Similarity entspricht dem Kosinus des Winkels zwischen zwei Vektoren.",
+        "Die Vektoren $(2, 4)$ und $(1, 2)$ haben die Cosine Distance 0.",
+        "Die Cosine Distance berücksichtigt vor allem die Länge der Vektoren, nicht ihre Richtung.",
+        "Bei sehr vielen Merkmalen ist die Cosine Distance eine übliche Alternative zur euklidischen Distanz."
+      ],
+      "richtig": [
+        0,
+        1,
+        3
+      ],
+      "beispielloesung": "Richtig sind die Aussagen 1, 2 und 4.",
+      "erklaerung": "$(2,4)$ ist ein Vielfaches von $(1,2)$, der Winkel ist 0, also $coss = 1$ und $d^{CS} = 0$. Die Länge spielt keine Rolle, nur die Richtung.",
+      "punkte": 2,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-clu-18",
+      "lernziel": "LZ2",
+      "schwierigkeit": "mittel",
+      "text": "Ein Supermarkt erfasst über seine Bonuskarte, ob zwei Kunden in einem Monat in zehn Warengruppen eingekauft haben (1 = gekauft, 0 = nicht gekauft):\n\n| Warengruppe | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| Kunde A | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |\n| Kunde B | 1 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie den Simple Matching Coefficient $SMC$.",
+          "antwort": 0.7,
+          "toleranz": 0.001,
+          "beispielloesung": "$M_{11} = 2$, $M_{10} = 2$, $M_{01} = 1$, $M_{00} = 5$  \n$SMC = \\frac{2 + 5}{10} = 0,7$",
+          "erklaerung": "SMC zählt Übereinstimmungen in beide Richtungen: gemeinsam gekauft und gemeinsam nicht gekauft.",
+          "punkte": 1.5,
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie den Jaccard's Coefficient $J$.",
+          "antwort": 0.4,
+          "toleranz": 0.001,
+          "beispielloesung": "$J = \\frac{M_{11}}{M_{11} + M_{10} + M_{01}} = \\frac{2}{5} = 0,4$",
+          "erklaerung": "Jaccard ignoriert die gemeinsamen Nullen ($M_{00}$).",
+          "punkte": 1.5,
+          "label": "b"
+        },
+        {
+          "typ": "freitext",
+          "text": "Welcher der beiden Koeffizienten beschreibt die Ähnlichkeit der Kunden hier besser? Begründen Sie.",
+          "beispielloesung": "**Jaccard.** Die meisten Warengruppen kauft ein Kunde in einem Monat nicht. Dass beide etwas *nicht* gekauft haben, sagt wenig über ihre Ähnlichkeit aus, treibt aber den SMC nach oben (0,7). Jaccard betrachtet nur Warengruppen, die mindestens einer gekauft hat, und zeigt mit 0,4 eine realistischere, mäßige Ähnlichkeit.",
+          "erklaerung": "Bei asymmetrischen binären Merkmalen (die 1 ist informativer als die 0) ist Jaccard meist geeigneter.",
+          "bewertung": [
+            {
+              "kriterium": "Jaccard gewählt",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Begründung: gemeinsame Nullen sind wenig aussagekräftig und blähen SMC auf",
+              "punkte": 1
+            }
+          ],
+          "punkte": 2,
+          "label": "c"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-clu-19",
+      "lernziel": "LZ2",
+      "schwierigkeit": "mittel",
+      "typ": "freitext",
+      "text": "Eine Arztpraxis vergleicht Patienten anhand von 30 seltenen Vorerkrankungen (vorhanden ja/nein). Erklären Sie den Unterschied zwischen **Simple Matching Coefficient** und **Jaccard's Coefficient** und begründen Sie, welcher hier geeigneter ist.",
+      "beispielloesung": "Der **SMC** zählt alle Übereinstimmungen, also gemeinsam vorhanden ($M_{11}$) **und** gemeinsam nicht vorhanden ($M_{00}$), bezogen auf alle Merkmale. **Jaccard** berücksichtigt nur Übereinstimmungen bei vorhandenen Merkmalen und lässt $M_{00}$ weg.\n\nHier ist **Jaccard** geeigneter: Die Erkrankungen sind selten, fast alle Patienten haben bei fast allen Merkmalen eine 0. Mit SMC wären fast alle Patienten sehr ähnlich (nahe 1), nur weil sie dieselben Krankheiten *nicht* haben.",
+      "erklaerung": "Faustregel: SMC für symmetrische binäre Merkmale (0 und 1 gleich informativ), Jaccard für asymmetrische.",
+      "bewertung": [
+        {
+          "kriterium": "SMC: zählt M11 und M00 bezogen auf alle Merkmale",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Jaccard: ignoriert M00",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Begründung für Jaccard wegen seltener Merkmale/vieler gemeinsamer Nullen",
+          "punkte": 1
+        }
+      ],
+      "punkte": 3,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-clu-20",
+      "lernziel": "LZ2",
+      "schwierigkeit": "mittel",
+      "text": "Eine Volkshochschule speichert Anmeldungen mit den kategorischen Merkmalen Standort und Kurs:\n\n| Anmeldung | Standort | Kurs |\n|---|---|---|\n| 1 | Hamburg | Excel |\n| 2 | Kiel | Spanisch |\n| 3 | Bremen | Excel |\n\nBeide Merkmale werden per One-Hot Encoding in binäre Spalten umgewandelt (eine Spalte je vorkommender Kategorie).",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie den Jaccard's Coefficient $J$ zwischen Anmeldung 1 und 3 (auf zwei Nachkommastellen).",
+          "antwort": 0.33,
+          "toleranz": 0.011,
+          "beispielloesung": "One-Hot-Spalten: Hamburg, Kiel, Bremen, Excel, Spanisch.  \nAnmeldung 1: (1, 0, 0, 1, 0), Anmeldung 3: (0, 0, 1, 1, 0).  \n$M_{11} = 1$ (Excel), $M_{10} = 1$ (Hamburg), $M_{01} = 1$ (Bremen).  \n$J = \\frac{1}{1+1+1} \\approx 0{,}33$",
+          "erklaerung": "Nur Spalten mit mindestens einer 1 zählen im Nenner.",
+          "punkte": 2,
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Geben Sie die zugehörige **Jaccard-Distanz** $1 - J$ an (auf zwei Nachkommastellen).",
+          "antwort": 0.67,
+          "toleranz": 0.011,
+          "beispielloesung": "$1 - 0{,}33 \\approx 0{,}67$",
+          "erklaerung": "Ähnlichkeit und Distanz ergänzen sich zu 1.",
+          "punkte": 1,
+          "label": "b"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-clu-21",
+      "lernziel": "LZ2",
+      "schwierigkeit": "leicht",
+      "text": "Wählen Sie jeweils das **am besten geeignete** Distanz- bzw. Ähnlichkeitsmaß.",
+      "teile": [
+        {
+          "typ": "multiple_choice",
+          "text": "Ein Filmportal vergleicht Nutzer anhand der Frage, welche von 5.000 Filmen sie gesehen haben (ja/nein).",
+          "optionen": [
+            "Jaccard's Coefficient",
+            "Euklidische Distanz auf den Rohwerten",
+            "Manhattan-Distanz"
+          ],
+          "richtig": [
+            0
+          ],
+          "beispielloesung": "Jaccard's Coefficient.",
+          "erklaerung": "Binäre, asymmetrische Merkmale: Gemeinsam nicht gesehene Filme sagen wenig aus.",
+          "punkte": 1,
+          "label": "a"
+        },
+        {
+          "typ": "multiple_choice",
+          "text": "Ein Nachrichtendienst vergleicht Artikel unterschiedlicher Länge anhand ihrer Worthäufigkeiten.",
+          "optionen": [
+            "Simple Matching Coefficient",
+            "Cosine Distance",
+            "Manhattan-Distanz auf den Rohhäufigkeiten"
+          ],
+          "richtig": [
+            1
+          ],
+          "beispielloesung": "Cosine Distance.",
+          "erklaerung": "Die Cosine Distance ist unabhängig von der Vektorlänge (Artikellänge) und für hochdimensionale Daten üblich.",
+          "punkte": 1,
+          "label": "b"
+        },
+        {
+          "typ": "multiple_choice",
+          "text": "Ein Immobilienportal vergleicht Wohnungen anhand von normalisierter Fläche und normalisiertem Baujahr.",
+          "optionen": [
+            "Euklidische Distanz",
+            "Jaccard's Coefficient",
+            "Simple Matching Coefficient"
+          ],
+          "richtig": [
+            0
+          ],
+          "beispielloesung": "Euklidische Distanz.",
+          "erklaerung": "Zwei numerische, normalisierte Merkmale: Die euklidische (oder Manhattan-) Distanz ist hier der Standard.",
+          "punkte": 1,
+          "label": "c"
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-clu-22",
+      "lernziel": "LZ2",
+      "schwierigkeit": "mittel",
+      "typ": "freitext",
+      "text": "Ein Maschinenbauer will Messreihen von Industrieanlagen mit der euklidischen Distanz clustern. Die Daten enthalten 40 Sensoren, teils stark korreliert, einzelne extreme Messspitzen und ein kategorisches Merkmal „Hersteller“. Nennen Sie **drei** Probleme der euklidischen Distanz in dieser Situation und jeweils eine Abhilfe.",
+      "beispielloesung": "1. **Ausreißer/Messspitzen:** Durch das Quadrieren erhalten große Abweichungen sehr viel Gewicht. Abhilfe: Ausreißer vorher behandeln oder Manhattan-Distanz verwenden.\n2. **Korrelierte Merkmale:** Stark korrelierte Sensoren messen fast dasselbe und gehen mehrfach in die Distanz ein. Abhilfe: Mahalanobis-Distanz oder vorher Dimensionsreduktion (PCA).\n3. **Viele Merkmale (40 Dimensionen):** Distanzen werden in hohen Dimensionen wenig aussagekräftig. Abhilfe: Cosine Distance oder Dimensionsreduktion.\n4. **Kategorisches Merkmal:** „Hersteller“ ist nicht numerisch. Abhilfe: One-Hot Encoding oder getrennte Distanz (z. B. SMC) und gewichtete Summe.",
+      "erklaerung": "Drei der vier Punkte mit passender Abhilfe genügen.",
+      "bewertung": [
+        {
+          "kriterium": "Erstes Problem mit passender Abhilfe",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Zweites Problem mit passender Abhilfe",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Drittes Problem mit passender Abhilfe",
+          "punkte": 1
+        }
+      ],
+      "punkte": 3,
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-clu-23",
+      "lernziel": "LZ2",
+      "schwierigkeit": "schwer",
+      "text": "Ein Gebrauchtwagenhändler beschreibt Autos durch zwei kategorische Merkmale (Marke, Getriebe) und zwei bereits Min-Max-normalisierte numerische Merkmale (Kilometerstand, Alter):\n\n| Auto | Marke | Getriebe | Kilometerstand | Alter |\n|---|---|---|---|---|\n| 1 | VW | Automatik | 0,2 | 0,5 |\n| 2 | VW | Schaltung | 0,8 | 0,1 |\n\nDie Gesamtdistanz kombiniert die SMC-Distanz $1 - SMC$ der kategorischen Merkmale und die euklidische Distanz der numerischen Merkmale, jeweils gewichtet mit der Anzahl der Merkmale und geteilt durch die Gesamtzahl der Merkmale:\n\n$$d = \\frac{2 \\cdot (1 - SMC) + 2 \\cdot d^{Eucl}}{2 + 2}$$",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie die SMC-Distanz $1 - SMC$ für die kategorischen Merkmale.",
+          "antwort": 0.5,
+          "toleranz": 0.001,
+          "beispielloesung": "Übereinstimmung bei Marke (VW = VW), keine bei Getriebe: $SMC = \\frac{1}{2}$, also $1 - SMC = 0{,}5$.",
+          "erklaerung": "Bei kategorischen Merkmalen zählt man übereinstimmende Werte bezogen auf alle Merkmale.",
+          "punkte": 1,
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie die euklidische Distanz der numerischen Merkmale (zwei Nachkommastellen).",
+          "antwort": 0.72,
+          "toleranz": 0.011,
+          "beispielloesung": "$\\sqrt{(0{,}2-0{,}8)^2 + (0{,}5-0{,}1)^2} = \\sqrt{0{,}36 + 0{,}16} = \\sqrt{0{,}52} \\approx 0,72$",
+          "erklaerung": "Die Merkmale sind bereits normalisiert, daher dominiert keines die Distanz.",
+          "punkte": 1.5,
+          "label": "b"
+        },
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie die gewichtete Gesamtdistanz (zwei Nachkommastellen).",
+          "antwort": 0.61,
+          "toleranz": 0.011,
+          "beispielloesung": "$\\frac{2 \\cdot 0{,}5 + 2 \\cdot 0,72}{4} \\approx 0,61$",
+          "erklaerung": "Jede Teildistanz wird mit der Anzahl ihrer Merkmale gewichtet und durch die Gesamtzahl der Merkmale geteilt.",
+          "punkte": 1.5,
+          "label": "c"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-clu-24",
+      "lernziel": "LZ2",
+      "schwierigkeit": "leicht",
+      "typ": "lueckentext",
+      "text": "Ergänzen Sie die Lücken.\n\nDie Manhattan-Distanz summiert die {{1}} Differenzen der Merkmale.\n\nDie euklidische Distanz ist die Wurzel aus der Summe der {{2}} Differenzen.\n\nDie Cosine Distance berechnet man als $1$ minus die Cosine {{3}}.",
+      "luecken": [
+        [
+          "absoluten",
+          "absolute",
+          "betragsmäßigen",
+          "betraglichen"
+        ],
+        [
+          "quadrierten",
+          "quadrierte",
+          "quadratischen",
+          "squared"
+        ],
+        [
+          "similarity",
+          "ähnlichkeit"
+        ]
+      ],
+      "beispielloesung": "1: absoluten  \n2: quadrierten  \n3: Similarity (Ähnlichkeit)",
+      "erklaerung": "$d^{Man} = \\sum |x_{i,j} - x_{k,j}|$, $d^{Eucl} = \\sqrt{\\sum (x_{i,j} - x_{k,j})^2}$, $d^{CS} = 1 - coss$.",
+      "punkte": 1.5,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-clu-25",
+      "lernziel": "LZ3",
+      "schwierigkeit": "leicht",
+      "typ": "multiple_choice",
+      "text": "Ein Autovermieter clustert Kunden nach Alter (18–80 Jahre) und Jahresumsatz (0–40.000 €) mit K-Means und euklidischer Distanz, **ohne** zu normalisieren. Welche Aussagen treffen zu?",
+      "optionen": [
+        "Die Distanzen werden fast vollständig vom Jahresumsatz bestimmt.",
+        "Das Alter hat kaum Einfluss auf die Clusterbildung.",
+        "Beide Merkmale gehen gleich stark ein, weil die euklidische Distanz alle Merkmale gleich gewichtet.",
+        "Eine Normalisierung (z. B. Min-Max) bringt beide Merkmale auf eine vergleichbare Skala."
+      ],
+      "richtig": [
+        0,
+        1,
+        3
+      ],
+      "beispielloesung": "Richtig sind die Aussagen 1, 2 und 4.",
+      "erklaerung": "Unterschiede im Umsatz liegen im Bereich von Tausenden, beim Alter höchstens bei 62. Ohne Normalisierung dominiert das Merkmal mit dem größten Wertebereich.",
+      "punkte": 2,
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-clu-26",
+      "lernziel": "LZ3",
+      "schwierigkeit": "leicht",
+      "typ": "zahl",
+      "text": "Eine Wetterstation misst an vier Tagen die Höchsttemperaturen 12, 18, 30 und 21 °C. Berechnen Sie den **Min-Max-normalisierten** Wert für 21 °C.",
+      "antwort": 0.5,
+      "toleranz": 0.001,
+      "beispielloesung": "$X^{mm} = \\frac{21 - 12}{30 - 12} = \\frac{9}{18} = 0{,}5$",
+      "erklaerung": "Min-Max-Normalisierung bildet den kleinsten Wert auf 0 und den größten auf 1 ab.",
+      "punkte": 1,
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-clu-27",
+      "lernziel": "LZ3",
+      "schwierigkeit": "mittel",
+      "typ": "zahl",
+      "text": "Ein Callcenter misst die Wartezeiten von fünf Anrufen: 4, 6, 8, 10 und 12 Minuten. Berechnen Sie den **z-normalisierten** Wert der Wartezeit 12 Minuten (zwei Nachkommastellen). Verwenden Sie für die Standardabweichung $\\tilde{s} = \\sqrt{\\frac{1}{N-1}\\sum_{i=1}^N (x_i-\\bar{x})^2}$.",
+      "antwort": 1.26,
+      "toleranz": 0.011,
+      "beispielloesung": "$\\bar{x} = \\frac{40}{5} = 8$  \n$\\tilde{s}^2 = \\frac{16 + 4 + 0 + 4 + 16}{4} = 10$, $\\tilde{s} = \\sqrt{10} \\approx 3,16$  \n$X^z = \\frac{12 - 8}{3,16} \\approx 1,26$",
+      "erklaerung": "Nach der z-Normalisierung hat das Merkmal Mittelwert 0 und Standardabweichung 1.",
+      "punkte": 3,
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-clu-28",
+      "lernziel": "LZ3",
+      "schwierigkeit": "leicht",
+      "typ": "lueckentext",
+      "text": "Ein Onlineshop speichert die Zahlungsart mit den Kategorien {Rechnung, Karte, PayPal} und kodiert sie per One-Hot Encoding in dieser Reihenfolge.\n\nAus dem einen Merkmal werden {{1}} neue Spalten.\n\nDie Zahlungsart „Karte“ wird zum Vektor [ {{2}}, {{3}}, {{4}} ].",
+      "luecken": [
+        [
+          "3",
+          "drei"
+        ],
+        [
+          "0"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "beispielloesung": "1: 3  \nKarte $= [0, 1, 0]$",
+      "erklaerung": "Jede Kategorie bekommt eine eigene Spalte; genau eine Stelle ist 1 (hot), alle anderen 0 (cold).",
+      "punkte": 2,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-clu-29",
+      "lernziel": "LZ3",
+      "schwierigkeit": "mittel",
+      "text": "Eine Wohnungsbaugenossenschaft beschreibt vier Wohnungen durch Fläche und Kaltmiete:\n\n| Wohnung | Fläche (m²) | Kaltmiete (€) |\n|---|---|---|\n| 1 | 60 | 900 |\n| 2 | 80 | 950 |\n| 3 | 40 | 500 |\n| 4 | 100 | 1300 |",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie die euklidische Distanz zwischen Wohnung 1 und 2 **ohne** Normalisierung (zwei Nachkommastellen).",
+          "antwort": 53.85,
+          "toleranz": 0.011,
+          "beispielloesung": "$\\sqrt{20^2 + 50^2} = \\sqrt{2900} \\approx 53,85$",
+          "erklaerung": "Die Rohwerte werden direkt verwendet.",
+          "punkte": 1,
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Normalisieren Sie beide Merkmale mit Min-Max über **alle vier** Wohnungen und berechnen Sie dann die euklidische Distanz zwischen Wohnung 1 und 2 (zwei Nachkommastellen).",
+          "antwort": 0.34,
+          "toleranz": 0.011,
+          "beispielloesung": "Fläche: min 40, max 100 → W1: $\\frac{20}{60} \\approx 0,333$, W2: $\\frac{40}{60} \\approx 0,667$  \nMiete: min 500, max 1300 → W1: $\\frac{400}{800} = 0,500$, W2: $\\frac{450}{800} \\approx 0,5625$  \n$\\sqrt{(0,333)^2 + (0,0625)^2} \\approx 0,34$",
+          "erklaerung": "Minimum und Maximum werden über alle Datensätze bestimmt, nicht nur über die beiden verglichenen.",
+          "punkte": 3,
+          "label": "b"
+        },
+        {
+          "typ": "freitext",
+          "text": "Vergleichen Sie die Ergebnisse aus a) und b): Welches Merkmal bestimmt jeweils die Distanz?",
+          "beispielloesung": "Ohne Normalisierung bestimmt die **Miete** die Distanz (50 € Unterschied gegenüber 20 m²), obwohl der Flächenunterschied im Verhältnis zur Spannweite viel größer ist. Nach der Normalisierung dominiert die **Fläche** (Differenz 0,33 gegenüber 0,06), denn 20 m² sind ein Drittel der Flächenspanne, 50 € aber nur gut 6 % der Mietspanne.",
+          "erklaerung": "Ohne Normalisierung hängt das Ergebnis von den Einheiten ab, nicht von der tatsächlichen Bedeutung der Unterschiede.",
+          "bewertung": [
+            {
+              "kriterium": "Ohne Normalisierung dominiert die Miete (größere Zahlen)",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Mit Normalisierung dominiert die Fläche, mit Begründung über die Spannweiten",
+              "punkte": 1
+            }
+          ],
+          "punkte": 2,
+          "label": "c"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-clu-30",
+      "lernziel": "LZ3",
+      "schwierigkeit": "mittel",
+      "typ": "freitext",
+      "text": "Ein Reiseportal will das Merkmal „Reiseziel“ mit den Werten Spanien, Italien und Griechenland für ein Clustering verwenden. Ein Kollege schlägt vor, einfach Spanien = 1, Italien = 2, Griechenland = 3 zu kodieren. Erklären Sie das Problem dieser Kodierung, nennen Sie eine bessere Alternative und einen Nachteil dieser Alternative.",
+      "beispielloesung": "**Problem:** Die Zahlen unterstellen eine Reihenfolge und Abstände, die es nicht gibt: Spanien wäre zu Griechenland doppelt so weit entfernt wie zu Italien. Distanzbasierte Verfahren würden diese künstlichen Abstände verwenden.\n\n**Alternative:** One-Hot Encoding: je Kategorie eine binäre Spalte (Spanien = [1, 0, 0], Italien = [0, 1, 0], Griechenland = [0, 0, 1]). Alle Kategorien haben dann den gleichen Abstand zueinander.\n\n**Nachteil:** Bei vielen Kategorien entstehen sehr viele (dünn besetzte) Spalten; die Dimension steigt stark.",
+      "erklaerung": "Alternativ kann man kategorische Merkmale getrennt mit SMC/Jaccard behandeln und die Distanzen gewichtet kombinieren.",
+      "bewertung": [
+        {
+          "kriterium": "Problem: künstliche Ordnung/Abstände",
+          "punkte": 1
+        },
+        {
+          "kriterium": "One-Hot Encoding als Alternative korrekt beschrieben",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Nachteil: viele zusätzliche Spalten/hohe Dimension",
+          "punkte": 1
+        }
+      ],
+      "punkte": 3,
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-clu-31",
+      "lernziel": "LZ3",
+      "schwierigkeit": "mittel",
+      "typ": "multiple_choice",
+      "text": "Welche Aussagen zu **Min-Max-Normalisierung** und **z-Normalisierung** treffen zu?",
+      "optionen": [
+        "Nach Min-Max-Normalisierung liegen alle Werte des Merkmals genau im Bereich $[0, 1]$.",
+        "Ein einzelner extremer Ausreißer drückt bei Min-Max die übrigen Werte auf einen schmalen Bereich zusammen.",
+        "Nach z-Normalisierung hat das Merkmal den Mittelwert 0 und die Standardabweichung 1.",
+        "Die z-Normalisierung garantiert, dass alle Merkmale anschließend exakt denselben Wertebereich haben.",
+        "Die z-Normalisierung macht aus jeder Verteilung eine Normalverteilung."
+      ],
+      "richtig": [
+        0,
+        1,
+        2
+      ],
+      "beispielloesung": "Richtig sind die Aussagen 1, 2 und 3.",
+      "erklaerung": "Die z-Normalisierung verschiebt und skaliert nur; Form der Verteilung und Wertebereich bleiben unterschiedlich. Mit Ausreißern geht sie besser um als Min-Max.",
+      "punkte": 2.5,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-clu-32",
+      "lernziel": "LZ3",
+      "schwierigkeit": "mittel",
+      "text": "Ein Webshop misst die Ladezeiten einer Seite in Millisekunden: 10, 12, 14, 15 und 100 ms (der letzte Wert stammt von einem Serverausfall).",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie den Min-Max-normalisierten Wert für 15 ms (drei Nachkommastellen).",
+          "antwort": 0.056,
+          "toleranz": 0.002,
+          "beispielloesung": "$\\frac{15 - 10}{100 - 10} = \\frac{5}{90} \\approx 0,056$",
+          "erklaerung": "Minimum 10, Maximum 100.",
+          "punkte": 1,
+          "label": "a"
+        },
+        {
+          "typ": "freitext",
+          "text": "Was bedeutet das für die normalisierten Werte der vier normalen Ladezeiten und damit für ein anschließendes Clustering?",
+          "beispielloesung": "Die vier normalen Werte liegen nach der Normalisierung alle zwischen 0 und etwa 0,06, der Ausreißer bei 1. Die Unterschiede zwischen den normalen Ladezeiten werden fast unsichtbar; im Clustering fallen sie gegenüber anderen Merkmalen kaum ins Gewicht. Besser: Ausreißer vorher behandeln oder z-Normalisierung verwenden.",
+          "erklaerung": "Min-Max-Normalisierung ist empfindlich gegenüber Ausreißern.",
+          "bewertung": [
+            {
+              "kriterium": "Normale Werte werden auf einen sehr schmalen Bereich gestaucht",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Folge fürs Clustering bzw. Abhilfe genannt",
+              "punkte": 1
+            }
+          ],
+          "punkte": 2,
+          "label": "b"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-clu-33",
+      "lernziel": "LZ3",
+      "schwierigkeit": "schwer",
+      "text": "Ein Ferienhausportal beschreibt Unterkünfte durch die Lage (Stadt, Land, Küste) und die bereits Min-Max-normalisierte Fläche:\n\n| Unterkunft | Lage | Fläche (normalisiert) |\n|---|---|---|\n| U1 | Stadt | 0,4 |\n| U2 | Küste | 0,1 |\n\nDie Lage wird per One-Hot Encoding in der Reihenfolge (Stadt, Land, Küste) kodiert.",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie die euklidische Distanz zwischen U1 und U2 über alle kodierten Merkmale (zwei Nachkommastellen).",
+          "antwort": 1.45,
+          "toleranz": 0.011,
+          "beispielloesung": "U1 $= (1, 0, 0, 0{,}4)$, U2 $= (0, 0, 1, 0{,}1)$  \n$\\sqrt{1 + 0 + 1 + 0{,}09} = \\sqrt{2{,}09} \\approx 1,45$",
+          "erklaerung": "Eine unterschiedliche Kategorie trägt bei One-Hot Encoding immer $1^2 + 1^2 = 2$ zur Quadratsumme bei.",
+          "punkte": 2,
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie die Manhattan-Distanz zwischen U1 und U2 über alle kodierten Merkmale.",
+          "antwort": 2.3,
+          "toleranz": 0.011,
+          "beispielloesung": "$1 + 0 + 1 + 0{,}3 = 2{,}3$",
+          "erklaerung": "Unterschiedliche Kategorien tragen bei Manhattan immer 2 bei.",
+          "punkte": 1,
+          "label": "b"
+        },
+        {
+          "typ": "freitext",
+          "text": "Welches Problem zeigt sich bei dieser Kodierung im Verhältnis von Lage und Fläche?",
+          "beispielloesung": "Ein Unterschied in der Lage zählt immer voll ($\\sqrt{2}$ bzw. 2), während die normalisierte Fläche höchstens 1 beitragen kann. Die Lage dominiert dadurch die Distanz, besonders bei mehreren kategorischen Merkmalen. Man kann die One-Hot-Spalten gewichten oder die Merkmalsgruppen getrennt berechnen und gewichtet kombinieren.",
+          "erklaerung": "One-Hot-Spalten und normalisierte numerische Merkmale sind nicht automatisch gleich gewichtet.",
+          "bewertung": [
+            {
+              "kriterium": "Lage-Unterschied trägt mehr bei als die Fläche maximal kann",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Folge (Dominanz) oder Abhilfe (Gewichtung) genannt",
+              "punkte": 1
+            }
+          ],
+          "punkte": 2,
+          "label": "c"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-clu-34",
+      "lernziel": "LZ3",
+      "schwierigkeit": "leicht",
+      "typ": "multiple_choice",
+      "text": "Eine Krankenkasse möchte Versicherte clustern. Für welche Merkmale ist ein One-Hot Encoding (oder eine andere Behandlung als kategorisches Merkmal) nötig, bevor man euklidische Distanzen berechnet?",
+      "optionen": [
+        "Tarif (Basis, Komfort, Premium – ohne festen Abstand zwischen den Stufen)",
+        "Alter in Jahren",
+        "Postleitzahl des Wohnorts (als Zahl gespeichert)",
+        "Bundesland",
+        "Anzahl Arztbesuche im letzten Jahr"
+      ],
+      "richtig": [
+        0,
+        2,
+        3
+      ],
+      "beispielloesung": "Tarif, Postleitzahl und Bundesland.",
+      "erklaerung": "Die Postleitzahl ist zwar eine Zahl, aber ein kategorisches Merkmal: 49074 und 49076 sind nicht „fast gleich“ im Sinne einer Messgröße. Alter und Anzahl Arztbesuche sind echte numerische Merkmale.",
+      "punkte": 2,
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-clu-35",
+      "lernziel": "LZ3",
+      "schwierigkeit": "mittel",
+      "text": "Vier Teilnehmende eines Onlinekurses haben 3, 5, 7 und 9 Stunden gelernt. Das Merkmal soll für ein Clustering z-normalisiert werden.",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie den z-normalisierten Wert für 9 Stunden (zwei Nachkommastellen). Verwenden Sie für die Standardabweichung $\\tilde{s} = \\sqrt{\\frac{1}{N-1}\\sum_{i=1}^N (x_i-\\bar{x})^2}$.",
+          "antwort": 1.16,
+          "toleranz": 0.011,
+          "beispielloesung": "$\\bar{x} = 6$, $\\tilde{s}^2 = \\frac{9 + 1 + 1 + 9}{3} \\approx 6{,}67$, $\\tilde{s} \\approx 2,582$  \n$X^z = \\frac{9 - 6}{2,582} \\approx 1,16$",
+          "erklaerung": "Mittelwert und Standardabweichung werden über alle Datensätze berechnet.",
+          "punkte": 2,
+          "label": "a"
+        },
+        {
+          "typ": "freitext",
+          "text": "Warum müssen Mittelwert und Standardabweichung (bzw. Minimum und Maximum) über **alle** Datensätze berechnet werden und nicht nur über die beiden, deren Distanz gerade interessiert?",
+          "beispielloesung": "Alle Datensätze müssen auf **dieselbe** Skala gebracht werden, sonst sind die Distanzen nicht vergleichbar. Würde man nur zwei Datensätze verwenden, lägen sie z. B. bei Min-Max immer bei 0 und 1 – jedes Paar hätte dann den maximalen Abstand, egal wie ähnlich die Werte tatsächlich sind.",
+          "erklaerung": "Normalisierungsparameter gehören zum Merkmal, nicht zum einzelnen Paar.",
+          "bewertung": [
+            {
+              "kriterium": "Gemeinsame Skala für alle Datensätze nötig",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Folge bei paarweiser Berechnung (z. B. immer 0 und 1) erklärt",
+              "punkte": 1
+            }
+          ],
+          "punkte": 2,
+          "label": "b"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-clu-36",
+      "lernziel": "LZ3",
+      "schwierigkeit": "leicht",
+      "typ": "freitext",
+      "text": "Ein Startup clustert Bewerbungen nach Berufserfahrung (Jahre), Gehaltswunsch (€) und Studienfach. Nennen Sie die **zwei** Vorbereitungsschritte, die vor einem distanzbasierten Clustering nötig sind, und begründen Sie jeweils kurz.",
+      "beispielloesung": "1. **Normalisierung** (Min-Max oder z) der numerischen Merkmale Berufserfahrung und Gehaltswunsch: Sonst dominiert der Gehaltswunsch mit seinen großen Zahlen jede Distanz.\n2. **One-Hot Encoding** des kategorischen Merkmals Studienfach: Distanzfunktionen wie die euklidische Distanz brauchen numerische Werte, und eine einfache Nummerierung würde künstliche Abstände erzeugen.",
+      "erklaerung": "Distanzbasierte Verfahren brauchen vergleichbare, numerische Merkmale.",
+      "bewertung": [
+        {
+          "kriterium": "Normalisierung mit Begründung (Skalen)",
+          "punkte": 1
+        },
+        {
+          "kriterium": "One-Hot Encoding mit Begründung (kategorisch)",
+          "punkte": 1
+        }
+      ],
+      "punkte": 2,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-clu-37",
+      "lernziel": "LZ4",
+      "schwierigkeit": "schwer",
+      "text": "Ein Lieferdienst plant zwei Depots und gruppiert dazu sechs Kundenstandorte (Koordinaten in km) mit K-Means ($K = 2$, euklidische Distanz):\n\n| Punkt | P1 | P2 | P3 | P4 | P5 | P6 |\n|---|---|---|---|---|---|---|\n| $x$ | 1 | 2 | 4 | 7 | 8 | 6 |\n| $y$ | 2 | 1 | 5 | 6 | 8 | 8 |\n\nInitiale Centroids: $c_1 = (2, 2)$, $c_2 = (6, 6)$.",
+      "teile": [
+        {
+          "typ": "lueckentext",
+          "text": "Führen Sie den Zuordnungsschritt der ersten Iteration durch. Geben Sie für jeden Punkt die Nummer des Clusters (1 oder 2) an.\n\nP1: {{1}}, P2: {{2}}, P3: {{3}}, P4: {{4}}, P5: {{5}}, P6: {{6}}",
+          "luecken": [
+            [
+              "1"
+            ],
+            [
+              "1"
+            ],
+            [
+              "2"
+            ],
+            [
+              "2"
+            ],
+            [
+              "2"
+            ],
+            [
+              "2"
+            ]
+          ],
+          "beispielloesung": "| Punkt | $d$ zu $c_1$ | $d$ zu $c_2$ | Cluster |\n|---|---|---|---|\n| P1 | 1,00 | 6,40 | 1 |\n| P2 | 1,00 | 6,40 | 1 |\n| P3 | 3,61 | 2,24 | 2 |\n| P4 | 6,40 | 1,00 | 2 |\n| P5 | 8,49 | 2,83 | 2 |\n| P6 | 7,21 | 2,00 | 2 |",
+          "erklaerung": "Jeder Punkt kommt zum Centroid mit der kleinsten Distanz. P3 liegt näher an $c_2$ ($\\approx 2{,}24$) als an $c_1$ ($\\approx 3{,}61$).",
+          "punkte": 4,
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie die neue $x$-Koordinate von $c_1$.",
+          "antwort": 1.5,
+          "toleranz": 0.01,
+          "beispielloesung": "$c_1' = \\left(\\frac{1+2}{2}, \\frac{2+1}{2}\\right) = (1,5; 1,5)$",
+          "erklaerung": "Neuer Centroid = Mittelwert der zugeordneten Punkte.",
+          "punkte": 1,
+          "label": "b"
+        },
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie die neue $y$-Koordinate von $c_1$.",
+          "antwort": 1.5,
+          "toleranz": 0.01,
+          "beispielloesung": "$y = \\frac{2+1}{2} = 1,5$",
+          "erklaerung": "Mittelwert der $y$-Werte von P1 und P2.",
+          "punkte": 1,
+          "label": "c"
+        },
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie die neue $x$-Koordinate von $c_2$.",
+          "antwort": 6.25,
+          "toleranz": 0.01,
+          "beispielloesung": "$x = \\frac{4+7+8+6}{4} = 6,25$",
+          "erklaerung": "Mittelwert der $x$-Werte von P3 bis P6.",
+          "punkte": 1,
+          "label": "d"
+        },
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie die neue $y$-Koordinate von $c_2$.",
+          "antwort": 6.75,
+          "toleranz": 0.01,
+          "beispielloesung": "$y = \\frac{5+6+8+8}{4} = 6,75$",
+          "erklaerung": "Mittelwert der $y$-Werte von P3 bis P6.",
+          "punkte": 1,
+          "label": "e"
+        },
+        {
+          "typ": "freitext",
+          "text": "Ist das Clustering nach dieser Iteration stabil? Begründen Sie mit einer Rechnung.",
+          "beispielloesung": "Man führt den Zuordnungsschritt mit den neuen Centroids $c_1' = (1{,}5; 1{,}5)$ und $c_2' = (6{,}25; 6{,}75)$ erneut durch:\n\n| Punkt | $d$ zu $c_1'$ | $d$ zu $c_2'$ | Cluster |\n|---|---|---|---|\n| P1 | 0,71 | 7,08 | 1 |\n| P2 | 0,71 | 7,15 | 1 |\n| P3 | 4,30 | 2,85 | 2 |\n| P4 | 7,11 | 1,06 | 2 |\n| P5 | 9,19 | 2,15 | 2 |\n| P6 | 7,91 | 1,27 | 2 |\n\nKein Punkt wechselt den Cluster (auch P3 bleibt bei $c_2'$), also ändern sich die Centroids nicht mehr: Das Clustering ist **stabil**.",
+          "erklaerung": "Stabil heißt: Ein weiterer Zuordnungsschritt ändert keine Zuordnung.",
+          "bewertung": [
+            {
+              "kriterium": "Erneute Zuordnung mit neuen Centroids durchgeführt (mind. für den kritischen Punkt P3)",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Korrekte Schlussfolgerung: stabil, da keine Zuordnung wechselt",
+              "punkte": 1
+            }
+          ],
+          "punkte": 2,
+          "label": "f"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-clu-38",
+      "lernziel": "LZ4",
+      "schwierigkeit": "schwer",
+      "text": "Ein Fitnessstudio beschreibt sieben Mitglieder durch (Besuche pro Monat, Anteil Kurse in Zehnteln):\n\n| Mitglied | M1 | M2 | M3 | M4 | M5 | M6 | M7 |\n|---|---|---|---|---|---|---|---|\n| Besuche | 2 | 3 | 10 | 12 | 6 | 11 | 7 |\n| Kursanteil | 8 | 9 | 2 | 3 | 6 | 1 | 5 |\n\nFühren Sie eine Iteration K-Means mit $K = 3$ und **Manhattan-Distanz** durch. Initiale Centroids: $c_1 = (2, 9)$, $c_2 = (11, 2)$, $c_3 = (6, 5)$. Die neuen Centroids sind wie bei K-Means üblich die **Mittelwerte** der zugeordneten Punkte.",
+      "teile": [
+        {
+          "typ": "lueckentext",
+          "text": "Ordnen Sie jedes Mitglied einem Cluster zu (1, 2 oder 3).\n\nM1: {{1}}, M2: {{2}}, M3: {{3}}, M4: {{4}}, M5: {{5}}, M6: {{6}}, M7: {{7}}",
+          "luecken": [
+            [
+              "1"
+            ],
+            [
+              "1"
+            ],
+            [
+              "2"
+            ],
+            [
+              "2"
+            ],
+            [
+              "3"
+            ],
+            [
+              "2"
+            ],
+            [
+              "3"
+            ]
+          ],
+          "beispielloesung": "| Mitglied | $d$ zu $c_1$ | $d$ zu $c_2$ | $d$ zu $c_3$ | Cluster |\n|---|---|---|---|---|\n| M1 | 1 | 15 | 7 | 1 |\n| M2 | 1 | 15 | 7 | 1 |\n| M3 | 15 | 1 | 7 | 2 |\n| M4 | 16 | 2 | 8 | 2 |\n| M5 | 7 | 9 | 1 | 3 |\n| M6 | 17 | 1 | 9 | 2 |\n| M7 | 9 | 7 | 1 | 3 |",
+          "erklaerung": "Manhattan-Distanz: Summe der absoluten Differenzen. Jedes Mitglied kommt zum Centroid mit der kleinsten Distanz.",
+          "punkte": 3.5,
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie die neue Besuche-Koordinate ($x$) von $c_2$.",
+          "antwort": 11.0,
+          "toleranz": 0.01,
+          "beispielloesung": "Cluster 2 = M3, M4, M6: $\\frac{10+12+11}{3} = 11$",
+          "erklaerung": "Mittelwert der zugeordneten Punkte.",
+          "punkte": 1,
+          "label": "b"
+        },
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie die neue Kursanteil-Koordinate ($y$) von $c_2$.",
+          "antwort": 2.0,
+          "toleranz": 0.01,
+          "beispielloesung": "$\\frac{2+3+1}{3} = 2$ – $c_2$ bleibt also bei $(11, 2)$.",
+          "erklaerung": "Mittelwert der zugeordneten Punkte.",
+          "punkte": 1,
+          "label": "c"
+        },
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie die neue Besuche-Koordinate ($x$) von $c_3$.",
+          "antwort": 6.5,
+          "toleranz": 0.01,
+          "beispielloesung": "Cluster 3 = M5, M7: $\\frac{6+7}{2} = 6,5$",
+          "erklaerung": "Mittelwert der zugeordneten Punkte.",
+          "punkte": 1,
+          "label": "d"
+        },
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie die neue Kursanteil-Koordinate ($y$) von $c_3$.",
+          "antwort": 5.5,
+          "toleranz": 0.01,
+          "beispielloesung": "$\\frac{6+5}{2} = 5,5$; außerdem $c_1' = (2,5; 8,5)$.",
+          "erklaerung": "Mittelwert der zugeordneten Punkte.",
+          "punkte": 1,
+          "label": "e"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-clu-39",
+      "lernziel": "LZ4",
+      "schwierigkeit": "leicht",
+      "typ": "multiple_choice",
+      "text": "Welche Aussagen zum Ablauf von **K-Means** treffen zu?",
+      "optionen": [
+        "Zu Beginn werden $K$ Centroids initialisiert, z. B. zufällig oder mit k-means++.",
+        "Jeder Datenpunkt wird dem Cluster mit dem nächstgelegenen Centroid zugeordnet.",
+        "Die neuen Centroids sind die Mittelwerte der jeweils zugeordneten Punkte.",
+        "In jeder Iteration werden die beiden ähnlichsten Cluster zusammengeführt.",
+        "Das Verfahren stoppt z. B., wenn sich die Zuordnungen nicht mehr ändern."
+      ],
+      "richtig": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "beispielloesung": "Richtig sind alle Aussagen außer „die beiden ähnlichsten Cluster zusammenführen“.",
+      "erklaerung": "Das Zusammenführen der ähnlichsten Cluster beschreibt agglomeratives Clustering.",
+      "punkte": 2.5,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-clu-40",
+      "lernziel": "LZ4",
+      "schwierigkeit": "mittel",
+      "typ": "lueckentext",
+      "text": "Ergänzen Sie die Beschreibung des K-Means-Algorithmus.\n\nSolange das Stoppkriterium nicht erfüllt ist: Berechne für jeden Punkt die Distanz zu allen {{1}} und ordne ihn dem nächsten zu. Berechne danach jeden Centroid neu als {{2}} der zugeordneten Punkte. Ein übliches Stoppkriterium sind {{3}} Cluster, d. h., kein Punkt wechselt mehr den Cluster. Optimiert wird dabei die Summe der {{4}} Distanzen der Punkte zu ihrem Centroid.",
+      "luecken": [
+        [
+          "centroids",
+          "centroiden",
+          "zentroiden",
+          "clusterzentren",
+          "centroid"
+        ],
+        [
+          "mittelwert",
+          "durchschnitt",
+          "mean",
+          "arithmetisches mittel"
+        ],
+        [
+          "stabile",
+          "stable",
+          "stabil",
+          "stabilen",
+          "unveränderte",
+          "unveraenderte",
+          "unveränderten",
+          "gleichbleibende",
+          "konvergierte",
+          "konvergierende",
+          "stable clusters"
+        ],
+        [
+          "quadrierten",
+          "quadrierte",
+          "squared",
+          "quadratischen"
+        ]
+      ],
+      "beispielloesung": "1: Centroids  \n2: Mittelwert (Mean)  \n3: stabile (stable)  \n4: quadrierten",
+      "erklaerung": "Die Zielfunktion lautet $J = \\sum_{i=1}^m (d^{Eucl}_{x_i, \\mu_{C(i)}})^2$ (Sum of Squared Distances).",
+      "punkte": 2,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-clu-41",
+      "lernziel": "LZ4",
+      "schwierigkeit": "mittel",
+      "typ": "zahl",
+      "text": "Ein Betreiber von Ladesäulen hat Standorte mit K-Means ($K = 2$) geclustert. Centroid $\\mu_1 = (3, 4)$ mit den Punkten $(1, 4)$, $(3, 7)$, $(5, 5)$; Centroid $\\mu_2 = (10, 2)$ mit den Punkten $(9, 2)$, $(12, 3)$. Berechnen Sie den Wert der Zielfunktion $J$ (Summe der quadrierten euklidischen Distanzen).",
+      "antwort": 24.0,
+      "toleranz": 0.01,
+      "beispielloesung": "Cluster 1: $(1-3)^2 + 0^2 = 4$; $0^2 + 3^2 = 9$; $2^2 + 1^2 = 5$ → 18  \nCluster 2: $1^2 + 0^2 = 1$; $2^2 + 1^2 = 5$ → 6  \n$J = 18 + 6 = 24$",
+      "erklaerung": "Beim Quadrieren der euklidischen Distanz entfällt die Wurzel; man summiert direkt die quadrierten Differenzen.",
+      "punkte": 2,
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-clu-42",
+      "lernziel": "LZ4",
+      "schwierigkeit": "mittel",
+      "text": "Ein Onlineshop hat K-Means für $K = 1$ bis $8$ berechnet und jeweils den Wert der Zielfunktion $J$ notiert.",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Welche Clusteranzahl $K$ empfiehlt das Elbow-Kriterium?",
+          "antwort": 3,
+          "toleranz": 0,
+          "beispielloesung": "$K = 3$.",
+          "erklaerung": "Bis $K = 3$ fällt $J$ stark (820 → 410 → 180), danach nur noch wenig (180 → 150 → 128 …). Der Knick liegt bei $K = 3$.",
+          "punkte": 1,
+          "label": "a"
+        },
+        {
+          "typ": "freitext",
+          "text": "Begründen Sie Ihre Wahl mit den Werten aus der Abbildung.",
+          "beispielloesung": "Von $K = 2$ auf $K = 3$ sinkt $J$ noch um 230, von $K = 3$ auf $K = 4$ nur noch um 30. Weitere Cluster verbessern die Zielfunktion kaum, machen das Modell aber komplexer. Der „Ellbogen“ liegt daher bei $K = 3$.",
+          "erklaerung": "Beim Elbow-Kriterium sucht man die Stelle, ab der zusätzliche Cluster nur noch geringe Verbesserung bringen.",
+          "bewertung": [
+            {
+              "kriterium": "Starker Rückgang bis K = 3 mit Werten belegt",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Geringer Rückgang danach / Knick erklärt",
+              "punkte": 1
+            }
+          ],
+          "punkte": 2,
+          "label": "b"
+        }
+      ],
+      "abbildung": {
+        "datei": "abbildungen/clu_elbow_shop.svg",
+        "beschreibung": "Elbow-Kurve: Zielfunktion J über der Anzahl Cluster K. Werte: K=1: 820, K=2: 410, K=3: 180, K=4: 150, K=5: 128, K=6: 112, K=7: 100, K=8: 92."
+      },
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-clu-43",
+      "lernziel": "LZ4",
+      "schwierigkeit": "mittel",
+      "text": "Ein Wetterdienst gruppiert Messstationen nach Klimamerkmalen mit K-Means und hat die Elbow-Kurve erstellt.",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Welche Clusteranzahl $K$ legt die Elbow-Kurve nahe?",
+          "antwort": 5,
+          "toleranz": 0,
+          "beispielloesung": "$K = 5$.",
+          "erklaerung": "Bis $K = 5$ fällt $J$ deutlich (von 40 auf 22), danach nur noch um 1,5 bis 3 pro Schritt.",
+          "punkte": 1,
+          "label": "a"
+        },
+        {
+          "typ": "multiple_choice",
+          "text": "Warum kann man nicht einfach das $K$ mit dem kleinsten $J$ wählen?",
+          "optionen": [
+            "$J$ sinkt mit wachsendem $K$ (fast) immer; bei $K$ = Anzahl der Datenpunkte ist $J = 0$.",
+            "Das kleinste $J$ liegt immer bei $K = 2$.",
+            "Ein kleines $J$ bedeutet, dass die Cluster schlecht getrennt sind."
+          ],
+          "richtig": [
+            0
+          ],
+          "beispielloesung": "$J$ sinkt mit $K$ fast immer, im Extrem ist jeder Punkt sein eigener Cluster mit $J = 0$.",
+          "erklaerung": "Deshalb sucht man den Knick: den Punkt, ab dem zusätzliche Cluster wenig Nutzen bringen.",
+          "punkte": 1,
+          "label": "b"
+        }
+      ],
+      "abbildung": {
+        "datei": "abbildungen/clu_elbow_wetter.svg",
+        "beschreibung": "Elbow-Kurve: Zielfunktion J über der Anzahl Cluster K. Werte: K=1: 96, K=2: 70, K=3: 52, K=4: 40, K=5: 22, K=6: 19, K=7: 17, K=8: 15,5."
+      },
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-clu-44",
+      "lernziel": "LZ4",
+      "schwierigkeit": "mittel",
+      "typ": "freitext",
+      "text": "Ein Datenanalyst führt K-Means zweimal mit denselben Daten und demselben $K$ aus und erhält unterschiedliche Cluster. Erklären Sie die Ursache und beschreiben Sie, wie man in der Praxis damit umgeht.",
+      "beispielloesung": "**Ursache:** Das Ergebnis von K-Means hängt von den initialen Centroid-Positionen ab. Diese werden (teil-)zufällig gewählt; der Algorithmus findet dann nur ein lokales Optimum der Zielfunktion.\n\n**Umgang:** Man initialisiert geschickt (z. B. k-means++), führt K-Means mehrfach mit verschiedenen Startwerten aus und wählt das Ergebnis mit dem **kleinsten Wert der Zielfunktion** $J$ (Summe der quadrierten Distanzen).",
+      "erklaerung": "Übliche Implementierungen machen genau das automatisch (mehrere Starts, bestes $J$).",
+      "bewertung": [
+        {
+          "kriterium": "Abhängigkeit von der Initialisierung / lokales Optimum",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Mehrere Läufe bzw. k-means++",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Auswahl nach kleinstem J",
+          "punkte": 1
+        }
+      ],
+      "punkte": 3,
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-clu-45",
+      "lernziel": "LZ4",
+      "schwierigkeit": "leicht",
+      "text": "Eine Kaffeerösterei hat vier Röstungen einem Cluster zugeordnet. Merkmale (Säure, Bitterkeit): $(3, 7)$, $(5, 6)$, $(4, 9)$, $(4, 6)$.",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie die Säure-Koordinate des Centroids.",
+          "antwort": 4.0,
+          "toleranz": 0.01,
+          "beispielloesung": "$\\frac{3+5+4+4}{4} = 4$",
+          "erklaerung": "Centroid = Mittelwert je Merkmal.",
+          "punkte": 1,
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie die Bitterkeit-Koordinate des Centroids.",
+          "antwort": 7.0,
+          "toleranz": 0.01,
+          "beispielloesung": "$\\frac{7+6+9+6}{4} = 7$",
+          "erklaerung": "Centroid = Mittelwert je Merkmal.",
+          "punkte": 1,
+          "label": "b"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-clu-46",
+      "lernziel": "LZ4",
+      "schwierigkeit": "schwer",
+      "text": "Ein Unternehmen clustert Mitarbeitende nach ihrem Arbeitsweg. Einem Cluster sind die Arbeitswege 10, 12, 14, 16 und 98 km zugeordnet; der Wert 98 km gehört zu einer Person, die ausnahmsweise von einem Zweitwohnsitz pendelt.",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Berechnen Sie den Centroid dieses Clusters.",
+          "antwort": 30.0,
+          "toleranz": 0.01,
+          "beispielloesung": "$\\frac{10+12+14+16+98}{5} = 30$",
+          "erklaerung": "Der Centroid ist der Mittelwert.",
+          "einheit": "km",
+          "punkte": 1,
+          "label": "a"
+        },
+        {
+          "typ": "freitext",
+          "text": "Bewerten Sie das Ergebnis. Was bedeutet das für K-Means im Allgemeinen?",
+          "beispielloesung": "Ohne den Ausreißer läge der Centroid bei 13 km. Durch den einen Wert 98 km springt er auf 30 km und liegt damit weit weg von allen typischen Mitgliedern des Clusters. K-Means ist **empfindlich gegenüber Ausreißern**, weil der Centroid ein Mittelwert ist und jeder Punkt einem Cluster zugeordnet werden muss. Abhilfe: Ausreißer vorher entfernen oder ein Verfahren wählen, das Noise markiert (DBScan).",
+          "erklaerung": "Der Mittelwert ist kein robustes Lagemaß; das überträgt sich auf K-Means.",
+          "bewertung": [
+            {
+              "kriterium": "Verzerrung erkannt (z. B. Vergleich 13 km ohne Ausreißer)",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Allgemeine Folgerung: K-Means ist ausreißerempfindlich, da Mittelwert",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Abhilfe genannt",
+              "punkte": 1
+            }
+          ],
+          "punkte": 3,
+          "label": "b"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-clu-47",
+      "lernziel": "LZ4",
+      "schwierigkeit": "leicht",
+      "typ": "multiple_choice",
+      "text": "Was liefert K-Means nach Abschluss als Ergebnis? (mehrere Antworten möglich)",
+      "optionen": [
+        "Für jeden Datenpunkt die Zuordnung zu einem der $K$ Cluster",
+        "Die Positionen der $K$ Centroids",
+        "Ein Dendrogramm mit allen Merges",
+        "Für jeden Cluster eine inhaltliche Bezeichnung wie „Schnäppchenjäger“"
+      ],
+      "richtig": [
+        0,
+        1
+      ],
+      "beispielloesung": "Zuordnung der Punkte und Positionen der Centroids.",
+      "erklaerung": "Die inhaltliche Interpretation der Cluster muss der Mensch vornehmen, z. B. anhand der Centroids. Ein Dendrogramm entsteht nur bei hierarchischem Clustering.",
+      "punkte": 1.5,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-clu-48",
+      "lernziel": "LZ4",
+      "schwierigkeit": "schwer",
+      "text": "Ein Versandhändler clustert Lieferzeiten (Tage) von sieben Bestellungen mit K-Means ($K = 2$): 2, 4, 5, 10, 11, 13, 20. Initiale Centroids: $c_1 = 2$, $c_2 = 5$.",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Welchen Wert hat $c_2$ nach der **ersten** Iteration?",
+          "antwort": 10.5,
+          "toleranz": 0.01,
+          "beispielloesung": "Zuordnung: 2 → $c_1$; 4, 5, 10, 11, 13, 20 → $c_2$ (4 liegt mit Abstand 1 näher an 5 als an 2).  \n$c_1 = 2$, $c_2 = \\frac{4+5+10+11+13+20}{6} = 10,5$",
+          "erklaerung": "Nach der ersten Iteration ist $c_2$ weit nach oben gewandert.",
+          "einheit": "Tage",
+          "punkte": 2,
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Welchen Wert hat $c_1$ nach der **zweiten** Iteration (zwei Nachkommastellen)?",
+          "antwort": 3.67,
+          "toleranz": 0.011,
+          "beispielloesung": "Mit $c_1 = 2$, $c_2 = 10{,}5$: 4 (Abstände 2 bzw. 6,5) und 5 (3 bzw. 5,5) wechseln zu $c_1$.  \n$c_1 = \\frac{2+4+5}{3} \\approx 3,67$",
+          "erklaerung": "Punkte wechseln den Cluster, wenn sich die Centroids verschieben.",
+          "einheit": "Tage",
+          "punkte": 2,
+          "label": "b"
+        },
+        {
+          "typ": "zahl",
+          "text": "Welchen Wert hat $c_2$ nach der **zweiten** Iteration?",
+          "antwort": 13.5,
+          "toleranz": 0.01,
+          "beispielloesung": "$c_2 = \\frac{10+11+13+20}{4} = 13,5$",
+          "erklaerung": "Mittelwert der verbleibenden Punkte.",
+          "einheit": "Tage",
+          "punkte": 1,
+          "label": "c"
+        },
+        {
+          "typ": "freitext",
+          "text": "Ist das Clustering nach der zweiten Iteration stabil? Begründen Sie kurz.",
+          "beispielloesung": "Ja. Mit $c_1 \\approx 3{,}67$ und $c_2 = 13{,}5$ bleiben alle Zuordnungen gleich; der kritische Punkt 10 hat zu $c_1$ den Abstand 6,33 und zu $c_2$ den Abstand 3,5 und bleibt in Cluster 2. Damit ändern sich auch die Centroids nicht mehr.",
+          "erklaerung": "Stabil heißt: Ein weiterer Zuordnungsschritt verändert nichts.",
+          "bewertung": [
+            {
+              "kriterium": "Erneute Zuordnung geprüft, korrekte Folgerung „stabil“",
+              "punkte": 1
+            }
+          ],
+          "punkte": 1,
+          "label": "d"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-clu-49",
+      "lernziel": "LZ5",
+      "schwierigkeit": "schwer",
+      "text": "Eine Handelskette vergleicht fünf Filialen A bis E. Gegeben ist die Distanzmatrix:\n\n| | A | B | C | D | E |\n|---|---|---|---|---|---|\n| **A** | 0 | 2 | 9 | 10 | 9 |\n| **B** | 2 | 0 | 8 | 9 | 8 |\n| **C** | 9 | 8 | 0 | 4 | 5 |\n| **D** | 10 | 9 | 4 | 0 | 3 |\n| **E** | 9 | 8 | 5 | 3 | 0 |\n\nFühren Sie ein agglomeratives Clustering mit **Single-Linkage** durch, bis alle Filialen in einem Cluster sind.",
+      "teile": [
+        {
+          "typ": "lueckentext",
+          "text": "Welche beiden Filialen werden zuerst zusammengeführt, und bei welcher Distanz?\n\nFiliale {{1}} und Filiale {{2}} bei Distanz {{3}}",
+          "luecken": [
+            [
+              "A"
+            ],
+            [
+              "B"
+            ],
+            [
+              "2"
+            ]
+          ],
+          "beispielloesung": "A und B bei Distanz 2 (kleinster Eintrag der Matrix).",
+          "erklaerung": "Im ersten Schritt ist jede Filiale ein eigener Cluster; zusammengeführt wird das Paar mit der kleinsten Distanz.",
+          "punkte": 1.5,
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Bei welcher Distanz findet der **dritte** Merge statt?",
+          "antwort": 4,
+          "toleranz": 0.01,
+          "beispielloesung": "Merges:\n1. {A} + {B} bei Distanz 2\n2. {D} + {E} bei Distanz 3\n3. {C} + {D, E} bei Distanz 4\n4. {A, B} + {C, D, E} bei Distanz 8\n\nNach A+B und D+E: $d(C, \\{D,E\\}) = \\min(4, 5) = 4$, $d(\\{A,B\\}, C) = \\min(9, 8) = 8$, $d(\\{A,B\\}, \\{D,E\\}) = \\min(10, 9, 9, 8) = 8$. Kleinster Wert: 4.",
+          "erklaerung": "Single-Linkage: Clusterdistanz = kleinste Distanz zwischen zwei Objekten der beiden Cluster.",
+          "punkte": 3,
+          "label": "b"
+        },
+        {
+          "typ": "zahl",
+          "text": "Bei welcher Distanz findet der **letzte** Merge statt?",
+          "antwort": 8,
+          "toleranz": 0.01,
+          "beispielloesung": "$d(\\{A,B\\}, \\{C,D,E\\}) = \\min(9, 10, 9, 8, 9, 8) = 8$",
+          "erklaerung": "Nach dem dritten Merge bleiben zwei Cluster übrig.",
+          "punkte": 2,
+          "label": "c"
+        },
+        {
+          "typ": "freitext",
+          "text": "Beschreiben Sie das Dendrogramm (Reihenfolge der Blätter, Höhen der Merges) und schlagen Sie eine Clusteranzahl vor.",
+          "beispielloesung": "Blätter z. B. in der Reihenfolge A, B, C, D, E. A und B verbinden sich auf Höhe 2, D und E auf Höhe 3, C mit {D, E} auf Höhe 4, und beide Gruppen auf Höhe 8.\n\nDer größte Sprung liegt zwischen 4 und 8. Ein Schnitt dort (z. B. bei 6) ergibt **zwei Cluster**: {A, B} und {C, D, E}.",
+          "erklaerung": "Im Dendrogramm schneidet man dort, wo zwischen zwei aufeinanderfolgenden Merges der größte Abstand liegt.",
+          "bewertung": [
+            {
+              "kriterium": "Merges mit korrekten Höhen beschrieben",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Begründeter Vorschlag zur Clusteranzahl",
+              "punkte": 1
+            }
+          ],
+          "punkte": 2,
+          "label": "d"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-clu-50",
+      "lernziel": "LZ5",
+      "schwierigkeit": "schwer",
+      "text": "Ein Obstbauer vergleicht fünf Apfelsorten P bis T anhand von Geschmacksprofilen. Gegeben ist die Distanzmatrix:\n\n| | P | Q | R | S | T |\n|---|---|---|---|---|---|\n| **P** | 0 | 3 | 7 | 8 | 4 |\n| **Q** | 3 | 0 | 6 | 9 | 5 |\n| **R** | 7 | 6 | 0 | 2 | 7 |\n| **S** | 8 | 9 | 2 | 0 | 10 |\n| **T** | 4 | 5 | 7 | 10 | 0 |\n\nFühren Sie ein agglomeratives Clustering mit **Complete-Linkage** durch.",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Bei welcher Distanz findet der **dritte** Merge statt?",
+          "antwort": 5,
+          "toleranz": 0.01,
+          "beispielloesung": "Merges:\n1. {R} + {S} bei Distanz 2\n2. {P} + {Q} bei Distanz 3\n3. {T} + {P, Q} bei Distanz 5\n4. {R, S} + {P, Q, T} bei Distanz 10\n\nNach R+S (2) und P+Q (3): $d(\\{P,Q\\}, T) = \\max(4, 5) = 5$, $d(\\{P,Q\\}, \\{R,S\\}) = \\max(7, 8, 6, 9) = 9$, $d(\\{R,S\\}, T) = \\max(7, 10) = 10$. Kleinster Wert: 5.",
+          "erklaerung": "Complete-Linkage: Clusterdistanz = größte Distanz zwischen zwei Objekten der beiden Cluster.",
+          "punkte": 3,
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Bei welcher Distanz findet der **letzte** Merge statt?",
+          "antwort": 10,
+          "toleranz": 0.01,
+          "beispielloesung": "$d(\\{P,Q,T\\}, \\{R,S\\}) = \\max(7, 8, 6, 9, 7, 10) = 10$",
+          "erklaerung": "Das Maximum über alle Paare zwischen den beiden Clustern.",
+          "punkte": 2,
+          "label": "b"
+        },
+        {
+          "typ": "freitext",
+          "text": "Wie viele Cluster schlagen Sie anhand der Merge-Höhen vor? Begründen Sie.",
+          "beispielloesung": "Merge-Höhen: 2, 3, 5, 10. Der größte Sprung liegt zwischen 5 und 10. Schneidet man dort, erhält man **zwei Cluster**: {P, Q, T} und {R, S}.",
+          "erklaerung": "Der größte Abstand zwischen aufeinanderfolgenden Merge-Höhen zeigt eine natürliche Trennung.",
+          "bewertung": [
+            {
+              "kriterium": "Zwei Cluster mit korrekter Zusammensetzung",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Begründung über den großen Sprung von 5 auf 10",
+              "punkte": 1
+            }
+          ],
+          "punkte": 2,
+          "label": "c"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-clu-51",
+      "lernziel": "LZ5",
+      "schwierigkeit": "mittel",
+      "text": "Ordnen Sie den Linkage-Verfahren die passende Definition der Distanz zwischen zwei Clustern zu.",
+      "teile": [
+        {
+          "typ": "multiple_choice",
+          "text": "**Single-Linkage**",
+          "optionen": [
+            "Kleinste Distanz zwischen zwei Objekten aus verschiedenen Clustern",
+            "Größte Distanz zwischen zwei Objekten aus verschiedenen Clustern",
+            "Durchschnittliche Distanz aller Objektpaare"
+          ],
+          "richtig": [
+            0
+          ],
+          "beispielloesung": "Kleinste Distanz.",
+          "erklaerung": "Single-Linkage betrachtet die nächsten Nachbarn der beiden Cluster.",
+          "punkte": 1,
+          "label": "a"
+        },
+        {
+          "typ": "multiple_choice",
+          "text": "**Complete-Linkage**",
+          "optionen": [
+            "Kleinste Distanz zwischen zwei Objekten aus verschiedenen Clustern",
+            "Größte Distanz zwischen zwei Objekten aus verschiedenen Clustern",
+            "Distanz der Centroids"
+          ],
+          "richtig": [
+            1
+          ],
+          "beispielloesung": "Größte Distanz.",
+          "erklaerung": "Complete-Linkage betrachtet die am weitesten entfernten Objekte.",
+          "punkte": 1,
+          "label": "b"
+        },
+        {
+          "typ": "multiple_choice",
+          "text": "**Average-Linkage**",
+          "optionen": [
+            "Durchschnittliche Distanz aller Objektpaare aus den beiden Clustern",
+            "Mittelwert aus kleinster und größter Distanz",
+            "Zuwachs der quadrierten Abweichungen beim Merge"
+          ],
+          "richtig": [
+            0
+          ],
+          "beispielloesung": "Durchschnitt aller Paare.",
+          "erklaerung": "Average-Linkage mittelt über alle Paare (je ein Objekt aus jedem Cluster).",
+          "punkte": 1,
+          "label": "c"
+        }
+      ],
+      "art": "wissen"
+    },
+    {
+      "id": "fds-clu-52",
+      "lernziel": "LZ5",
+      "schwierigkeit": "mittel",
+      "text": "Ein Technikmagazin hat sechs Smartphone-Modelle U bis Z agglomerativ geclustert. Die Abbildung zeigt das Dendrogramm.",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Wie viele Cluster erhält man, wenn man das Dendrogramm bei der Distanz 2 schneidet?",
+          "antwort": 4,
+          "toleranz": 0,
+          "beispielloesung": "Unterhalb von 2 wurden nur U+V (1) und X+Y (1,5) zusammengeführt. Es bleiben {U, V}, {W}, {X, Y}, {Z}: **4 Cluster**.",
+          "erklaerung": "Man zählt die senkrechten Linien, die eine waagerechte Schnittlinie auf der gewählten Höhe kreuzt.",
+          "punkte": 1,
+          "label": "a"
+        },
+        {
+          "typ": "multiple_choice",
+          "text": "Welche beiden Modelle wurden zuerst zusammengeführt?",
+          "optionen": [
+            "U und V",
+            "X und Y",
+            "W und U",
+            "Z und X"
+          ],
+          "richtig": [
+            0
+          ],
+          "beispielloesung": "U und V (Höhe 1).",
+          "erklaerung": "Der niedrigste Merge im Dendrogramm ist der erste.",
+          "punkte": 1,
+          "label": "b"
+        },
+        {
+          "typ": "zahl",
+          "text": "Auf welcher Höhe findet der letzte Merge statt?",
+          "antwort": 7,
+          "toleranz": 0.01,
+          "beispielloesung": "Auf Höhe 7 werden {U, V, W} und {X, Y, Z} zusammengeführt.",
+          "erklaerung": "Der letzte Merge ist der höchste waagerechte Strich.",
+          "punkte": 1,
+          "label": "c"
+        }
+      ],
+      "abbildung": {
+        "datei": "abbildungen/clu_dendrogramm_handy.svg",
+        "beschreibung": "Dendrogramm mit den Blättern W, U, V, Z, X, Y. Merges: U und V auf Höhe 1; X und Y auf Höhe 1,5; W mit {U, V} auf Höhe 2,5; Z mit {X, Y} auf Höhe 3; {U, V, W} mit {X, Y, Z} auf Höhe 7."
+      },
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-clu-53",
+      "lernziel": "LZ5",
+      "schwierigkeit": "leicht",
+      "typ": "lueckentext",
+      "text": "Ergänzen Sie die Lücken (englischer Fachbegriff oder deutsche Entsprechung).\n\nBeim {{1}} hierarchischen Clustering startet jedes Objekt als eigener Cluster, und Cluster werden schrittweise zusammengeführt (bottom-up). Beim {{2}} Clustering wird ein großer Cluster schrittweise aufgeteilt (top-down). Die Hierarchie der Merges stellt man in einem {{3}} dar.",
+      "luecken": [
+        [
+          "agglomerativen",
+          "agglomerative",
+          "agglomerativ",
+          "agglomerative clustering"
+        ],
+        [
+          "divisiven",
+          "divisive",
+          "divisiv"
+        ],
+        [
+          "dendrogramm",
+          "dendrogram"
+        ]
+      ],
+      "beispielloesung": "1: agglomerativen  \n2: divisiven  \n3: Dendrogramm",
+      "erklaerung": "In der Praxis ist das agglomerative Vorgehen verbreiteter.",
+      "punkte": 1.5,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-clu-54",
+      "lernziel": "LZ5",
+      "schwierigkeit": "mittel",
+      "typ": "freitext",
+      "text": "Ein Ornithologe clustert Beobachtungspunkte von Vögeln entlang eines Flusses mit Single-Linkage. Am Ende landen zwei eigentlich getrennte Vogelkolonien in einem Cluster, weil einige Einzelbeobachtungen dazwischen liegen. Erklären Sie diesen Effekt und nennen Sie ein Linkage-Verfahren, das weniger anfällig dafür ist.",
+      "beispielloesung": "Das ist der **Chaining-Effekt**: Bei Single-Linkage reicht **ein einziges** nahes Punktpaar, um zwei Cluster zu verbinden. Liegen einzelne Punkte wie eine Kette zwischen den Kolonien, wird Schritt für Schritt immer der nächste Nachbar angehängt, bis beide Kolonien verbunden sind – obwohl die meisten Punkte weit voneinander entfernt sind. Ähnlichkeit ist nicht transitiv, Single-Linkage behandelt sie aber so.\n\nWeniger anfällig: **Complete-Linkage**, **Average-Linkage** oder **Ward**, da dort alle bzw. die entferntesten Paare in die Clusterdistanz eingehen.",
+      "erklaerung": "Single-Linkage ist schnell, neigt aber zu langen, kettenförmigen Clustern.",
+      "bewertung": [
+        {
+          "kriterium": "Chaining benannt oder beschrieben",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Erklärung: ein nahes Paar genügt zum Verbinden",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Passendes alternatives Linkage genannt",
+          "punkte": 1
+        }
+      ],
+      "punkte": 3,
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-clu-55",
+      "lernziel": "LZ5",
+      "schwierigkeit": "mittel",
+      "text": "Bei einem agglomerativen Clustering wurden die Objekte A und B (Distanz 1) gerade zu einem Cluster {A, B} zusammengeführt. Die Distanzen zu Objekt C sind $d(A, C) = 4$ und $d(B, C) = 7$. Berechnen Sie die Distanz zwischen {A, B} und C für die folgenden Linkage-Verfahren.",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Single-Linkage",
+          "antwort": 4,
+          "toleranz": 0.01,
+          "beispielloesung": "$\\min(4, 7) = 4$",
+          "erklaerung": "Kleinste Distanz.",
+          "punkte": 1,
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Complete-Linkage",
+          "antwort": 7,
+          "toleranz": 0.01,
+          "beispielloesung": "$\\max(4, 7) = 7$",
+          "erklaerung": "Größte Distanz.",
+          "punkte": 1,
+          "label": "b"
+        },
+        {
+          "typ": "zahl",
+          "text": "Average-Linkage",
+          "antwort": 5.5,
+          "toleranz": 0.01,
+          "beispielloesung": "$\\frac{4 + 7}{2} = 5{,}5$",
+          "erklaerung": "Durchschnitt über alle Paare (hier zwei).",
+          "punkte": 1,
+          "label": "c"
+        }
+      ],
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-clu-56",
+      "lernziel": "LZ5",
+      "schwierigkeit": "mittel",
+      "text": "Ein Werk vergleicht acht Produktionslinien A bis H anhand ihrer Sensorprofile. Die Abbildung zeigt das Dendrogramm eines agglomerativen Clusterings.",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Welche Clusteranzahl legt das Dendrogramm nahe?",
+          "antwort": 3,
+          "toleranz": 0,
+          "beispielloesung": "**3 Cluster**: {A, B, C}, {D, E, F} und {G, H}.",
+          "erklaerung": "Der größte Abstand zwischen zwei aufeinanderfolgenden Merges liegt zwischen 1,5 und 4,5.",
+          "punkte": 1,
+          "label": "a"
+        },
+        {
+          "typ": "freitext",
+          "text": "Begründen Sie Ihre Wahl mithilfe der Merge-Höhen.",
+          "beispielloesung": "Alle Merges innerhalb der Gruppen liegen zwischen 0,5 und 1,5. Der nächste Merge folgt erst auf Höhe 4,5. Dieser große Sprung zeigt, dass die drei Gruppen deutlich voneinander getrennt sind. Ein Schnitt bei z. B. 3 liefert die drei Cluster {A, B, C}, {D, E, F}, {G, H}.",
+          "erklaerung": "Lange senkrechte Linien ohne Merge zeigen gut getrennte Cluster.",
+          "bewertung": [
+            {
+              "kriterium": "Großer Sprung zwischen 1,5 und 4,5 genannt",
+              "punkte": 1
+            },
+            {
+              "kriterium": "Schnitthöhe und resultierende Cluster angegeben",
+              "punkte": 1
+            }
+          ],
+          "punkte": 2,
+          "label": "b"
+        }
+      ],
+      "abbildung": {
+        "datei": "abbildungen/clu_dendrogramm_linien.svg",
+        "beschreibung": "Dendrogramm mit den Blättern C, A, B, F, D, E, G, H. Merges: A und B auf Höhe 0,5; D und E auf 0,8; C mit {A, B} auf 1,0; F mit {D, E} auf 1,2; G und H auf 1,5; {A, B, C} mit {D, E, F} auf 4,5; dieser Cluster mit {G, H} auf 6,0."
+      },
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-clu-57",
+      "lernziel": "LZ5",
+      "schwierigkeit": "mittel",
+      "typ": "multiple_choice",
+      "text": "Welche Aussagen zu den Linkage-Verfahren treffen zu?",
+      "optionen": [
+        "Single-Linkage ist schnell, neigt aber zum Chaining.",
+        "Complete-Linkage ist weniger anfällig für Noise, neigt aber dazu, große Cluster aufzubrechen.",
+        "Ward wird oft bevorzugt, da es meist gute Hierarchien liefert; es bevorzugt kugelförmige (globular) Cluster.",
+        "Average-Linkage findet besonders gut lange, kettenförmige Cluster."
+      ],
+      "richtig": [
+        0,
+        1,
+        2
+      ],
+      "beispielloesung": "Richtig sind die Aussagen 1 bis 3.",
+      "erklaerung": "Complete, Average und Ward haben einen Bias zu kompakten, kugelförmigen Clustern; kettenförmige Strukturen findet am ehesten Single-Linkage.",
+      "punkte": 2,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-clu-58",
+      "lernziel": "LZ5",
+      "schwierigkeit": "leicht",
+      "typ": "freitext",
+      "text": "Beschreiben Sie in eigenen Worten die Schritte des agglomerativen Clusterings bis zum Stopp.",
+      "beispielloesung": "1. Jedes Objekt bildet zu Beginn einen eigenen Cluster.\n2. Berechne die Distanzmatrix zwischen allen Clustern (mit dem gewählten Linkage).\n3. Führe die beiden Cluster mit der kleinsten Distanz zusammen.\n4. Aktualisiere die Distanzmatrix und wiederhole Schritt 3, bis ein Stoppkriterium erreicht ist, z. B. alle Objekte in einem Cluster (dann Auswahl der Clusterzahl per Dendrogramm) oder eine gewünschte Clusteranzahl.",
+      "erklaerung": "Agglomeratives Clustering arbeitet bottom-up.",
+      "bewertung": [
+        {
+          "kriterium": "Start: jedes Objekt ein Cluster",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Zusammenführen der nächsten Cluster und Aktualisieren der Distanzen",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Wiederholen bis Stoppkriterium genannt",
+          "punkte": 1
+        }
+      ],
+      "punkte": 3,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-clu-59",
+      "lernziel": "LZ6",
+      "schwierigkeit": "leicht",
+      "typ": "lueckentext",
+      "text": "Ergänzen Sie die Begriffe zu DBScan (englischer Fachbegriff oder deutsche Entsprechung).\n\nEin Punkt, in dessen $\\epsilon$-Nachbarschaft mindestens $minPts$ Punkte liegen, heißt {{1}}.\n\nEin Punkt, der selbst zu wenige Nachbarn hat, aber in der $\\epsilon$-Nachbarschaft eines solchen Punktes liegt, heißt {{2}}.\n\nAlle übrigen Punkte gelten als {{3}}.",
+      "luecken": [
+        [
+          "core point",
+          "core",
+          "kernpunkt",
+          "corepoint"
+        ],
+        [
+          "border point",
+          "border",
+          "randpunkt",
+          "borderpoint"
+        ],
+        [
+          "noise",
+          "rauschen",
+          "ausreißer",
+          "outlier",
+          "noise point"
+        ]
+      ],
+      "beispielloesung": "1: Core Point  \n2: Border Point  \n3: Noise (Outlier)",
+      "erklaerung": "Core Points bilden das Innere der Cluster, Border Points ihren Rand, Noise gehört zu keinem Cluster.",
+      "punkte": 1.5,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-clu-60",
+      "lernziel": "LZ6",
+      "schwierigkeit": "leicht",
+      "typ": "zahl",
+      "text": "Ein Sportwissenschaftler möchte Laufeinheiten mit vier numerischen Merkmalen (Distanz, Pace, Herzfrequenz, Höhenmeter) mit DBScan clustern. Welchen Wert sollte $minPts$ nach der Faustregel **mindestens** haben?",
+      "antwort": 5,
+      "toleranz": 0,
+      "beispielloesung": "$minPts \\geq$ Dimensionen $+ 1 = 4 + 1 = 5$.",
+      "erklaerung": "Die Faustregel verhindert, dass zufällige kleine Punktgruppen schon als Cluster gelten.",
+      "punkte": 1,
+      "art": "rechnen"
+    },
+    {
+      "id": "fds-clu-61",
+      "lernziel": "LZ6",
+      "schwierigkeit": "mittel",
+      "text": "Für ein DBScan mit $minPts = 5$ wurde der k-distance graph erstellt (siehe Abbildung).",
+      "teile": [
+        {
+          "typ": "zahl",
+          "text": "Welches $k$ wurde für den Graphen verwendet?",
+          "antwort": 4,
+          "toleranz": 0,
+          "beispielloesung": "$k = minPts - 1 = 4$.",
+          "erklaerung": "Man betrachtet die Distanz zum $(minPts - 1)$-ten nächsten Nachbarn.",
+          "punkte": 1,
+          "label": "a"
+        },
+        {
+          "typ": "zahl",
+          "text": "Lesen Sie einen geeigneten Wert für $\\epsilon$ ab (eine Nachkommastelle).",
+          "antwort": 1.0,
+          "toleranz": 0.2,
+          "beispielloesung": "Der Knick (Elbow) liegt etwa bei Punkt 5–6, also bei einer Distanz von rund **1,0** (Werte zwischen 0,8 und 1,2 sind vertretbar).",
+          "erklaerung": "Links vom Knick liegen wenige Punkte mit großer Distanz zum 4. Nachbarn – sie werden mit diesem $\\epsilon$ zu Noise. Rechts davon liegen die Punkte in dichten Regionen.",
+          "punkte": 2,
+          "label": "b"
+        }
+      ],
+      "abbildung": {
+        "datei": "abbildungen/clu_kdistanz.svg",
+        "beschreibung": "k-distance graph mit k = 4: Distanz zum 4. nächsten Nachbarn für 30 Punkte, absteigend sortiert. Die ersten Werte fallen steil: 3,4; 2,7; 2,1; 1,6; 1,15; danach 0,95; 0,86; 0,82 und langsam weiter bis 0,36. Der Knick liegt bei etwa 1,0."
+      },
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-clu-62",
+      "lernziel": "LZ6",
+      "schwierigkeit": "mittel",
+      "typ": "multiple_choice",
+      "text": "Welche Aussagen beschreiben **Nachteile** von DBScan?",
+      "optionen": [
+        "Bei Datensätzen mit Regionen unterschiedlicher Dichte findet ein globales $\\epsilon$ oft nicht alle Cluster.",
+        "Border Points, die von mehreren Clustern aus erreichbar sind, können je nach Implementierung unterschiedlich zugeordnet werden.",
+        "Die Wahl von $\\epsilon$ und $minPts$ ist nicht trivial.",
+        "DBScan kann nur konvexe Cluster finden.",
+        "Die Anzahl der Cluster muss vorab bekannt sein."
+      ],
+      "richtig": [
+        0,
+        1,
+        2
+      ],
+      "beispielloesung": "Richtig sind die Aussagen 1 bis 3.",
+      "erklaerung": "Beliebige Clusterformen und die automatische Clusteranzahl sind gerade Stärken von DBScan.",
+      "punkte": 2.5,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-clu-63",
+      "lernziel": "LZ6",
+      "schwierigkeit": "mittel",
+      "typ": "freitext",
+      "text": "Beschreiben Sie, wie ein **k-distance graph** erstellt wird und wie man daraus $\\epsilon$ für DBScan bestimmt.",
+      "beispielloesung": "1. Lege $minPts$ fest (z. B. Dimensionen + 1) und setze $k = minPts - 1$.\n2. Berechne für jeden Datenpunkt die Distanz zu seinem $k$-nächsten Nachbarn.\n3. Sortiere diese Distanzen absteigend und trage sie auf (x-Achse: Punkte, y-Achse: Distanz).\n4. Wähle $\\epsilon$ im Bereich des Knicks (Elbow): Dort geht der steile Teil (Punkte in dünnen Regionen, spätere Noise) in den flachen Teil (Punkte in dichten Regionen) über.",
+      "erklaerung": "Mit $\\epsilon$ am Knick sind die meisten Punkte Core oder Border Points, nur die wenigen isolierten Punkte werden Noise.",
+      "bewertung": [
+        {
+          "kriterium": "k = minPts − 1 und Distanz zum k-nächsten Nachbarn je Punkt",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Sortieren und Plotten",
+          "punkte": 1
+        },
+        {
+          "kriterium": "ε am Knick ablesen",
+          "punkte": 1
+        }
+      ],
+      "punkte": 3,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-clu-64",
+      "lernziel": "LZ6",
+      "schwierigkeit": "leicht",
+      "text": "Ein Clustering mit DBScan liefert zu viele Noise-Punkte. Wie wirken sich Parameteränderungen aus?",
+      "teile": [
+        {
+          "typ": "multiple_choice",
+          "text": "$\\epsilon$ wird **vergrößert** (bei gleichem $minPts$). Was passiert tendenziell?",
+          "optionen": [
+            "Weniger Punkte werden als Noise markiert.",
+            "Cluster können zu größeren Clustern verschmelzen.",
+            "Es entstehen mehr Noise-Punkte."
+          ],
+          "richtig": [
+            0,
+            1
+          ],
+          "beispielloesung": "Weniger Noise, Cluster können verschmelzen.",
+          "erklaerung": "Größere Nachbarschaften enthalten mehr Punkte; mehr Punkte werden Core Points und mehr Regionen hängen zusammen.",
+          "punkte": 1,
+          "label": "a"
+        },
+        {
+          "typ": "multiple_choice",
+          "text": "$minPts$ wird **vergrößert** (bei gleichem $\\epsilon$). Was passiert tendenziell?",
+          "optionen": [
+            "Weniger Punkte erfüllen die Bedingung für Core Points.",
+            "Es entstehen eher mehr Noise-Punkte.",
+            "Alle Cluster verschmelzen zu einem."
+          ],
+          "richtig": [
+            0,
+            1
+          ],
+          "beispielloesung": "Weniger Core Points, mehr Noise.",
+          "erklaerung": "Eine höhere Mindestanzahl macht die Dichtebedingung strenger.",
+          "punkte": 1,
+          "label": "b"
+        }
+      ],
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-clu-65",
+      "lernziel": "LZ6",
+      "schwierigkeit": "schwer",
+      "typ": "freitext",
+      "text": "DBScan gilt als nicht vollständig deterministisch. Erklären Sie, an welcher Stelle das Ergebnis von der Implementierung bzw. der Reihenfolge der Daten abhängen kann, und geben Sie ein kleines Beispiel.",
+      "beispielloesung": "Core Points und Noise sind eindeutig festgelegt. Unklar ist die Zuordnung von **Border Points**, die in der $\\epsilon$-Nachbarschaft von Core Points **zweier verschiedener Cluster** liegen. Sie werden in der Regel dem Cluster zugeordnet, der sie zuerst erreicht – das hängt davon ab, in welcher Reihenfolge die Punkte abgearbeitet werden.\n\n**Beispiel:** Punkt P liegt mit Abstand 1 zwischen Core Point X (Cluster 1) und Core Point Y (Cluster 2), $\\epsilon = 1{,}2$, P selbst hat zu wenige Nachbarn. Wird zuerst Cluster 1 aufgebaut, landet P dort, sonst in Cluster 2.",
+      "erklaerung": "Bei K-Means ist dagegen die Initialisierung die Quelle unterschiedlicher Ergebnisse.",
+      "bewertung": [
+        {
+          "kriterium": "Border Points zwischen zwei Clustern als Ursache",
+          "punkte": 2
+        },
+        {
+          "kriterium": "Abhängigkeit von der Verarbeitungsreihenfolge",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Passendes Beispiel",
+          "punkte": 1
+        }
+      ],
+      "punkte": 4,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-clu-66",
+      "lernziel": "LZ6",
+      "schwierigkeit": "mittel",
+      "typ": "freitext",
+      "text": "Ein Gebäudemanagement misst in Räumen Temperatur, Luftfeuchte, Helligkeit und CO₂-Wert und möchte mit DBScan typische Raumzustände finden. Beschreiben Sie ein sinnvolles Vorgehen von der Datenvorbereitung bis zur Wahl von $minPts$ und $\\epsilon$.",
+      "beispielloesung": "1. **Normalisieren** der vier Merkmale (z. B. Min-Max oder z), da sie in sehr unterschiedlichen Einheiten vorliegen (CO₂ in ppm dominiert sonst).\n2. **$minPts$** nach Faustregel: mindestens Dimensionen + 1 = 5.\n3. **$k$-distance graph** mit $k = minPts - 1 = 4$ erstellen: Distanz jedes Punktes zum 4. Nachbarn, absteigend sortiert.\n4. **$\\epsilon$** am Knick des Graphen ablesen.\n5. DBScan ausführen, Cluster und Anteil der Noise-Punkte prüfen und ggf. Parameter anpassen.",
+      "erklaerung": "Das Vorgehen verbindet Data Preparation und Parameterwahl.",
+      "bewertung": [
+        {
+          "kriterium": "Normalisierung mit Begründung",
+          "punkte": 1
+        },
+        {
+          "kriterium": "minPts ≥ 5 nach Faustregel",
+          "punkte": 1
+        },
+        {
+          "kriterium": "k-distance graph mit k = 4",
+          "punkte": 1
+        },
+        {
+          "kriterium": "ε am Knick",
+          "punkte": 1
+        }
+      ],
+      "punkte": 4,
+      "art": "anwenden"
+    },
+    {
+      "id": "fds-clu-67",
+      "lernziel": "LZ6",
+      "schwierigkeit": "mittel",
+      "typ": "multiple_choice",
+      "text": "Welche Aussagen beschreiben die **Grundidee** von DBScan zutreffend?",
+      "optionen": [
+        "Cluster sind dichte Regionen im Merkmalsraum, die durch weniger dichte Regionen voneinander getrennt sind.",
+        "Die $\\epsilon$-Nachbarschaft eines Punktes $p$ enthält alle Punkte $q$ mit $dist(p, q) \\leq \\epsilon$.",
+        "Ein Punkt liegt in einer Region hoher Dichte, wenn seine $\\epsilon$-Nachbarschaft mindestens $minPts$ Punkte enthält.",
+        "Jeder Punkt wird dem Cluster mit dem nächstgelegenen Mittelpunkt zugeordnet.",
+        "DBScan führt schrittweise die beiden ähnlichsten Cluster zusammen."
+      ],
+      "richtig": [
+        0,
+        1,
+        2
+      ],
+      "beispielloesung": "Richtig sind die Aussagen 1 bis 3.",
+      "erklaerung": "Die Zuordnung zum nächsten Mittelpunkt beschreibt K-Means, das schrittweise Zusammenführen agglomeratives Clustering.",
+      "punkte": 2.5,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-clu-68",
+      "lernziel": "LZ6",
+      "schwierigkeit": "mittel",
+      "typ": "freitext",
+      "text": "Ein Naturpark wertet die Positionen von Wildtiersichtungen mit DBScan aus. Erklären Sie einem Ranger die Begriffe **Core Point**, **Border Point** und **Noise** und was sie für die Sichtungen bedeuten.",
+      "beispielloesung": "- **Core Point:** In seiner $\\epsilon$-Nachbarschaft liegen mindestens $minPts$ Sichtungen. Er liegt im dichten Inneren eines Clusters, z. B. mitten in einem Revier oder an einer Wasserstelle.\n- **Border Point:** Hat selbst zu wenige Nachbarn, liegt aber in der $\\epsilon$-Nachbarschaft eines Core Points. Er gehört zum Cluster, liegt aber an dessen Rand.\n- **Noise:** Weder Core noch Border Point. Solche Einzelsichtungen gehören zu keinem Cluster, z. B. ein durchziehendes Tier oder eine Fehlmeldung.",
+      "erklaerung": "Core Points bilden die Cluster, Border Points hängen sich an, Noise bleibt übrig.",
+      "bewertung": [
+        {
+          "kriterium": "Core Point korrekt erklärt (≥ minPts in der ε-Nachbarschaft)",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Border Point korrekt erklärt (zu wenige Nachbarn, aber in Reichweite eines Core Points)",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Noise korrekt erklärt und auf den Kontext bezogen",
+          "punkte": 1
+        }
+      ],
+      "punkte": 3,
+      "art": "wissen"
+    },
+    {
+      "id": "fds-clu-69",
+      "lernziel": "LZ6",
+      "schwierigkeit": "leicht",
+      "typ": "lueckentext",
+      "text": "Ergänzen Sie die Lücken zu den Parametern von DBScan.\n\nDer Parameter {{1}} legt den Radius der Nachbarschaft fest, der Parameter {{2}} die Mindestanzahl an Punkten für eine hohe Dichte.\n\nFür $minPts$ gilt die Faustregel: mindestens Anzahl der {{3}} plus 1.",
+      "luecken": [
+        [
+          "epsilon",
+          "eps",
+          "ε",
+          "ϵ"
+        ],
+        [
+          "minpts",
+          "min pts",
+          "minpoints",
+          "min points"
+        ],
+        [
+          "dimensionen",
+          "merkmale",
+          "dimensions",
+          "features",
+          "attribute"
+        ]
+      ],
+      "beispielloesung": "1: $\\epsilon$ (Epsilon)  \n2: $minPts$  \n3: Dimensionen (Merkmale)",
+      "erklaerung": "$\\epsilon$ wählt man z. B. am Knick des k-distance graph.",
+      "punkte": 1.5,
+      "art": "wissen"
+    }
+  ]
+}

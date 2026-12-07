@@ -1,0 +1,6 @@
+{
+  "themen": {"dap_intro": 5, "dap_eda": 8, "dap_clustering": 21, "dap_classify": 28},
+  "quantitativ": 0.8,
+  "toleranz": 0.1,
+  "umfang": 0.76
+}

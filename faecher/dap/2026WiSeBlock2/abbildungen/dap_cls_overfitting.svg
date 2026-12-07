@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 290" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">
+<rect width="560" height="290" fill="#fff"/>
+<text x="280.0" y="22" text-anchor="middle" fill="#222" font-weight="600">Fehler nach Modellkomplexität (Baumtiefe)</text>
+<line x1="70" y1="230.0" x2="530" y2="230.0" stroke="#d9dde3"/>
+<text x="62" y="234.0" text-anchor="end" fill="#222" font-size="12">0 %</text>
+<line x1="70" y1="202.9" x2="530" y2="202.9" stroke="#d9dde3"/>
+<text x="62" y="206.9" text-anchor="end" fill="#222" font-size="12">5 %</text>
+<line x1="70" y1="175.7" x2="530" y2="175.7" stroke="#d9dde3"/>
+<text x="62" y="179.7" text-anchor="end" fill="#222" font-size="12">10 %</text>
+<line x1="70" y1="148.6" x2="530" y2="148.6" stroke="#d9dde3"/>
+<text x="62" y="152.6" text-anchor="end" fill="#222" font-size="12">15 %</text>
+<line x1="70" y1="121.4" x2="530" y2="121.4" stroke="#d9dde3"/>
+<text x="62" y="125.4" text-anchor="end" fill="#222" font-size="12">20 %</text>
+<line x1="70" y1="94.3" x2="530" y2="94.3" stroke="#d9dde3"/>
+<text x="62" y="98.3" text-anchor="end" fill="#222" font-size="12">25 %</text>
+<line x1="70" y1="67.1" x2="530" y2="67.1" stroke="#d9dde3"/>
+<text x="62" y="71.1" text-anchor="end" fill="#222" font-size="12">30 %</text>
+<line x1="70" y1="40.0" x2="530" y2="40.0" stroke="#d9dde3"/>
+<text x="62" y="44.0" text-anchor="end" fill="#222" font-size="12">35 %</text>
+<path d="M93.0 67.1 L139.0 110.6 L185.0 143.1 L231.0 164.9 L277.0 181.1 L323.0 192.0 L369.0 202.9 L415.0 208.3 L461.0 213.7 L507.0 219.1" fill="none" stroke="#2f5fa8" stroke-width="2.5"/>
+<circle cx="93.0" cy="67.1" r="4" fill="#2f5fa8"/>
+<circle cx="139.0" cy="110.6" r="4" fill="#2f5fa8"/>
+<circle cx="185.0" cy="143.1" r="4" fill="#2f5fa8"/>
+<circle cx="231.0" cy="164.9" r="4" fill="#2f5fa8"/>
+<circle cx="277.0" cy="181.1" r="4" fill="#2f5fa8"/>
+<circle cx="323.0" cy="192.0" r="4" fill="#2f5fa8"/>
+<circle cx="369.0" cy="202.9" r="4" fill="#2f5fa8"/>
+<circle cx="415.0" cy="208.3" r="4" fill="#2f5fa8"/>
+<circle cx="461.0" cy="213.7" r="4" fill="#2f5fa8"/>
+<circle cx="507.0" cy="219.1" r="4" fill="#2f5fa8"/>
+<rect x="410" y="44" width="14" height="4" fill="#2f5fa8"/><text x="430" y="50" fill="#222" font-size="12">Training</text>
+<path d="M93.0 56.3 L139.0 94.3 L185.0 121.4 L231.0 137.7 L277.0 143.1 L323.0 137.7 L369.0 126.9 L415.0 110.6 L461.0 94.3 L507.0 72.6" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<circle cx="93.0" cy="56.3" r="4" fill="#c0392b"/>
+<circle cx="139.0" cy="94.3" r="4" fill="#c0392b"/>
+<circle cx="185.0" cy="121.4" r="4" fill="#c0392b"/>
+<circle cx="231.0" cy="137.7" r="4" fill="#c0392b"/>
+<circle cx="277.0" cy="143.1" r="4" fill="#c0392b"/>
+<circle cx="323.0" cy="137.7" r="4" fill="#c0392b"/>
+<circle cx="369.0" cy="126.9" r="4" fill="#c0392b"/>
+<circle cx="415.0" cy="110.6" r="4" fill="#c0392b"/>
+<circle cx="461.0" cy="94.3" r="4" fill="#c0392b"/>
+<circle cx="507.0" cy="72.6" r="4" fill="#c0392b"/>
+<rect x="410" y="62" width="14" height="4" fill="#c0392b"/><text x="430" y="68" fill="#222" font-size="12">Validation</text>
+<text x="93.0" y="248" text-anchor="middle" fill="#222" font-size="12">1</text>
+<text x="139.0" y="248" text-anchor="middle" fill="#222" font-size="12">2</text>
+<text x="185.0" y="248" text-anchor="middle" fill="#222" font-size="12">3</text>
+<text x="231.0" y="248" text-anchor="middle" fill="#222" font-size="12">4</text>
+<text x="277.0" y="248" text-anchor="middle" fill="#222" font-size="12">5</text>
+<text x="323.0" y="248" text-anchor="middle" fill="#222" font-size="12">6</text>
+<text x="369.0" y="248" text-anchor="middle" fill="#222" font-size="12">7</text>
+<text x="415.0" y="248" text-anchor="middle" fill="#222" font-size="12">8</text>
+<text x="461.0" y="248" text-anchor="middle" fill="#222" font-size="12">9</text>
+<text x="507.0" y="248" text-anchor="middle" fill="#222" font-size="12">10</text>
+<text x="300.0" y="278" text-anchor="middle" fill="#222" font-size="12">Baumtiefe</text>
+<text x="16" y="135.0" text-anchor="middle" fill="#222" font-size="12" transform="rotate(-90 16 135.0)">Fehlerrate</text>
+</svg>

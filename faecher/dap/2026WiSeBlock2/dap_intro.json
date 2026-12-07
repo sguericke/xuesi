@@ -1,0 +1,1503 @@
+{
+ "titel": "Einführung: KI, ML und Data-Science-Prozesse",
+ "vorlesung": "fds_intro.pdf",
+ "lernziele": [
+  {
+   "id": "LZ1",
+   "kurz": "Begriffe KI und ML",
+   "text": "Zentrale Begriffe und Paradigmen von KI und Machine Learning erklären"
+  },
+  {
+   "id": "LZ2",
+   "kurz": "ML-Anwendungsfälle",
+   "text": "ML-Anwendungsfälle identifizieren sowie Datenanforderungen und Herausforderungen diskutieren"
+  },
+  {
+   "id": "LZ3",
+   "kurz": "CRISP-DM",
+   "text": "Die wichtigsten Phasen von Data-Science-Prozessen beschreiben, insbesondere CRISP-DM"
+  }
+ ],
+ "aufgaben": [
+  {
+   "id": "dap-intro-01",
+   "lernziel": "LZ1",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen über **Supervised Learning** treffen zu?",
+   "optionen": [
+    "Zum Training werden Eingabedaten zusammen mit dem jeweils erwarteten Ausgabewert verwendet",
+    "Das Verfahren findet Gruppen in Daten, ohne dass Labels vorliegen",
+    "Klassifikation und Regression sind typische Problemstellungen des Supervised Learning",
+    "Ein Agent lernt durch Belohnungen, die er für seine Aktionen in einer Umgebung erhält"
+   ],
+   "richtig": [
+    0,
+    2
+   ],
+   "beispielloesung": "Richtig sind die erste und die dritte Aussage.",
+   "erklaerung": "Beim Supervised Learning ist für jedes Trainingsbeispiel die Zielgröße (das Label) bekannt. Gruppen ohne Labels zu finden ist Unsupervised Learning, das Lernen über Belohnungen ist Reinforcement Learning.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-intro-02",
+   "lernziel": "LZ1",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche der folgenden Systeme sind **Machine Learning**?",
+   "optionen": [
+    "Eine Ampelanlage, die nach einem festen Zeitplan zwischen Rot und Grün wechselt",
+    "Ein Feldroboter, der Unkraut erkennt und dafür mit Tausenden markierten Pflanzenfotos trainiert wurde",
+    "Ein Lagerprogramm, das nachbestellt, sobald der Bestand unter einen fest eingestellten Mindestwert fällt",
+    "Eine Diktiersoftware, deren Spracherkennung aus vielen Stunden transkribierter Aufnahmen gelernt hat"
+   ],
+   "richtig": [
+    1,
+    3
+   ],
+   "beispielloesung": "Machine Learning sind der Feldroboter und die Diktiersoftware.",
+   "erklaerung": "Machine Learning automatisiert Lösungen für Probleme, die sich mit herkömmlicher Programmierung schwer lösen lassen, indem es aus Daten lernt. Ampel und Lagerprogramm folgen fest programmierten Regeln und lernen nichts aus Daten.",
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-03",
+   "lernziel": "LZ1",
+   "schwierigkeit": "leicht",
+   "punkte": 3,
+   "typ": "lueckentext",
+   "text": "Ordnen Sie die Lernparadigmen zu.\n\n- Beim {{1}} wählt ein Agent Aktionen in einer dynamischen Umgebung, um die kumulierte Belohnung zu maximieren.\n- Beim {{2}} lernt ein Algorithmus Muster ausschließlich aus Daten ohne Labels.\n- Beim {{3}} wird ein Modell mit Eingabedaten und den zugehörigen erwarteten Ausgabewerten trainiert.",
+   "luecken": [
+    [
+     "Reinforcement Learning",
+     "bestärkenden Lernen",
+     "Reinforcement"
+    ],
+    [
+     "Unsupervised Learning",
+     "unüberwachten Lernen",
+     "Unsupervised"
+    ],
+    [
+     "Supervised Learning",
+     "überwachten Lernen",
+     "Supervised"
+    ]
+   ],
+   "beispielloesung": "1: Reinforcement Learning, 2: Unsupervised Learning, 3: Supervised Learning.",
+   "erklaerung": "Die drei Paradigmen unterscheiden sich darin, welche Rückmeldung beim Lernen vorliegt: eine Belohnung (Reinforcement), gar keine (Unsupervised) oder der richtige Ausgabewert (Supervised).",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-intro-04",
+   "lernziel": "LZ1",
+   "schwierigkeit": "mittel",
+   "text": "Ein regionaler Energieversorger möchte seine Daten stärker nutzen. Bestimmen Sie für jedes Vorhaben den passenden Problemtyp.",
+   "teile": [
+    {
+     "label": "a",
+     "typ": "multiple_choice",
+     "text": "Der Stromverbrauch eines Stadtteils für den nächsten Tag soll in kWh vorhergesagt werden.",
+     "optionen": [
+      "Klassifikation",
+      "Regression",
+      "Clustering",
+      "Dimensionality Reduction",
+      "Anomaly Detection"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "Regression.",
+     "erklaerung": "Die Zielgröße ist eine stetige Zahl (kWh), keine Klasse.",
+     "punkte": 1
+    },
+    {
+     "label": "b",
+     "typ": "multiple_choice",
+     "text": "Haushalte sollen anhand ihrer Verbrauchskurven in Gruppen mit ähnlichem Verhalten eingeteilt werden. Welche Gruppen es gibt, ist vorher nicht bekannt.",
+     "optionen": [
+      "Klassifikation",
+      "Regression",
+      "Clustering",
+      "Dimensionality Reduction",
+      "Anomaly Detection"
+     ],
+     "richtig": [
+      2
+     ],
+     "beispielloesung": "Clustering.",
+     "erklaerung": "Es gibt keine vorgegebenen Gruppen (keine Labels). Das Verfahren bildet Gruppen nach Ähnlichkeit.",
+     "punkte": 1
+    },
+    {
+     "label": "c",
+     "typ": "multiple_choice",
+     "text": "Zähler mit einem sehr ungewöhnlichen Verlauf, der auf einen Defekt oder eine Manipulation hindeuten könnte, sollen auffallen.",
+     "optionen": [
+      "Klassifikation",
+      "Regression",
+      "Clustering",
+      "Dimensionality Reduction",
+      "Anomaly Detection"
+     ],
+     "richtig": [
+      4
+     ],
+     "beispielloesung": "Anomaly Detection.",
+     "erklaerung": "Gesucht sind seltene Beobachtungen, die deutlich vom Großteil abweichen.",
+     "punkte": 1
+    },
+    {
+     "label": "d",
+     "typ": "multiple_choice",
+     "text": "Es soll vorhergesagt werden, ob ein Kunde im nächsten Quartal kündigt (ja/nein).",
+     "optionen": [
+      "Klassifikation",
+      "Regression",
+      "Clustering",
+      "Dimensionality Reduction",
+      "Anomaly Detection"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "Klassifikation.",
+     "erklaerung": "Die Zielgröße hat zwei diskrete Ausprägungen.",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-05",
+   "lernziel": "LZ1",
+   "schwierigkeit": "leicht",
+   "punkte": 1,
+   "typ": "multiple_choice",
+   "text": "Welche Beschreibung passt zu **Artificial Narrow Intelligence** (Weak AI)?",
+   "optionen": [
+    "Ein System, das Menschen in jeder intellektuellen Aufgabe übertrifft",
+    "Ein System, das eine eng definierte Aufgabe besser erledigen kann als ein Mensch",
+    "Ein System, das Menschen in fast allen Bereichen übertrifft, auch in wissenschaftlicher Kreativität und sozialen Fähigkeiten",
+    "Ein System mit eigenem Bewusstsein, das nach eigenen Motiven handelt"
+   ],
+   "richtig": [
+    1
+   ],
+   "beispielloesung": "Artificial Narrow Intelligence erledigt eine eng definierte Aufgabe besser als ein Mensch.",
+   "erklaerung": "Die erste und die vierte Beschreibung passen zu Artificial General Intelligence (Strong AI), die dritte zu Artificial Super Intelligence.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-intro-06",
+   "lernziel": "LZ1",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Merkmale nennt die Definition eines **KI-Systems** im EU AI Act (Art. 3 Abs. 1)?",
+   "optionen": [
+    "Es ist ein maschinengestütztes System, das mit unterschiedlichem Grad an Autonomie arbeiten kann",
+    "Es leitet aus seinen Eingaben ab, wie es Ausgaben wie Vorhersagen, Inhalte, Empfehlungen oder Entscheidungen erzeugt",
+    "Es muss ein neuronales Netz enthalten",
+    "Es kann nach seiner Inbetriebnahme anpassungsfähig sein",
+    "Es muss Menschen in der jeweiligen Aufgabe übertreffen"
+   ],
+   "richtig": [
+    0,
+    1,
+    3
+   ],
+   "beispielloesung": "Richtig sind die erste, zweite und vierte Aussage.",
+   "erklaerung": "Die Definition ist bewusst technologieoffen: Sie schreibt kein Verfahren wie neuronale Netze vor. Sie verlangt auch nicht, dass das System besser ist als ein Mensch. Die Anpassungsfähigkeit nach der Inbetriebnahme ist eine Kann-Eigenschaft („may exhibit“).",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-intro-07",
+   "lernziel": "LZ1",
+   "schwierigkeit": "schwer",
+   "punkte": 3,
+   "typ": "freitext",
+   "text": "Eine Gartenbewässerung schaltet sich nach einer fest programmierten Regel ein: Sie bewässert, wenn die Bodenfeuchte unter 20 % fällt und für die nächsten sechs Stunden kein Regen gemeldet ist.\n\nIst das (a) Machine Learning und (b) künstliche Intelligenz? Begründen Sie beides mit den Definitionen aus der Vorlesung.",
+   "beispielloesung": "(a) **Kein Machine Learning**: Die Regel wurde von Hand programmiert. Das System lernt nichts aus Daten und passt sich nicht an.\n\n(b) **KI ist Auslegungssache**: Nach der verhaltensbezogenen Definition (Feigenbaum/Feldman) ist ein Verhalten KI, wenn man es bei einem Menschen „intelligent“ nennen würde. Eine einfache Wenn-dann-Regel erfüllt das kaum. Nach dem EU AI Act muss ein System aus den Eingaben ableiten, wie es Ausgaben erzeugt; bei einer festen Schwellenregel, die vollständig von Menschen vorgegeben ist, ist das eher nicht der Fall. Insgesamt eher keine KI.",
+   "erklaerung": "Machine Learning hängt an der Methode (Lernen aus Daten), KI am Verhalten bzw. an der Fähigkeit, Ausgaben selbst abzuleiten. Deshalb fallen die beiden Urteile nicht automatisch gleich aus, und bei KI ist eine Begründung wichtiger als das Ergebnis.",
+   "bewertung": [
+    {
+     "kriterium": "Begründet, dass kein ML vorliegt, weil die Regel fest programmiert ist und nicht aus Daten gelernt wird",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Bezieht sich bei KI auf eine Definition aus der Vorlesung (verhaltensbezogen oder EU AI Act)",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Kommt zu einem begründeten Urteil zur KI-Frage (z. B. eher keine KI, da reine Wenn-dann-Regel ohne eigene Ableitung)",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-08",
+   "lernziel": "LZ1",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "Grenzen Sie **Data Science** und **Machine Learning** voneinander ab.",
+   "beispielloesung": "**Data Science** hat das Ziel, Entscheidungen auf Erkenntnisse aus (großen) Datenbeständen zu stützen. Das Feld umfasst Prinzipien, Problemdefinitionen, Algorithmen und Prozesse, um nicht offensichtliche, nützliche Muster aus Daten zu gewinnen.\n\n**Machine Learning** ist ein Teilgebiet der Informatik: Es untersucht Algorithmen, die Lösungen für komplexe, schwer von Hand programmierbare Probleme aus Daten lernen.\n\nData Science ist breiter und nutzt ML als ein Werkzeug unter mehreren (neben z. B. Statistik, Visualisierung und Prozessen).",
+   "erklaerung": "Data Science ist eng verwandt mit Data Mining und Machine Learning, aber breiter angelegt.",
+   "bewertung": [
+    {
+     "kriterium": "Data Science als datenbasierte Entscheidungsunterstützung (inkl. Prozesse/Problemdefinition) beschrieben",
+     "punkte": 1
+    },
+    {
+     "kriterium": "ML als Lernen von Lösungen aus Daten beschrieben und als Teil bzw. Werkzeug von Data Science eingeordnet",
+     "punkte": 1
+    }
+   ],
+   "art": "wissen"
+  },
+  {
+   "id": "dap-intro-09",
+   "lernziel": "LZ1",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche der folgenden Vorhaben sind **Data Science, aber kein Machine Learning**?",
+   "optionen": [
+    "Ein Supermarkt wertet seine Kassendaten per SQL aus, stellt fest, dass montags regelmäßig Frischware fehlt, und passt die Liefertage an",
+    "Ein Onlineshop trainiert ein Modell auf Millionen vergangener Klicks, um Produkte zu empfehlen",
+    "Ein Personalbereich vergleicht in Pivot-Tabellen die Fluktuation je Abteilung und erkennt, dass sie nach Teamleiterwechseln steigt",
+    "Ein Taschenrechner addiert zwei Zahlen"
+   ],
+   "richtig": [
+    0,
+    2
+   ],
+   "beispielloesung": "Richtig sind die Kassendatenanalyse und die Fluktuationsanalyse.",
+   "erklaerung": "Beide gewinnen aus Daten Erkenntnisse für eine Entscheidung, ohne dass ein Modell aus Daten lernt. Die Empfehlungen sind ML (und Data Science). Der Taschenrechner ist weder Data Science noch ML.",
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-10",
+   "lernziel": "LZ1",
+   "schwierigkeit": "leicht",
+   "punkte": 3,
+   "typ": "lueckentext",
+   "text": "Ergänzen Sie die Problemtypen.\n\n- {{1}} ordnet Datenpunkte diskreten Klassen oder Kategorien zu.\n- {{2}} sagt eine stetige Zielgröße vorher.\n- {{3}} verringert die Anzahl der Merkmale und erhält dabei möglichst viel Information.",
+   "luecken": [
+    [
+     "Klassifikation",
+     "Classification",
+     "Klassifizierung"
+    ],
+    [
+     "Regression"
+    ],
+    [
+     "Dimensionality Reduction",
+     "Dimensionsreduktion",
+     "Dimensionsreduzierung"
+    ]
+   ],
+   "beispielloesung": "1: Klassifikation, 2: Regression, 3: Dimensionality Reduction.",
+   "erklaerung": "Klassifikation und Regression sind Supervised Learning; Dimensionality Reduction (z. B. PCA) ist meist Unsupervised Learning.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-intro-11",
+   "lernziel": "LZ1",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen passen zur Definition von **Machine Learning** aus der Vorlesung?",
+   "optionen": [
+    "ML untersucht Algorithmen und Techniken, um Lösungen für komplexe Probleme zu automatisieren",
+    "ML ist besonders dort nützlich, wo sich Lösungen mit herkömmlicher Programmierung nur schwer umsetzen lassen",
+    "ML bezeichnet jede Software, die Berechnungen schneller ausführt als ein Mensch",
+    "ML ist ein Teilgebiet der Informatik"
+   ],
+   "richtig": [
+    0,
+    1,
+    3
+   ],
+   "beispielloesung": "Richtig sind die erste, zweite und vierte Aussage.",
+   "erklaerung": "Schnelles Rechnen allein ist kein Lernen, deshalb ist ein Taschenrechner kein ML. Entscheidend ist, dass die Lösung nicht vollständig von Hand programmiert, sondern aus Daten gewonnen wird.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-intro-12",
+   "lernziel": "LZ1",
+   "schwierigkeit": "mittel",
+   "punkte": 3,
+   "typ": "freitext",
+   "text": "Ein Start-up bewirbt sein Bewerbermanagement als „KI-gestützt“. Im Gespräch stellt sich heraus: Das System sortiert Bewerbungen nach 30 Regeln, die Personalfachleute aufgeschrieben haben (z. B. „Abschluss in BWL ⇒ +5 Punkte“). Daten früherer Einstellungen werden nicht genutzt.\n\nNehmen Sie Stellung: Handelt es sich um Machine Learning? Darf man von KI sprechen?",
+   "beispielloesung": "**Kein Machine Learning**: Die Regeln sind von Hand vorgegeben, das System lernt nichts aus Daten.\n\n**KI ist strittig**: Nach der verhaltensbezogenen Definition könnte man eine Bewerbervorauswahl als „intelligentes“ Verhalten ansehen. Klassische regelbasierte Expertensysteme wurden historisch auch zur KI gezählt. Nach dem EU AI Act leitet das System aber kaum selbst aus den Eingaben ab, wie es Ausgaben erzeugt, denn die Regeln stammen vollständig von Menschen. Die Bezeichnung „KI-gestützt“ ist daher zumindest irreführend, wenn Kunden dabei an lernende Systeme denken.",
+   "erklaerung": "Bei der Frage, ob ML vorliegt, kommt es auf das Lernen aus Daten an. Ob etwas KI ist, hängt von der gewählten Definition ab; eine nachvollziehbare Begründung zählt mehr als das Urteil.",
+   "bewertung": [
+    {
+     "kriterium": "Stellt fest, dass kein ML vorliegt, weil die Regeln von Hand vorgegeben sind",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Diskutiert die KI-Frage anhand mindestens einer Definition aus der Vorlesung",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Kommt zu einem begründeten Gesamturteil über die Werbeaussage",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-13",
+   "lernziel": "LZ1",
+   "schwierigkeit": "leicht",
+   "punkte": 3,
+   "typ": "freitext",
+   "text": "Nennen und beschreiben Sie kurz die drei Arten von KI, die in der Vorlesung unterschieden wurden.",
+   "beispielloesung": "1. **Artificial Narrow Intelligence** (Weak AI): erledigt eine eng definierte Aufgabe besser als ein Mensch.\n2. **Artificial General Intelligence** (Strong AI, human-level AI): übertrifft Menschen in jeder intellektuellen Aufgabe, so wie KI in Filmen, die eigenständig nach eigenen Motiven handelt.\n3. **Artificial Super Intelligence**: übertrifft Menschen in fast allen Bereichen, auch in wissenschaftlicher Kreativität, allgemeiner Weisheit und sozialen Fähigkeiten.",
+   "erklaerung": "Heute verfügbare Systeme gelten als Narrow AI; General und Super Intelligence sind bislang nicht erreicht.",
+   "bewertung": [
+    {
+     "kriterium": "Artificial Narrow Intelligence korrekt benannt und beschrieben",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Artificial General Intelligence korrekt benannt und beschrieben",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Artificial Super Intelligence korrekt benannt und beschrieben",
+     "punkte": 1
+    }
+   ],
+   "art": "wissen"
+  },
+  {
+   "id": "dap-intro-14",
+   "lernziel": "LZ1",
+   "schwierigkeit": "mittel",
+   "text": "Ein Logistikzentrum setzt an mehreren Stellen lernende Systeme ein. Ordnen Sie jedes System einem Lernparadigma zu.",
+   "teile": [
+    {
+     "label": "a",
+     "typ": "multiple_choice",
+     "text": "Ein Lagerroboter probiert Fahrwege aus und erhält Pluspunkte für schnell gelieferte Kisten und Minuspunkte für Zusammenstöße. Mit der Zeit wählt er immer bessere Wege.",
+     "optionen": [
+      "Supervised Learning",
+      "Unsupervised Learning",
+      "Reinforcement Learning"
+     ],
+     "richtig": [
+      2
+     ],
+     "beispielloesung": "Reinforcement Learning.",
+     "erklaerung": "Ein Agent handelt in einer dynamischen Umgebung und maximiert die kumulierte Belohnung; richtige Antworten sind nicht vorgegeben.",
+     "punkte": 1
+    },
+    {
+     "label": "b",
+     "typ": "multiple_choice",
+     "text": "Ein Modell lernt aus 20 000 Paketfotos, die Mitarbeitende als „beschädigt“ oder „unbeschädigt“ markiert haben, und prüft neue Pakete.",
+     "optionen": [
+      "Supervised Learning",
+      "Unsupervised Learning",
+      "Reinforcement Learning"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "Supervised Learning.",
+     "erklaerung": "Für jedes Trainingsbeispiel ist der erwartete Ausgabewert (das Label) bekannt.",
+     "punkte": 1
+    },
+    {
+     "label": "c",
+     "typ": "multiple_choice",
+     "text": "Ein Verfahren sucht in den Bewegungsdaten aller Artikel nach Gruppen, die häufig ähnlich nachgefragt werden. Vorgaben, welche Gruppen es geben soll, existieren nicht.",
+     "optionen": [
+      "Supervised Learning",
+      "Unsupervised Learning",
+      "Reinforcement Learning"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "Unsupervised Learning.",
+     "erklaerung": "Die Muster werden ausschließlich aus Daten ohne Labels gelernt.",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-15",
+   "lernziel": "LZ1",
+   "schwierigkeit": "mittel",
+   "punkte": 1,
+   "typ": "multiple_choice",
+   "text": "Ein Rechenzentrum zeichnet alle Anmeldungen an seinen Servern auf. Bekannte Angriffe gibt es in den Daten kaum. Auffällige Anmeldungen, etwa zu ungewöhnlichen Zeiten aus unbekannten Netzen in großer Zahl, sollen markiert werden. Welcher Problemtyp passt am besten?",
+   "optionen": [
+    "Klassifikation",
+    "Regression",
+    "Clustering",
+    "Dimensionality Reduction",
+    "Anomaly Detection"
+   ],
+   "richtig": [
+    4
+   ],
+   "beispielloesung": "Anomaly Detection.",
+   "erklaerung": "Gesucht sind seltene Ereignisse, die deutlich vom Großteil abweichen. Für eine Klassifikation fehlen gelabelte Angriffe.",
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-16",
+   "lernziel": "LZ1",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "Ein Zeitungsartikel behauptet: „Ein Sprachassistent, der Termine verwaltet, Musik abspielt und Fragen beantwortet, ist bereits Artificial General Intelligence.“\n\nNehmen Sie mithilfe der Arten von KI aus der Vorlesung Stellung.",
+   "beispielloesung": "Die Behauptung trifft nicht zu. Der Assistent beherrscht mehrere, aber jeweils eng umrissene Aufgaben; das ist **Artificial Narrow Intelligence**. **Artificial General Intelligence** würde verlangen, dass ein System Menschen in **jeder** intellektuellen Aufgabe übertrifft, also auch in Aufgaben, für die es nicht gebaut wurde. Davon ist ein Sprachassistent weit entfernt.",
+   "erklaerung": "Mehrere Funktionen in einem Produkt machen noch keine allgemeine Intelligenz. Entscheidend ist, ob ein System beliebige intellektuelle Aufgaben auf menschlichem Niveau oder besser lösen kann.",
+   "bewertung": [
+    {
+     "kriterium": "Ordnet den Assistenten als Artificial Narrow Intelligence ein",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Begründet mit der Definition von AGI (übertrifft Menschen in jeder intellektuellen Aufgabe)",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-17",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "punkte": 4,
+   "typ": "freitext",
+   "text": "Nennen Sie für eine Spedition je **zwei Klassifikations- und zwei Regressionsprobleme**. Geben Sie jeweils die Zielgröße an.",
+   "beispielloesung": "**Klassifikation**\n1. Wird eine Sendung verspätet zugestellt? Zielgröße: verspätet ja/nein.\n2. Welcher Schadenskategorie ist eine Reklamation zuzuordnen? Zielgröße: Kategorie (Bruch, Verlust, Nässe …).\n\n**Regression**\n1. Wie lange dauert eine Tour? Zielgröße: Fahrzeit in Minuten.\n2. Wie hoch ist der Dieselverbrauch eines Lkw auf einer Strecke? Zielgröße: Liter.",
+   "erklaerung": "Bei Klassifikation ist die Zielgröße eine Klasse, bei Regression eine stetige Zahl. Andere sinnvolle Beispiele sind ebenso richtig.",
+   "bewertung": [
+    {
+     "kriterium": "Zwei passende Klassifikationsprobleme",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Für beide Klassifikationsprobleme eine diskrete Zielgröße angegeben",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Zwei passende Regressionsprobleme",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Für beide Regressionsprobleme eine stetige Zielgröße angegeben",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-18",
+   "lernziel": "LZ2",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Ein Hotel plant mehrere ML-Projekte. Welche davon sind **Klassifikationsprobleme**?",
+   "optionen": [
+    "Vorhersagen, ob eine Buchung storniert wird",
+    "Den optimalen Zimmerpreis für morgen in Euro schätzen",
+    "Gästebewertungen automatisch als positiv, neutral oder negativ einstufen",
+    "Die Zahl der Übernachtungen in der nächsten Woche vorhersagen"
+   ],
+   "richtig": [
+    0,
+    2
+   ],
+   "beispielloesung": "Klassifikation sind die Stornovorhersage und die Einstufung der Bewertungen.",
+   "erklaerung": "Beide haben eine diskrete Zielgröße (zwei bzw. drei Klassen). Zimmerpreis und Übernachtungszahl sind Zahlen, also Regression.",
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-19",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Daten braucht man, um ein **Klassifikationsmodell** mit Supervised Learning zu trainieren?",
+   "optionen": [
+    "Historische Beispiele, bei denen die Klasse (das Label) bekannt ist",
+    "Merkmale, die zum Zeitpunkt der späteren Vorhersage auch tatsächlich vorliegen",
+    "Ausschließlich Daten ohne Labels",
+    "Genügend Beispiele für jede Klasse, auch für seltene"
+   ],
+   "richtig": [
+    0,
+    1,
+    3
+   ],
+   "beispielloesung": "Richtig sind die erste, zweite und vierte Aussage.",
+   "erklaerung": "Ohne Labels kann man nicht überwacht lernen. Merkmale, die erst nach dem Ereignis bekannt werden, verfälschen das Modell. Sehr seltene Klassen lernt ein Modell nur schlecht.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-intro-20",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "punkte": 3,
+   "typ": "freitext",
+   "text": "Eine Molkerei möchte für jeden liefernden Bauernhof die Milchmenge (in Litern) des nächsten Tages vorhersagen.\n\nNennen Sie den Problemtyp, die Zielgröße und drei sinnvolle Merkmale. Wie lange sollte die Datenhistorie mindestens zurückreichen? Begründen Sie kurz.",
+   "beispielloesung": "**Problemtyp**: Regression. **Zielgröße**: Milchmenge je Hof und Tag in Litern.\n\n**Merkmale** (Beispiele): Liefermengen der Vortage, Anzahl der Kühe im Bestand, Jahreszeit bzw. Monat, Außentemperatur, Futterumstellung.\n\n**Historie**: mindestens ein, besser mehrere Jahre. Die Milchleistung schwankt saisonal; nur so kann das Modell jede Jahreszeit mehrmals sehen.",
+   "erklaerung": "Die nötige Datenmenge hängt davon ab, welche Muster das Modell lernen soll. Saisonale Effekte lassen sich nur mit Daten über mehrere Saisons erkennen.",
+   "bewertung": [
+    {
+     "kriterium": "Regression und Milchmenge in Litern als Zielgröße benannt",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Drei sinnvolle, vor der Vorhersage verfügbare Merkmale genannt",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Mindesthistorie von etwa einem Jahr oder mehr mit Saisonalität begründet",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-21",
+   "lernziel": "LZ2",
+   "schwierigkeit": "schwer",
+   "punkte": 3,
+   "typ": "freitext",
+   "text": "Eine Bank will vorhersagen, ob ein Privatkredit ausfällt. In den historischen Daten sind nur 0,5 % der Kredite ausgefallen.\n\nWelche Herausforderung ergibt sich daraus für das ML-Projekt? Nennen Sie zwei mögliche Gegenmaßnahmen.",
+   "beispielloesung": "**Herausforderung**: Die Klassen sind stark unausgewogen (Class Imbalance). Ein Modell, das immer „kein Ausfall“ vorhersagt, liegt in 99,5 % der Fälle richtig und erkennt trotzdem keinen einzigen Ausfall. Zudem gibt es absolut nur wenige Ausfallbeispiele, aus denen das Modell lernen kann.\n\n**Gegenmaßnahmen** (Beispiele): mehr Ausfallfälle sammeln (längerer Zeitraum, mehrere Portfolios); die seltene Klasse beim Training stärker gewichten oder die Daten ausbalancieren; Bewertungskennzahlen wählen, die die seltene Klasse berücksichtigen, statt nur des Anteils richtiger Vorhersagen.",
+   "erklaerung": "Bei seltenen Ereignissen täuscht ein hoher Anteil richtiger Vorhersagen leicht. Wie man Klassifikationsmodelle genauer bewertet, folgt im Thema Klassifikation.",
+   "bewertung": [
+    {
+     "kriterium": "Erkennt die starke Unausgewogenheit der Klassen bzw. zu wenige Ausfallbeispiele",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Erklärt, warum ein triviales Modell scheinbar gut abschneidet",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Nennt zwei sinnvolle Gegenmaßnahmen",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-22",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Eine Klinik möchte **bei der Entlassung** vorhersagen, ob ein Patient innerhalb von 30 Tagen wieder aufgenommen wird. Welche Merkmale dürfen in das Modell?",
+   "optionen": [
+    "Alter des Patienten",
+    "Anzahl der Vorerkrankungen",
+    "Datum der Wiederaufnahme",
+    "Hauptdiagnose des aktuellen Aufenthalts",
+    "Kosten des Folgeaufenthalts"
+   ],
+   "richtig": [
+    0,
+    1,
+    3
+   ],
+   "beispielloesung": "Zulässig sind Alter, Anzahl der Vorerkrankungen und Hauptdiagnose.",
+   "erklaerung": "Das Datum der Wiederaufnahme und die Kosten des Folgeaufenthalts sind zum Zeitpunkt der Entlassung noch unbekannt. Sie enthalten die Antwort schon (Data Leakage) und würden das Modell im Test viel zu gut aussehen lassen.",
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-23",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "punkte": 4,
+   "typ": "freitext",
+   "text": "Nennen Sie vier typische Herausforderungen bei der Einführung einer ML-Lösung im Unternehmen.",
+   "beispielloesung": "Beispiele:\n1. **Datenqualität**: fehlende, fehlerhafte oder uneinheitliche Daten.\n2. **Datenmenge und Labels**: zu wenige historische Fälle oder aufwendiges Labeling.\n3. **Datenschutz und Recht**: personenbezogene Daten (DSGVO), Vorgaben des EU AI Act.\n4. **Integration**: Anbindung an bestehende IT-Systeme und Prozesse.\n5. **Akzeptanz und Nachvollziehbarkeit**: Mitarbeitende müssen den Ergebnissen vertrauen.\n6. **Veränderung über die Zeit**: Das Modell wird schlechter, wenn sich die Daten ändern.",
+   "erklaerung": "Viele Projekte scheitern nicht am Verfahren, sondern an Daten, Organisation und Betrieb.",
+   "bewertung": [
+    {
+     "kriterium": "Erste sinnvolle Herausforderung",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Zweite sinnvolle Herausforderung",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Dritte sinnvolle Herausforderung",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Vierte sinnvolle Herausforderung",
+     "punkte": 1
+    }
+   ],
+   "art": "wissen"
+  },
+  {
+   "id": "dap-intro-24",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "text": "Eine Fitnessstudiokette möchte frühzeitig erkennen, welche Mitglieder ihren Vertrag kündigen werden.",
+   "teile": [
+    {
+     "label": "a",
+     "typ": "multiple_choice",
+     "text": "Welcher Problemtyp liegt vor?",
+     "optionen": [
+      "Klassifikation",
+      "Regression",
+      "Clustering",
+      "Dimensionality Reduction",
+      "Anomaly Detection"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "Klassifikation.",
+     "erklaerung": "Die Zielgröße „kündigt ja/nein“ ist diskret.",
+     "punkte": 1
+    },
+    {
+     "label": "b",
+     "typ": "freitext",
+     "text": "Woher bekommt die Kette die Labels für das Training?",
+     "beispielloesung": "Aus den historischen Verträgen: Bei ehemaligen Mitgliedern ist bekannt, ob und wann sie gekündigt haben. Für einen festen Zeitraum (z. B. drei Monate nach einem Stichtag) erhält jedes Mitglied das Label „gekündigt“ oder „nicht gekündigt“.",
+     "erklaerung": "Für Supervised Learning braucht man Beispiele mit bekannter Zielgröße; hier ergeben sie sich aus der Vergangenheit.",
+     "punkte": 1,
+     "bewertung": [
+      {
+       "kriterium": "Labels aus historischen Kündigungen (mit Bezug auf einen Zeitraum) abgeleitet",
+       "punkte": 1
+      }
+     ]
+    },
+    {
+     "label": "c",
+     "typ": "freitext",
+     "text": "Nennen Sie zwei Herausforderungen, die bei diesem Projekt auftreten können.",
+     "beispielloesung": "Beispiele: Die Check-in-Daten sind lückenhaft, etwa wenn das Kartenlesegerät ausgefallen ist. Kündigungen sind selten im Vergleich zu laufenden Verträgen. Nutzungsdaten sind personenbezogen und unterliegen dem Datenschutz. Das Verhalten ändert sich saisonal, etwa durch Neujahrsvorsätze im Januar.",
+     "erklaerung": "Herausforderungen betreffen Daten, Recht und den späteren Einsatz.",
+     "punkte": 2,
+     "bewertung": [
+      {
+       "kriterium": "Erste passende Herausforderung",
+       "punkte": 1
+      },
+      {
+       "kriterium": "Zweite passende Herausforderung",
+       "punkte": 1
+      }
+     ]
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-25",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen zur **Datenqualität** in ML-Projekten treffen zu?",
+   "optionen": [
+    "Fehlende Werte und uneinheitliche Einheiten (z. B. kg und t gemischt) müssen vor der Modellierung behandelt werden",
+    "Labels, die von verschiedenen Personen nach unterschiedlichen Kriterien vergeben wurden, können das Modell verschlechtern",
+    "Mit genügend vielen Daten verschwinden alle Qualitätsprobleme von selbst",
+    "Systematische Fehler in den Daten lernt ein Modell unter Umständen mit"
+   ],
+   "richtig": [
+    0,
+    1,
+    3
+   ],
+   "beispielloesung": "Richtig sind die erste, zweite und vierte Aussage.",
+   "erklaerung": "Zufällige Fehler mitteln sich bei vielen Daten teilweise heraus, systematische Fehler nicht. Ein Modell lernt dann genau diese Verzerrung mit.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-intro-26",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "Ein Getränkehändler hat seit drei Monaten (September bis November) ein neues Kassensystem und möchte mit diesen Daten den Absatz für die Weihnachtswoche vorhersagen.\n\nBeurteilen Sie das Vorhaben.",
+   "beispielloesung": "Die Datenbasis reicht nicht aus. Die drei Monate enthalten keine Weihnachtszeit, also genau die Saison, die vorhergesagt werden soll. Ein Modell kann den Effekt von Feiertagen nicht lernen, wenn er in den Daten nie vorkommt. Abhilfe: Daten aus dem alten Kassensystem übernehmen, Branchenwerte nutzen oder die Prognose vorerst mit Expertenwissen ergänzen.",
+   "erklaerung": "Die Trainingsdaten müssen die Situationen abdecken, für die später Vorhersagen gemacht werden.",
+   "bewertung": [
+    {
+     "kriterium": "Erkennt, dass die Weihnachtssaison in den Trainingsdaten fehlt",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Nennt eine sinnvolle Abhilfe",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-27",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Ein Konzern möchte mit ML aus Personaldaten vorhersagen, welche Beschäftigten für eine Beförderung infrage kommen. Welche Herausforderungen sind dabei **besonders relevant**?",
+   "optionen": [
+    "Datenschutz, da es sich um personenbezogene Daten handelt",
+    "Mögliche Diskriminierung, wenn frühere Beförderungsentscheidungen verzerrt waren",
+    "Nachvollziehbarkeit der Vorhersagen für Betroffene und Betriebsrat",
+    "Es gibt grundsätzlich keine Herausforderungen, weil Personaldaten immer vollständig sind"
+   ],
+   "richtig": [
+    0,
+    1,
+    2
+   ],
+   "beispielloesung": "Relevant sind Datenschutz, Diskriminierung und Nachvollziehbarkeit.",
+   "erklaerung": "Das Modell lernt aus früheren Entscheidungen und übernimmt deren Verzerrungen. Bei Entscheidungen über Menschen spielen Recht, Fairness und Akzeptanz eine große Rolle.",
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-28",
+   "lernziel": "LZ2",
+   "schwierigkeit": "schwer",
+   "punkte": 3,
+   "typ": "freitext",
+   "text": "Ein Paketdienst hat ein Modell zur Vorhersage des täglichen Sendungsaufkommens mit Daten der Jahre 2015 bis 2019 trainiert. Seit einem deutlichen Wandel im Einkaufsverhalten (viel mehr Onlinebestellungen) liegen die Vorhersagen dauerhaft zu niedrig.\n\nErklären Sie die Ursache und nennen Sie eine Gegenmaßnahme.",
+   "beispielloesung": "**Ursache**: Die Daten, auf denen das Modell trainiert wurde, beschreiben die heutige Situation nicht mehr. Die Zusammenhänge haben sich verändert (Data Drift bzw. Concept Drift). Das Modell setzt das alte Muster fort.\n\n**Gegenmaßnahme**: Die Vorhersagequalität im Betrieb laufend überwachen und das Modell regelmäßig mit aktuellen Daten neu trainieren; ältere Daten gegebenenfalls schwächer gewichten.",
+   "erklaerung": "Ein Modell ist nach dem Deployment nicht fertig. Ändert sich die Welt, muss es angepasst werden.",
+   "bewertung": [
+    {
+     "kriterium": "Erklärt, dass sich die Datenlage bzw. die Zusammenhänge seit dem Training verändert haben",
+     "punkte": 2
+    },
+    {
+     "kriterium": "Nennt eine passende Gegenmaßnahme (Überwachung, Neutraining mit aktuellen Daten)",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-29",
+   "lernziel": "LZ2",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "lueckentext",
+   "text": "Beim Supervised Learning nennt man die bekannte Zielgröße eines Trainingsbeispiels {{1}}. Die Eingangsgrößen, aus denen das Modell die Zielgröße vorhersagt, heißen {{2}}.",
+   "luecken": [
+    [
+     "Label",
+     "Labels",
+     "Zielvariable",
+     "Zielwert"
+    ],
+    [
+     "Features",
+     "Feature",
+     "Merkmale",
+     "Attribute",
+     "Variablen"
+    ]
+   ],
+   "beispielloesung": "1: Label, 2: Features (Merkmale).",
+   "erklaerung": "Ohne Labels ist kein Supervised Learning möglich. Die Features müssen zum Zeitpunkt der Vorhersage verfügbar sein.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-intro-30",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "punkte": 3,
+   "typ": "freitext",
+   "text": "Ein Hersteller von Hydraulikpressen möchte Ausfälle seiner Maschinen per Klassifikation vorhersagen. In drei Jahren gab es insgesamt vier Ausfälle, die Sensordaten sind vollständig vorhanden.\n\nBeurteilen Sie, ob eine Klassifikation hier sinnvoll ist, und schlagen Sie eine Alternative vor.",
+   "beispielloesung": "Eine Klassifikation ist kaum sinnvoll: Mit nur vier Ausfällen hat das Modell viel zu wenige Beispiele der interessierenden Klasse, um ein verlässliches Muster zu lernen.\n\n**Alternative**: Anomaly Detection auf den Sensordaten. Sie lernt den Normalbetrieb, für den es reichlich Daten gibt, und meldet deutliche Abweichungen. Möglich ist auch, weitere Daten zu sammeln (z. B. von mehreren Werken) oder Vorstufen wie Wartungsfälle als zusätzliche Labels zu nutzen.",
+   "erklaerung": "Die Wahl des Problemtyps hängt von den verfügbaren Daten ab, nicht nur von der Fragestellung.",
+   "bewertung": [
+    {
+     "kriterium": "Erkennt, dass vier Ausfälle für eine Klassifikation zu wenige Beispiele sind",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Schlägt Anomaly Detection oder eine andere sinnvolle Alternative vor",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Begründet die Alternative (z. B. Normalbetrieb reichlich vorhanden)",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-31",
+   "lernziel": "LZ2",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche der folgenden Fragestellungen sind **Regressionsprobleme**?",
+   "optionen": [
+    "Wie viele Minuten wartet eine Anruferin in der Hotline?",
+    "Wie hoch ist der Ernteertrag eines Feldes in Tonnen pro Hektar?",
+    "Ist eine E-Mail Spam oder nicht?",
+    "Gehört ein Kunde zu Segment A, B oder C?"
+   ],
+   "richtig": [
+    0,
+    1
+   ],
+   "beispielloesung": "Regression sind die Wartezeit und der Ernteertrag.",
+   "erklaerung": "Beide Zielgrößen sind stetige Zahlen. Spam und Kundensegment sind diskrete Klassen, also Klassifikation.",
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-32",
+   "lernziel": "LZ2",
+   "schwierigkeit": "mittel",
+   "text": "Ein Lieferdienst für Lebensmittel prüft, wo sich Machine Learning lohnt. Entscheiden Sie jeweils, was für die Fragestellung nötig ist.",
+   "teile": [
+    {
+     "label": "a",
+     "typ": "multiple_choice",
+     "text": "„Wie viele Bestellungen hatten wir im letzten Monat je Stadtteil?“",
+     "optionen": [
+      "Eine einfache Auswertung (Abfrage oder Bericht) genügt",
+      "Ein ML-Modell ist nötig"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "Eine einfache Auswertung genügt.",
+     "erklaerung": "Die Frage beschreibt die Vergangenheit; eine Abfrage oder ein Bericht reicht aus.",
+     "punkte": 1
+    },
+    {
+     "label": "b",
+     "typ": "multiple_choice",
+     "text": "„Welche der heutigen Bestellungen wird voraussichtlich zu spät ankommen?“",
+     "optionen": [
+      "Eine einfache Auswertung (Abfrage oder Bericht) genügt",
+      "Ein ML-Modell ist nötig"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "Ein ML-Modell (Klassifikation) ist sinnvoll.",
+     "erklaerung": "Es geht um eine Vorhersage für einzelne neue Fälle; dafür muss ein Modell aus historischen Lieferungen lernen.",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-33",
+   "lernziel": "LZ2",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "Was versteht man unter **Labeling**, und warum ist es in vielen Projekten aufwendig?",
+   "beispielloesung": "Beim Labeling werden Datenpunkte mit der richtigen Zielgröße versehen, zum Beispiel Röntgenbilder mit der Diagnose oder Kundenanfragen mit ihrem Thema. Es ist aufwendig, weil es oft von Hand und von Fachleuten erledigt werden muss, sehr viele Beispiele braucht und einheitliche Kriterien erfordert, damit die Labels konsistent sind.",
+   "erklaerung": "Gute Labels sind die Grundlage jedes Supervised-Learning-Modells und häufig der größte Kostenfaktor.",
+   "bewertung": [
+    {
+     "kriterium": "Labeling als Zuordnen der Zielgröße zu Datenpunkten beschrieben",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Mindestens einen Grund für den Aufwand genannt (Handarbeit, Fachwissen, Menge, Konsistenz)",
+     "punkte": 1
+    }
+   ],
+   "art": "wissen"
+  },
+  {
+   "id": "dap-intro-34",
+   "lernziel": "LZ3",
+   "schwierigkeit": "leicht",
+   "punkte": 3,
+   "typ": "lueckentext",
+   "text": "Nennen Sie die sechs Phasen von CRISP-DM in der richtigen Reihenfolge:\n\n1. {{1}}\n2. {{2}}\n3. {{3}}\n4. {{4}}\n5. {{5}}\n6. {{6}}",
+   "luecken": [
+    [
+     "Business Understanding",
+     "Geschäftsverständnis"
+    ],
+    [
+     "Data Understanding",
+     "Datenverständnis"
+    ],
+    [
+     "Data Preparation",
+     "Datenvorbereitung",
+     "Datenaufbereitung"
+    ],
+    [
+     "Modeling",
+     "Modelling",
+     "Modellierung"
+    ],
+    [
+     "Evaluation",
+     "Bewertung",
+     "Evaluierung"
+    ],
+    [
+     "Deployment",
+     "Bereitstellung",
+     "Einsatz"
+    ]
+   ],
+   "beispielloesung": "Business Understanding, Data Understanding, Data Preparation, Modeling, Evaluation, Deployment.",
+   "erklaerung": "Der Prozess ist iterativ: Zwischen den Phasen gibt es Rücksprünge, und nach dem Deployment kann ein neuer Durchlauf beginnen.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-intro-35",
+   "lernziel": "LZ3",
+   "schwierigkeit": "leicht",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche der folgenden Begriffe sind **Phasen von CRISP-DM**?",
+   "optionen": [
+    "Business Understanding",
+    "Data Monetization",
+    "Data Preparation",
+    "Hypothesis Testing",
+    "Deployment"
+   ],
+   "richtig": [
+    0,
+    2,
+    4
+   ],
+   "beispielloesung": "Phasen sind Business Understanding, Data Preparation und Deployment.",
+   "erklaerung": "Data Monetization und Hypothesis Testing sind keine CRISP-DM-Phasen. Hypothesentests können aber innerhalb einer Phase vorkommen, etwa im Data Understanding.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-intro-36",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "text": "Eine Autovermietung möchte vorhersagen, wie viele Fahrzeuge je Station am Wochenende gebraucht werden. Ordnen Sie jede Tätigkeit einer CRISP-DM-Phase zu.",
+   "teile": [
+    {
+     "label": "a",
+     "typ": "multiple_choice",
+     "text": "Fehlende Kilometerstände ergänzen und unterschiedliche Datumsformate vereinheitlichen.",
+     "optionen": [
+      "Business Understanding",
+      "Data Understanding",
+      "Data Preparation",
+      "Modeling",
+      "Evaluation",
+      "Deployment"
+     ],
+     "richtig": [
+      2
+     ],
+     "beispielloesung": "Data Preparation.",
+     "erklaerung": "Erstellen, Bereinigen und Transformieren des endgültigen Datensatzes.",
+     "punkte": 1
+    },
+    {
+     "label": "b",
+     "typ": "multiple_choice",
+     "text": "Mit dem Flottenmanagement klären, ab welcher Prognosegenauigkeit sich das Projekt lohnt.",
+     "optionen": [
+      "Business Understanding",
+      "Data Understanding",
+      "Data Preparation",
+      "Modeling",
+      "Evaluation",
+      "Deployment"
+     ],
+     "richtig": [
+      0
+     ],
+     "beispielloesung": "Business Understanding.",
+     "erklaerung": "Ziele und Anforderungen festlegen, daraus eine konkrete Problemstellung ableiten.",
+     "punkte": 1
+    },
+    {
+     "label": "c",
+     "typ": "multiple_choice",
+     "text": "Drei verschiedene Verfahren trainieren und ihre Parameter einstellen.",
+     "optionen": [
+      "Business Understanding",
+      "Data Understanding",
+      "Data Preparation",
+      "Modeling",
+      "Evaluation",
+      "Deployment"
+     ],
+     "richtig": [
+      3
+     ],
+     "beispielloesung": "Modeling.",
+     "erklaerung": "Passende Verfahren anwenden und Parameter abstimmen, meist mit mehreren Modellen.",
+     "punkte": 1
+    },
+    {
+     "label": "d",
+     "typ": "multiple_choice",
+     "text": "Prüfen, ob das beste Modell die vereinbarten Geschäftsziele erfüllt.",
+     "optionen": [
+      "Business Understanding",
+      "Data Understanding",
+      "Data Preparation",
+      "Modeling",
+      "Evaluation",
+      "Deployment"
+     ],
+     "richtig": [
+      4
+     ],
+     "beispielloesung": "Evaluation.",
+     "erklaerung": "Modelle werden mit Blick auf das Projektziel bewertet und verglichen.",
+     "punkte": 1
+    },
+    {
+     "label": "e",
+     "typ": "multiple_choice",
+     "text": "Erste Häufigkeitsauswertungen der Buchungsdaten erstellen und dabei doppelte Buchungsnummern entdecken.",
+     "optionen": [
+      "Business Understanding",
+      "Data Understanding",
+      "Data Preparation",
+      "Modeling",
+      "Evaluation",
+      "Deployment"
+     ],
+     "richtig": [
+      1
+     ],
+     "beispielloesung": "Data Understanding.",
+     "erklaerung": "Daten sammeln, erste Analysen durchführen, Qualitätsprobleme erkennen.",
+     "punkte": 1
+    },
+    {
+     "label": "f",
+     "typ": "multiple_choice",
+     "text": "Die Prognose in das Disponentensystem der Stationen einbinden.",
+     "optionen": [
+      "Business Understanding",
+      "Data Understanding",
+      "Data Preparation",
+      "Modeling",
+      "Evaluation",
+      "Deployment"
+     ],
+     "richtig": [
+      5
+     ],
+     "beispielloesung": "Deployment.",
+     "erklaerung": "Ergebnisse überführen und gegebenenfalls in ein Entscheidungsunterstützungssystem integrieren.",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-37",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "punkte": 4,
+   "typ": "freitext",
+   "text": "Beschreiben Sie die CRISP-DM-Phasen **Data Understanding** und **Evaluation**.",
+   "beispielloesung": "**Data Understanding**: Daten werden gesammelt und erste Analysen durchgeführt (z. B. Verteilungen, Häufigkeiten), um die Daten kennenzulernen. Dabei werden Probleme der Datenqualität erkannt, etwa fehlende oder widersprüchliche Werte.\n\n**Evaluation**: Die erstellten Modelle werden im Hinblick auf das Projektziel aus dem Business Understanding bewertet und miteinander verglichen. Danach wird entschieden, ob ein Modell eingesetzt wird oder ob der Prozess erneut durchlaufen werden muss.",
+   "erklaerung": "Evaluation fragt nicht nur „Ist das Modell technisch gut?“, sondern „Erfüllt es das Geschäftsziel?“.",
+   "bewertung": [
+    {
+     "kriterium": "Data Understanding: Datensammlung und erste Analysen",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Data Understanding: Erkennen von Datenqualitätsproblemen",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Evaluation: Bewertung der Modelle bezogen auf das Projektziel",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Evaluation: Vergleich der Modelle bzw. Entscheidung über Einsatz oder neuen Durchlauf",
+     "punkte": 1
+    }
+   ],
+   "art": "wissen"
+  },
+  {
+   "id": "dap-intro-38",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen zu **CRISP-DM** treffen zu?",
+   "optionen": [
+    "CRISP-DM ist branchenübergreifend angelegt",
+    "Jede Phase wird genau einmal durchlaufen, Rücksprünge sind nicht vorgesehen",
+    "Zwischen einzelnen Phasen, etwa Business Understanding und Data Understanding, gibt es Rückkopplungen",
+    "CRISP-DM wurde um das Jahr 2000 entwickelt und war 2015 das am weitesten verbreitete Prozessmodell seiner Art",
+    "CRISP-DM ist nur mit der Software eines bestimmten Herstellers einsetzbar"
+   ],
+   "richtig": [
+    0,
+    2,
+    3
+   ],
+   "beispielloesung": "Richtig sind die erste, dritte und vierte Aussage.",
+   "erklaerung": "CRISP-DM steht für Cross-Industry Standard Process for Data Mining. Das Modell ist iterativ und unabhängig von Branche und Software.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-intro-39",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "In einem Projekt zur Vorhersage von Retouren erreicht das Modell in der Evaluation sehr gute Fehlerwerte. Die Fachabteilung stellt aber fest, dass es ihr nichts nützt: Sie wollte wissen, welche Artikel sie anders beschreiben muss, nicht ob einzelne Bestellungen zurückkommen.\n\nWohin springt das Team im CRISP-DM-Prozess zurück? Begründen Sie.",
+   "beispielloesung": "Zurück ins **Business Understanding**. Das Problem liegt nicht beim Modell, sondern in der Problemdefinition: Ziel und Anforderungen der Fachabteilung wurden zu Beginn nicht richtig erfasst. Erst muss die Fragestellung neu formuliert werden (z. B. Ursachen von Retouren je Artikel finden); daraus folgen dann neue Daten- und Modellierungsschritte.",
+   "erklaerung": "CRISP-DM sieht ausdrücklich den Rücksprung von der Evaluation zum Business Understanding vor.",
+   "bewertung": [
+    {
+     "kriterium": "Nennt Business Understanding als Ziel des Rücksprungs",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Begründet mit falsch erfasstem Ziel bzw. falscher Problemdefinition",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-40",
+   "lernziel": "LZ3",
+   "schwierigkeit": "leicht",
+   "punkte": 1,
+   "typ": "multiple_choice",
+   "text": "Welche Aussage über **Knowledge Discovery in Databases (KDD)** trifft zu?",
+   "optionen": [
+    "KDD wurde 1996 vorgestellt, ist wasserfallartig aufgebaut, aber als iterativer Ansatz gedacht",
+    "KDD wurde 2015 als Nachfolger von CRISP-DM veröffentlicht",
+    "KDD beschreibt ausschließlich das Training neuronaler Netze",
+    "KDD ist ein reines Werkzeug zur Visualisierung von Daten"
+   ],
+   "richtig": [
+    0
+   ],
+   "beispielloesung": "KDD wurde 1996 (Fayyad, Piatetsky-Shapiro, Smyth) vorgestellt; wasserfallartig, aber iterativ gedacht.",
+   "erklaerung": "KDD ist älter als CRISP-DM und wird bis heute häufig zitiert. Es beschreibt den gesamten Weg von den Rohdaten bis zum Wissen.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-intro-41",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "punkte": 3,
+   "typ": "lueckentext",
+   "text": "Der KDD-Prozess nach Fayyad et al. führt von den Rohdaten zum Wissen. Ergänzen Sie die Schritte:\n\nDaten → {{1}} → {{2}} → {{3}} → {{4}} → {{5}} → Wissen",
+   "luecken": [
+    [
+     "Selection",
+     "Selektion",
+     "Auswahl"
+    ],
+    [
+     "Preprocessing",
+     "Vorverarbeitung",
+     "Bereinigung"
+    ],
+    [
+     "Transformation"
+    ],
+    [
+     "Data Mining"
+    ],
+    [
+     "Interpretation/Evaluation",
+     "Interpretation",
+     "Evaluation",
+     "Interpretation und Evaluation"
+    ]
+   ],
+   "beispielloesung": "Selection, Preprocessing, Transformation, Data Mining, Interpretation/Evaluation.",
+   "erklaerung": "Zuerst werden die relevanten Zieldaten ausgewählt, dann bereinigt und transformiert. Danach folgt das eigentliche Data Mining, und die gefundenen Muster werden interpretiert und bewertet.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-intro-42",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "punkte": 4,
+   "typ": "freitext",
+   "text": "Vergleichen Sie KDD und CRISP-DM. Nennen Sie je zwei Gemeinsamkeiten und zwei Unterschiede.",
+   "beispielloesung": "**Gemeinsamkeiten**\n1. Beide beschreiben den Weg von Daten zu nützlichem Wissen in aufeinanderfolgenden Schritten.\n2. Beide sind iterativ gedacht: Rücksprünge zu früheren Schritten sind möglich.\n\n**Unterschiede**\n1. CRISP-DM beginnt mit dem Business Understanding (Ziele, Anforderungen); KDD beginnt mit der Auswahl der Daten.\n2. CRISP-DM endet mit einem ausdrücklichen Deployment in die Praxis; KDD endet mit Interpretation und Bewertung der Muster.\n\nWeitere: KDD stammt aus der Forschung (1996), CRISP-DM ist ein branchenübergreifender Industriestandard (2000).",
+   "erklaerung": "CRISP-DM bettet die Analyse stärker in den Geschäftskontext ein, vom Ziel bis zum Einsatz.",
+   "bewertung": [
+    {
+     "kriterium": "Erste zutreffende Gemeinsamkeit",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Zweite zutreffende Gemeinsamkeit",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Erster zutreffender Unterschied",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Zweiter zutreffender Unterschied",
+     "punkte": 1
+    }
+   ],
+   "art": "wissen"
+  },
+  {
+   "id": "dap-intro-43",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "freitext",
+   "text": "Ein Analyseteam erhält von einer Versicherung einen Datenexport und beginnt sofort, verschiedene Modelle zu trainieren. Mit der Fachabteilung hat es noch nicht gesprochen.\n\nWelche CRISP-DM-Phase wurde übersprungen, und welches Risiko entsteht dadurch?",
+   "beispielloesung": "Übersprungen wurde das **Business Understanding** (und weitgehend auch das Data Understanding). Risiko: Das Team weiß nicht, welches Ziel erreicht werden soll und woran Erfolg gemessen wird. Es baut womöglich ein technisch gutes Modell für die falsche Frage, mit Daten, deren Bedeutung und Qualität es nicht kennt.",
+   "erklaerung": "Am Anfang steht die Frage, welches Geschäftsproblem gelöst werden soll; erst danach folgen Daten und Modelle.",
+   "bewertung": [
+    {
+     "kriterium": "Nennt Business Understanding als übersprungene Phase",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Beschreibt ein passendes Risiko (falsche Fragestellung, unklare Erfolgskriterien)",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-44",
+   "lernziel": "LZ3",
+   "schwierigkeit": "schwer",
+   "text": "Ein Freizeitpark möchte die tägliche Besucherzahl vorhersagen, um Personal und Gastronomie besser zu planen. Das Projektteam führt gerade Ticketverkäufe und Wetterdaten über das Datum zusammen, entfernt doppelte Einträge und berechnet für jeden Tag, ob Ferien sind.",
+   "teile": [
+    {
+     "label": "a",
+     "typ": "multiple_choice",
+     "text": "In welcher CRISP-DM-Phase befindet sich das Team?",
+     "optionen": [
+      "Business Understanding",
+      "Data Understanding",
+      "Data Preparation",
+      "Modeling",
+      "Evaluation",
+      "Deployment"
+     ],
+     "richtig": [
+      2
+     ],
+     "beispielloesung": "Data Preparation.",
+     "erklaerung": "Der endgültige Datensatz wird erstellt: zusammenführen, bereinigen, neue Merkmale ableiten.",
+     "punkte": 1
+    },
+    {
+     "label": "b",
+     "typ": "freitext",
+     "text": "Nennen Sie zwei Aufgaben der darauffolgenden Phase.",
+     "beispielloesung": "Die nächste Phase ist **Modeling**. Aufgaben: geeignete Verfahren auswählen und anwenden (z. B. mehrere Regressionsmodelle) und deren Parameter einstellen.",
+     "erklaerung": "Im Modeling werden meist mehrere Modelle erstellt, um sie später in der Evaluation zu vergleichen.",
+     "punkte": 2,
+     "bewertung": [
+      {
+       "kriterium": "Erste passende Aufgabe des Modeling",
+       "punkte": 1
+      },
+      {
+       "kriterium": "Zweite passende Aufgabe des Modeling",
+       "punkte": 1
+      }
+     ]
+    },
+    {
+     "label": "c",
+     "typ": "freitext",
+     "text": "Was muss geklärt sein, bevor die Prognose ins Deployment geht? Nennen Sie zwei Punkte.",
+     "beispielloesung": "Beispiele: Das Modell erfüllt in der Evaluation die vereinbarten Ziele (z. B. ausreichend genaue Prognose für die Personalplanung). Es ist geklärt, wie und wann die Prognose den Planern bereitgestellt wird, etwa täglich im Planungssystem. Es ist festgelegt, wer das Modell überwacht und wann es neu trainiert wird.",
+     "erklaerung": "Deployment heißt, die Ergebnisse in die Praxis zu überführen, gegebenenfalls in ein Entscheidungsunterstützungssystem.",
+     "punkte": 2,
+     "bewertung": [
+      {
+       "kriterium": "Erster sinnvoller Punkt (z. B. Ziele in der Evaluation erfüllt)",
+       "punkte": 1
+      },
+      {
+       "kriterium": "Zweiter sinnvoller Punkt (z. B. Integration, Verantwortung, Überwachung)",
+       "punkte": 1
+      }
+     ]
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-45",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Aussagen über **Prozessmodelle** für Data Science treffen zu?",
+   "optionen": [
+    "In der Praxis werden Prozessmodelle oft angepasst, damit sie zu den Engineering-Prozessen des Unternehmens passen",
+    "ASUM-DM ist eine Erweiterung, die auf CRISP-DM aufbaut",
+    "DASC-PM ist ein Prozessmodell für Data Science",
+    "CRISP-DM darf nur unverändert eingesetzt werden",
+    "Die Prozessmodelle lassen sich nur im Data Mining, nicht im Machine Learning anwenden"
+   ],
+   "richtig": [
+    0,
+    1,
+    2
+   ],
+   "beispielloesung": "Richtig sind die ersten drei Aussagen.",
+   "erklaerung": "Prozessmodelle werden in Data Mining, Knowledge Discovery, Data Science und Machine Learning genutzt und häufig an die Praxis angepasst.",
+   "art": "wissen"
+  },
+  {
+   "id": "dap-intro-46",
+   "lernziel": "LZ3",
+   "schwierigkeit": "leicht",
+   "punkte": 3,
+   "typ": "freitext",
+   "text": "Nennen Sie drei Phasen von CRISP-DM und beschreiben Sie für jede eine typische Tätigkeit.",
+   "beispielloesung": "Beispiele:\n- **Business Understanding**: Projektziel und Anforderungen mit der Fachabteilung festlegen.\n- **Data Preparation**: Daten bereinigen und in einen auswertbaren Datensatz überführen.\n- **Deployment**: Ergebnisse präsentieren oder in ein Entscheidungsunterstützungssystem integrieren.\n\nAuch Data Understanding, Modeling und Evaluation mit passenden Tätigkeiten sind richtig.",
+   "erklaerung": "Die sechs Phasen sind Business Understanding, Data Understanding, Data Preparation, Modeling, Evaluation und Deployment.",
+   "bewertung": [
+    {
+     "kriterium": "Erste Phase mit passender Tätigkeit",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Zweite Phase mit passender Tätigkeit",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Dritte Phase mit passender Tätigkeit",
+     "punkte": 1
+    }
+   ],
+   "art": "wissen"
+  },
+  {
+   "id": "dap-intro-47",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "punkte": 2,
+   "typ": "multiple_choice",
+   "text": "Welche Tätigkeiten gehören zur Phase **Deployment**?",
+   "optionen": [
+    "Die Ergebnisse für das Management aufbereiten und präsentieren",
+    "Die Parameter eines Modells abstimmen",
+    "Das Modell in ein bestehendes Entscheidungsunterstützungssystem integrieren",
+    "Fehlende Werte im Datensatz ersetzen"
+   ],
+   "richtig": [
+    0,
+    2
+   ],
+   "beispielloesung": "Zum Deployment gehören die Präsentation der Ergebnisse und die Integration in ein Entscheidungsunterstützungssystem.",
+   "erklaerung": "Parameter abstimmen gehört zum Modeling, fehlende Werte ersetzen zur Data Preparation.",
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-48",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "punkte": 3,
+   "typ": "freitext",
+   "text": "Die Leitung einer Betriebskantine sagt: „Wir wollen weniger Lebensmittel wegwerfen.“\n\nErläutern Sie, warum dieser Satz für ein Data-Science-Projekt noch nicht genügt, und leiten Sie daraus eine konkrete Problemdefinition ab, wie sie im Business Understanding entstehen sollte.",
+   "beispielloesung": "Der Satz nennt ein Ziel, aber keine bearbeitbare Fragestellung: Es ist offen, was vorhergesagt oder entschieden werden soll, mit welchen Daten und woran Erfolg gemessen wird.\n\n**Konkrete Problemdefinition** (Beispiel): Für jedes Gericht soll am Vortag die Zahl der ausgegebenen Portionen vorhergesagt werden (Regression), auf Basis von Speiseplan, Wochentag, Wetter und angemeldeten Besuchergruppen. Erfolgskriterium: Die Menge übrig gebliebener Portionen sinkt um 30 %, ohne dass ein Gericht vor 13 Uhr ausverkauft ist.",
+   "erklaerung": "Im Business Understanding werden aus Zielen und Anforderungen eine konkrete Problemstellung und ein Vorgehen abgeleitet.",
+   "bewertung": [
+    {
+     "kriterium": "Erklärt, dass Fragestellung, Daten oder Erfolgskriterium noch fehlen",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Formuliert eine konkrete Vorhersage- oder Entscheidungsfrage",
+     "punkte": 1
+    },
+    {
+     "kriterium": "Nennt ein messbares Erfolgskriterium",
+     "punkte": 1
+    }
+   ],
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-49",
+   "lernziel": "LZ3",
+   "schwierigkeit": "mittel",
+   "punkte": 3,
+   "typ": "lueckentext",
+   "text": "Ein Team analysiert die Störungsmeldungen eines Aufzugsherstellers. Nachdem es die Meldungen bereinigt und einheitlich codiert hat (Phase {{1}}), trainiert es mehrere Modelle (Phase {{2}}) und prüft anschließend, ob das beste Modell die mit dem Kunden vereinbarten Ziele erreicht (Phase {{3}}).",
+   "luecken": [
+    [
+     "Data Preparation",
+     "Datenvorbereitung",
+     "Datenaufbereitung"
+    ],
+    [
+     "Modeling",
+     "Modelling",
+     "Modellierung"
+    ],
+    [
+     "Evaluation",
+     "Evaluierung",
+     "Bewertung"
+    ]
+   ],
+   "beispielloesung": "1: Data Preparation, 2: Modeling, 3: Evaluation.",
+   "erklaerung": "Das sind die Phasen drei bis fünf von CRISP-DM.",
+   "art": "anwenden"
+  },
+  {
+   "id": "dap-intro-50",
+   "lernziel": "LZ3",
+   "schwierigkeit": "leicht",
+   "punkte": 1,
+   "typ": "multiple_choice",
+   "text": "Wofür steht die Abkürzung **CRISP-DM**?",
+   "optionen": [
+    "Critical Risk Inspection for Statistical Processes in Data Management",
+    "Cross-Industry Standard Process for Data Mining",
+    "Customer Relationship Insight and Sales Planning – Data Model",
+    "Cross-Reference Index for Structured Programming – Data Mining"
+   ],
+   "richtig": [
+    1
+   ],
+   "beispielloesung": "Cross-Industry Standard Process for Data Mining.",
+   "erklaerung": "„Cross-Industry“ bedeutet: Das Modell ist nicht auf eine Branche beschränkt.",
+   "art": "wissen"
+  }
+ ]
+}
