@@ -339,7 +339,7 @@
       "schwierigkeit": "schwer",
       "typ": "freitext",
       "text": "Eine Versicherung möchte in Schadensmeldungen (Schadenshöhe, Zeit bis zur Meldung, Anzahl früherer Schäden; alle normalisiert) auffällige Fälle finden. Wie viele typische Gruppen es gibt, ist unbekannt; die Gruppen sind vermutlich nicht kugelförmig. Bewerten Sie **K-Means** und **DBScan** für diese Aufgabe anhand der Kriterien Clusterform, Umgang mit Ausreißern und Parameterwahl.",
-      "beispielloesung": "| Kriterium | K-Means | DBScan |\n|---|---|---|\n| Clusterform | nur konvexe, eher kugelförmige Cluster | beliebige Formen |\n| Ausreißer | werden einem Cluster zugeordnet und verschieben den Centroid | werden als Noise markiert – genau die auffälligen Fälle |\n| Parameter | $K$ muss vorgegeben werden (z. B. Elbow), Ergebnis hängt von der Initialisierung ab | $\\epsilon$ und $minPts$ nötig (k-distance graph, $minPts \\geq$ Dimensionen + 1), Einstellung nicht trivial |\n\n**Fazit:** DBScan passt besser, weil Ausreißer direkt als Noise ausgegeben werden und keine Clusteranzahl nötig ist. Risiko: Haben die Gruppen sehr unterschiedliche Dichte, funktioniert ein globales $\\epsilon$ schlecht.",
+      "beispielloesung": "| Kriterium | K-Means | DBScan |\n|---|---|---|\n| Clusterform | nur konvexe, eher kugelförmige Cluster | beliebige Formen |\n| Ausreißer | werden einem Cluster zugeordnet und verschieben den Centroid | werden als Noise markiert – genau die auffälligen Fälle |\n| Parameter | $K$ muss vorgegeben werden (z. B. Elbow), Ergebnis hängt von der Initialisierung ab | $\\epsilon$ und $minPts$ nötig (z. B. $\\epsilon$ per k-distance graph), Einstellung nicht trivial |\n\n**Fazit:** DBScan passt besser, weil Ausreißer direkt als Noise ausgegeben werden und keine Clusteranzahl nötig ist. Risiko: Haben die Gruppen sehr unterschiedliche Dichte, funktioniert ein globales $\\epsilon$ schlecht.",
       "erklaerung": "Eine gute Antwort vergleicht beide Verfahren je Kriterium und zieht ein begründetes Fazit.",
       "bewertung": [
         {
@@ -1996,52 +1996,6 @@
       "art": "wissen"
     },
     {
-      "id": "fds-clu-60",
-      "lernziel": "LZ6",
-      "schwierigkeit": "leicht",
-      "typ": "zahl",
-      "text": "Ein Sportwissenschaftler möchte Laufeinheiten mit vier numerischen Merkmalen (Distanz, Pace, Herzfrequenz, Höhenmeter) mit DBScan clustern. Welchen Wert sollte $minPts$ nach der Faustregel **mindestens** haben?",
-      "antwort": 5,
-      "toleranz": 0,
-      "beispielloesung": "$minPts \\geq$ Dimensionen $+ 1 = 4 + 1 = 5$.",
-      "erklaerung": "Die Faustregel verhindert, dass zufällige kleine Punktgruppen schon als Cluster gelten.",
-      "punkte": 1,
-      "art": "rechnen"
-    },
-    {
-      "id": "fds-clu-61",
-      "lernziel": "LZ6",
-      "schwierigkeit": "mittel",
-      "text": "Für ein DBScan mit $minPts = 5$ wurde der k-distance graph erstellt (siehe Abbildung).",
-      "teile": [
-        {
-          "typ": "zahl",
-          "text": "Welches $k$ wurde für den Graphen verwendet?",
-          "antwort": 4,
-          "toleranz": 0,
-          "beispielloesung": "$k = minPts - 1 = 4$.",
-          "erklaerung": "Man betrachtet die Distanz zum $(minPts - 1)$-ten nächsten Nachbarn.",
-          "punkte": 1,
-          "label": "a"
-        },
-        {
-          "typ": "zahl",
-          "text": "Lesen Sie einen geeigneten Wert für $\\epsilon$ ab (eine Nachkommastelle).",
-          "antwort": 1.0,
-          "toleranz": 0.2,
-          "beispielloesung": "Der Knick (Elbow) liegt etwa bei Punkt 5–6, also bei einer Distanz von rund **1,0** (Werte zwischen 0,8 und 1,2 sind vertretbar).",
-          "erklaerung": "Links vom Knick liegen wenige Punkte mit großer Distanz zum 4. Nachbarn – sie werden mit diesem $\\epsilon$ zu Noise. Rechts davon liegen die Punkte in dichten Regionen.",
-          "punkte": 2,
-          "label": "b"
-        }
-      ],
-      "abbildung": {
-        "datei": "abbildungen/clu_kdistanz.svg",
-        "beschreibung": "k-distance graph mit k = 4: Distanz zum 4. nächsten Nachbarn für 30 Punkte, absteigend sortiert. Die ersten Werte fallen steil: 3,4; 2,7; 2,1; 1,6; 1,15; danach 0,95; 0,86; 0,82 und langsam weiter bis 0,36. Der Knick liegt bei etwa 1,0."
-      },
-      "art": "anwenden"
-    },
-    {
       "id": "fds-clu-62",
       "lernziel": "LZ6",
       "schwierigkeit": "mittel",
@@ -2163,7 +2117,7 @@
       "schwierigkeit": "mittel",
       "typ": "freitext",
       "text": "Ein Gebäudemanagement misst in Räumen Temperatur, Luftfeuchte, Helligkeit und CO₂-Wert und möchte mit DBScan typische Raumzustände finden. Beschreiben Sie ein sinnvolles Vorgehen von der Datenvorbereitung bis zur Wahl von $minPts$ und $\\epsilon$.",
-      "beispielloesung": "1. **Normalisieren** der vier Merkmale (z. B. Min-Max oder z), da sie in sehr unterschiedlichen Einheiten vorliegen (CO₂ in ppm dominiert sonst).\n2. **$minPts$** nach Faustregel: mindestens Dimensionen + 1 = 5.\n3. **$k$-distance graph** mit $k = minPts - 1 = 4$ erstellen: Distanz jedes Punktes zum 4. Nachbarn, absteigend sortiert.\n4. **$\\epsilon$** am Knick des Graphen ablesen.\n5. DBScan ausführen, Cluster und Anteil der Noise-Punkte prüfen und ggf. Parameter anpassen.",
+      "beispielloesung": "1. **Normalisieren** der vier Merkmale (z. B. Min-Max oder z), da sie in sehr unterschiedlichen Einheiten vorliegen (CO₂ in ppm dominiert sonst).\n2. **$minPts$** nach Faustregel passend zur Zahl der Merkmale wählen (nicht zu klein).\n3. **$k$-distance graph** erstellen: Distanz jedes Punktes zu seinem $(minPts - 1)$-ten Nachbarn, absteigend sortiert.\n4. **$\\epsilon$** am Knick des Graphen ablesen.\n5. DBScan ausführen, Cluster und Anteil der Noise-Punkte prüfen und ggf. Parameter anpassen.",
       "erklaerung": "Das Vorgehen verbindet Data Preparation und Parameterwahl.",
       "bewertung": [
         {
@@ -2171,11 +2125,11 @@
           "punkte": 1
         },
         {
-          "kriterium": "minPts ≥ 5 nach Faustregel",
+          "kriterium": "minPts nach Faustregel passend zur Zahl der Merkmale",
           "punkte": 1
         },
         {
-          "kriterium": "k-distance graph mit k = 4",
+          "kriterium": "k-distance graph erstellt (Distanz zum k-ten Nachbarn, sortiert)",
           "punkte": 1
         },
         {
@@ -2239,7 +2193,7 @@
       "lernziel": "LZ6",
       "schwierigkeit": "leicht",
       "typ": "lueckentext",
-      "text": "Ergänzen Sie die Lücken zu den Parametern von DBScan.\n\nDer Parameter {{1}} legt den Radius der Nachbarschaft fest, der Parameter {{2}} die Mindestanzahl an Punkten für eine hohe Dichte.\n\nFür $minPts$ gilt die Faustregel: mindestens Anzahl der {{3}} plus 1.",
+      "text": "Ergänzen Sie die Lücken zu den Parametern von DBScan.\n\nDer Parameter {{1}} legt den Radius der Nachbarschaft fest, der Parameter {{2}} die Mindestanzahl an Punkten für eine hohe Dichte.\n\nDen Wert für $\\epsilon$ kann man am Knick des {{3}} ablesen.",
       "luecken": [
         [
           "epsilon",
@@ -2254,17 +2208,66 @@
           "min points"
         ],
         [
-          "dimensionen",
-          "merkmale",
-          "dimensions",
-          "features",
-          "attribute"
+          "k-distance graph",
+          "k-distanz-graph",
+          "k-distanz graph",
+          "k-distance plot",
+          "k-distanzgraph",
+          "k-distanz-diagramm",
+          "k-distance"
         ]
       ],
-      "beispielloesung": "1: $\\epsilon$ (Epsilon)  \n2: $minPts$  \n3: Dimensionen (Merkmale)",
-      "erklaerung": "$\\epsilon$ wählt man z. B. am Knick des k-distance graph.",
+      "beispielloesung": "1: $\\epsilon$ (Epsilon)  \n2: $minPts$  \n3: k-distance graph",
+      "erklaerung": "Im k-distance graph sind die Distanzen jedes Punktes zu seinem k-ten Nachbarn absteigend sortiert; am Knick geht der steile Teil (dünne Regionen) in den flachen Teil (dichte Regionen) über.",
       "punkte": 1.5,
       "art": "wissen"
+    },
+    {
+      "id": "fds-clu-70",
+      "lernziel": "LZ6",
+      "schwierigkeit": "mittel",
+      "punkte": 3,
+      "typ": "freitext",
+      "text": "Ein Kollege fragt: „Warum muss ich bei DBScan nicht angeben, wie viele Cluster ich erwarte, bei K-Means aber schon?“ Erklären Sie das, und nennen Sie die Parameter, die man bei DBScan stattdessen wählen muss, mit je einer Folge einer ungünstigen Wahl.",
+      "beispielloesung": "Bei DBScan ergeben sich die Cluster aus der **Dichte**: Zusammenhängende dichte Regionen bilden je einen Cluster, die Anzahl folgt also aus den Daten. K-Means teilt dagegen immer in genau $K$ Gruppen auf.\n\nStattdessen wählt man $\\epsilon$ (Radius der Nachbarschaft) und $minPts$ (Mindestzahl an Punkten für hohe Dichte). Ist $\\epsilon$ zu klein, werden viele Punkte zu Noise; ist es zu groß, verschmelzen getrennte Cluster. Ist $minPts$ zu klein, wird auch Rauschen zum Cluster; ist es zu groß, bleiben kaum Core Points übrig.",
+      "erklaerung": "Die Clusteranzahl wird bei DBScan nicht vorgegeben, dafür sind $\\epsilon$ und $minPts$ nicht trivial zu wählen.",
+      "bewertung": [
+        {
+          "kriterium": "Erklärt, dass die Clusteranzahl bei DBScan aus der Dichte folgt (K-Means gibt K vor)",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Nennt $\\epsilon$ und $minPts$ als Parameter",
+          "punkte": 1
+        },
+        {
+          "kriterium": "Nennt eine Folge einer ungünstigen Wahl (z. B. ε zu klein → viel Noise, ε zu groß → Cluster verschmelzen)",
+          "punkte": 1
+        }
+      ],
+      "art": "wissen"
+    },
+    {
+      "id": "fds-clu-71",
+      "lernziel": "LZ6",
+      "schwierigkeit": "mittel",
+      "punkte": 2,
+      "typ": "multiple_choice",
+      "text": "Eine Reederei clustert die GPS-Positionen ihrer Schiffe mit DBScan. In den Häfen liegen sehr viele Schiffe dicht beieinander, auf offener See sind es wenige. Welche Aussagen treffen zu? (mehrere Antworten möglich)",
+      "optionen": [
+        "Einzelne Schiffe weitab der Routen werden als Noise markiert.",
+        "Cluster dürfen beliebige Formen haben, etwa entlang einer Schifffahrtsroute.",
+        "Jedes Schiff gehört am Ende zu einem Cluster.",
+        "Die Zahl der Routen muss vor dem Lauf festgelegt werden.",
+        "Ein einziges $\\epsilon$ passt für Hafenbereiche und offene See gleich gut."
+      ],
+      "richtig": [
+        0,
+        1
+      ],
+      "beispielloesung": "Richtig sind die erste und die zweite Aussage.",
+      "erklaerung": "DBScan markiert Punkte in dünnen Regionen als Noise und findet beliebig geformte Cluster. Eine Clusteranzahl ist nicht nötig. Bei sehr unterschiedlicher Dichte (Hafen vs. offene See) passt ein globales $\\epsilon$ aber nicht überall.",
+      "art": "anwenden"
     }
   ]
 }
