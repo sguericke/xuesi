@@ -3,6 +3,7 @@
   "jahrgang": "2026WiSeBlock2",
   "zeitraum": "WiSe 2026, Block 2",
   "beschreibung": "Übungsaufgaben zu den Lernzielen der einzelnen Themen. Mit jedem neuen Thema kommen Aufgaben dazu.",
+  "probeklausur": "probeklausur.json",
   "themen": [
     {
       "datei": "fds_intro.json",

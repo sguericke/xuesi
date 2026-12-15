@@ -1,0 +1,6 @@
+{
+  "themen": {"fds_intro": 5, "fds_eda": 7, "fds_clustering": 20},
+  "quantitativ": 0.75,
+  "toleranz": 0.1,
+  "umfang": 0.76
+}
